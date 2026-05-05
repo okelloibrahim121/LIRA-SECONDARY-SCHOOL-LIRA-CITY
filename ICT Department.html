@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>ICT Department - Lira Secondary School</title>
+    <meta name="description" content="Welcome to the ICT Department at Lira Secondary School - driving digital literacy, innovation, and technology integration for learners and staff." />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FCFAF5;
+            color: #2C2A27;
+            line-height: 1.6;
+        }
+
+        :root {
+            --royal-teal: #0F4C5C;
+            --sunset-orange: #E06D2C;
+            --amber-glow: #F0A34B;
+            --cream-warm: #FEF8ED;
+            --stone-gray: #5A6268;
+            --deep-charcoal: #1E2A2E;
+            --white: #FFFFFF;
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .btn-primary {
+            background: var(--sunset-orange);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-primary:hover { background: #C45A1F; transform: translateY(-2px); }
+
+        /* Top Bar */
+        .top-bar { background: var(--royal-teal); color: #E8E2D4; padding: 10px 0; font-size: 0.85rem; }
+        .top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .contact-info { display: flex; gap: 30px; flex-wrap: wrap; }
+        .contact-info span { display: inline-flex; align-items: center; gap: 8px; }
+        .social-links a { color: #E8E2D4; margin-left: 20px; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .social-links a:hover { color: var(--amber-glow); }
+
+        /* Main Header */
+        .main-header { background: var(--white); padding: 20px 0; box-shadow: 0 2px 15px rgba(0,0,0,0.03); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-icon { width: 70px; height: 70px; background: var(--sunset-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 32px; color: white; font-family: 'Playfair Display', serif; box-shadow: var(--shadow-sm); }
+        .logo-text h1 { font-size: 1.9rem; color: var(--royal-teal); }
+        .logo-text p { font-size: 0.7rem; letter-spacing: 2.5px; color: var(--sunset-orange); font-weight: 700; text-transform: uppercase; }
+        .action-buttons { display: flex; gap: 12px; }
+
+        /* Navigation */
+        .nav-wrapper { background: var(--deep-charcoal); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; list-style: none; gap: 2px; flex-wrap: wrap; }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a { display: block; padding: 16px 20px; color: white; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
+        .nav-links > li > a:hover { background: rgba(255,255,240,0.12); color: var(--amber-glow); }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 280px; opacity: 0; visibility: hidden; transition: 0.25s ease; border-radius: 16px; padding: 12px 0; box-shadow: var(--shadow-md); border-top: 4px solid var(--sunset-orange); z-index: 100; }
+        .dropdown-menu a { display: block; padding: 10px 22px; color: #2C2A27; text-decoration: none; font-size: 0.85rem; cursor: pointer; }
+        .dropdown-menu a:hover { background: var(--cream-warm); color: var(--sunset-orange); padding-left: 28px; }
+        .nav-links li:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 28px; color: white; cursor: pointer; }
+
+        /* Page Header */
+        .page-header { background: var(--cream-warm); padding: 50px 0; text-align: center; margin-bottom: 45px; border-bottom: 1px solid #E8DDD0; }
+        .page-header h1 { font-size: 2.8rem; color: var(--royal-teal); margin-bottom: 15px; }
+        .page-header p { color: var(--stone-gray); max-width: 700px; margin: 0 auto; }
+
+        .content-card { background: var(--white); padding: 35px; border-radius: 28px; margin-bottom: 35px; box-shadow: var(--shadow-sm); border: 1px solid #E8DDD0; }
+        .content-card h2 { color: var(--royal-teal); margin-bottom: 20px; font-size: 1.6rem; border-left: 4px solid var(--sunset-orange); padding-left: 15px; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; margin: 25px 0; }
+        .info-item { background: var(--cream-warm); padding: 24px; border-radius: 20px; transition: 0.2s; }
+        .info-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+        .info-item h4 { color: var(--royal-teal); margin-bottom: 12px; font-size: 1.2rem; }
+
+        .profile-card { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; margin-bottom: 30px; background: var(--cream-warm); padding: 25px; border-radius: 28px; }
+        .profile-img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; background: var(--royal-teal); display: flex; align-items: center; justify-content: center; font-size: 60px; color: white; }
+        .profile-info h3 { color: var(--royal-teal); font-size: 1.8rem; margin-bottom: 5px; }
+        .profile-info .title { color: var(--sunset-orange); font-weight: 600; margin-bottom: 15px; }
+        .profile-info p { margin-bottom: 10px; }
+
+        .footer { background: var(--deep-charcoal); color: #D4CFC2; margin-top: 60px; }
+        .footer-top { padding: 60px 0 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 45px; }
+        .footer-col h4 { color: var(--amber-glow); margin-bottom: 22px; font-size: 1.2rem; }
+        .footer-links { list-style: none; }
+        .footer-links a { color: #D4CFC2; text-decoration: none; transition: 0.2s; }
+        .footer-links a:hover { color: var(--amber-glow); padding-left: 5px; }
+        .footer-bottom { background: #0F2428; text-align: center; padding: 22px 0; font-size: 0.85rem; }
+
+        @media (max-width: 992px) {
+            .mobile-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; background: var(--deep-charcoal); padding: 15px 0; }
+            .nav-links.show { display: flex; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; display: none; background: #2A3A3F; box-shadow: none; margin-top: 5px; }
+            .dropdown-menu a { color: white; }
+            .nav-links li:hover .dropdown-menu { display: none; }
+            .nav-links li.active .dropdown-menu { display: block; }
+            .page-header h1 { font-size: 2rem; }
+            .profile-card { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container top-flex">
+        <div class="contact-info">
+            <span>📞 +256 772 570278</span>
+            <span>📍 Inomo Road, Lira City, Uganda</span>
+            <span>✉️ info@lirasecondary.sc.ug</span>
+        </div>
+        <div class="social-links">
+            <a href="#">Facebook</a> <a href="#">X</a> <a href="#">Instagram</a> <a href="#">LinkedIn</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<div class="main-header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">LSS</div>
+            <div class="logo-text">
+                <h1>Lira Secondary School</h1>
+                <p>EXCELLENCE • INTEGRITY • SERVICE</p>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <a href="#" class="btn btn-primary">📝 Apply Online</a>
+            <a href="#" class="btn btn-secondary">💰 Fees Structure</a>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-wrapper">
+
+    <div class="container nav-container">
+        <button class="mobile-toggle" id="menuToggle">☰ MENU</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="Home.html">🏠 Home</a></li>
+            <li class="dropdown"><a>📖 School Info ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="School profile & History.html">School Profile & History</a></li>
+                    <li><a href="#">Mission & Vision</a></li>
+                    <li><a href="Administration team.html">Administration Team</a></li>
+                    <li><a href="Strategic Plan.html">Strategic Plan</a></li>
+                </ul>
+            </li>
+            <li class="dropdown"><a>🎓 Academics ▼</a>
+                <ul class="dropdown-menu"><li><a href="O'level Curriculum.html">O'Level Curriculum</a></li><li><a href="Subject Offered.html">Subjects Offered</a></li><li><a href="A'level combination.html">A'Level Combinations</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📌 Admission ▼</a>
+                <ul class="dropdown-menu"><li><a href="requirements.html">Requirements</a></li><li><a href="fees.html">Fees Structure</a></li><li><a href="boarding.html">Boarding Info</a></li></ul>
+            </li>
+            <li class="dropdown"><a>💻 ICT Hub ▼</a>
+        <ul class="dropdown-menu"><li><a href="ICT Department.html">ICT Department</a></li><li><a href="Digital literacy.html">Digital Literacy</a></li></ul>
+            </li>
+            <li class="dropdown"><a>⚽ Student Life ▼</a>
+                <ul class="dropdown-menu"><li><a href="Leadership.html">Leadership</a></li><li><a href="Clubs.html">Clubs & Societies</a></li><li><a href="Sports.html">Sports Excellence</a></li></ul>
+            </li>
+            <li class="dropdown"><a>🌟 Alumni ▼</a>
+                <ul class="dropdown-menu"><li><a href="Alumni Registration.html">Alumni Registration</a></li><li><a href="Notable Alumni.html">Notable Alumni</a></li></ul>
+            </li>
+            <li><a href="Blog.html">📰 Blog</a></li>
+            <li class="dropdown"><a>📸 Gallery ▼</a>
+                <ul class="dropdown-menu"><li><a href="Campus Tour.html">Campus Tour</a></li><li><a href="Events and Sports.html">Events & Sports</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📎 Downloads ▼</a>
+                <ul class="dropdown-menu"><li><a href="Prospectus.html">Prospectus</a></li><li><a href="Application.html">Application Forms</a></li></ul>
+            </li>
+            <li><a href="Contact.html">📞 Contact</a></li>
+        </ul>
+    </div>
+</div>
+<!-- Page Content -->
+<div class="page-header">
+    <div class="container">
+        <h1>Department of Information & Communication Technology</h1>
+        <p>Driving digital transformation, innovation, and ICT literacy for learners and staff at Lira Secondary School</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Head of Department Welcome Section -->
+    <div class="profile-card">
+        <div class="profile-img">💻</div>
+        <div class="profile-info">
+            <h3>Mr. Odongo Moses</h3>
+            <div class="title">HEAD OF ICT DEPARTMENT</div>
+            <p>BSc. Computer Science, Certified IT Professional, Microsoft Certified Educator</p>
+            <p>📞 +256 706 789013 | ✉️ hod.ict@lirasecondary.sc.ug</p>
+        </div>
+    </div>
+
+    <!-- Welcome Message -->
+    <div class="content-card">
+        <h2>📢 Welcome Message from the Head of Department</h2>
+        <p>I would like to welcome you all to the Department of ICT at Lira Secondary School. The Department of ICT, situated in the modern ICT laboratory, is one of the most vital departments at the school, providing essential technology services to learners, staff, and the wider community.</p>
+        <p>As a department, we currently have five dedicated staff members, including three qualified ICT teachers, one laboratory attendant, and one volunteer technician. We are committed to equipping students with 21st-century digital skills that prepare them for the modern workforce and higher education.</p>
+        <p>The Department maintains an open access policy, ensuring that computers and Internet access remain accessible for both learners and staff throughout the day and week. Our Department remains open to new projects, collaborations, and partnerships in regards to academics, extra-curricular activities, and teaching and learning.</p>
+        <p style="margin-top: 15px;"><strong>Thank you for your interest in our department.</strong></p>
+    </div>
+
+    <!-- Subjects Offered -->
+    <div class="content-card">
+        <h2>📚 ICT Subjects Offered</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📖 O'Level ICT (840/1 & 2)</h4><p>Two papers: Theory and Practical<br>Popular subject with about 80 candidates registered annually for UCE<br>Covers computer fundamentals, programming basics, networking, and digital literacy</p></div>
+            <div class="info-item"><h4>📖 A'Level Subsidiary ICT (S850/1 & 2)</h4><p>Two papers: Theory and Practical<br>About 200 candidates registered annually for UACE<br>Essential digital skills for all A'Level students regardless of their principal combination</p></div>
+            <div class="info-item"><h4>📊 UNEB Registration Statistics</h4><p>UCE (O'Level): 80+ candidates annually<br>UACE (A'Level): 200+ candidates annually<br>Consistent performance above national average</p></div>
+        </div>
+    </div>
+
+    <!-- Department Staff -->
+    <div class="content-card">
+        <h2>👨‍🏫 Department Staff</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>Mr. Odongo Moses</h4><p>Head of Department<br>BSc. Computer Science<br>Teaches: O'Level ICT, A'Level ICT<br>Expertise: Programming, Networking</p></div>
+            <div class="info-item"><h4>Mrs. Akello Grace</h4><p>Senior ICT Teacher<br>BSc. Information Technology<br>Teaches: O'Level ICT, Computer Literacy<br>Expertise: Web Design, Database</p></div>
+            <div class="info-item"><h4>Mr. Ocen Paul</h4><p>ICT Teacher<br>Diploma in Computer Science<br>Teaches: O'Level ICT<br>Expertise: Hardware Maintenance, Troubleshooting</p></div>
+            <div class="info-item"><h4>Ms. Amongin Sarah</h4><p>ICT Laboratory Attendant<br>Certificate in Computer Applications<br>Manages lab operations and equipment</p></div>
+            <div class="info-item"><h4>Mr. Okello James</h4><p>ICT Volunteer Technician<br>Diploma in IT Support<br>Provides technical support and maintenance</p></div>
+        </div>
+    </div>
+
+    <!-- Facilities & Equipment -->
+    <div class="content-card">
+        <h2>🖥️ Facilities & Equipment</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>💻 Computer Laboratory</h4><p>Fully equipped modern computer lab<br>38 functional computers for teaching and learning<br>Projector and smart board for interactive lessons<br>Air-conditioned environment</p></div>
+            <div class="info-item"><h4>🌐 Internet Access</h4><p>Three eduroam internet access points<br>High-speed fiber optic connection<br>Wi-Fi coverage throughout the lab and surrounding areas<br>Open access for learners and staff</p></div>
+            <div class="info-item"><h4>📡 Network Infrastructure</h4><p>Local Area Network connecting all computers<br>Networked printers and scanners<br>Server room for data storage and management</p></div>
+            <div class="info-item"><h4>🛠️ Maintenance Workshop</h4><p>Dedicated workspace for computer repairs<br>Spare parts inventory for quick fixes<br>Preventive maintenance schedule</p></div>
+        </div>
+    </div>
+
+    <!-- Services Provided -->
+    <div class="content-card">
+        <h2>⚙️ Services Provided by the ICT Department</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📚 Teaching & Learning</h4><p>ICT as a subject at UCE and UACE levels<br>Computer literacy programs for non-ICT students<br>Digital skills training for staff</p></div>
+            <div class="info-item"><h4>🌐 Internet Services</h4><p>eduroam access for learners and staff<br>Supervised internet browsing for research<br>Email services for official communication</p></div>
+            <div class="info-item"><h4>📄 Data Entry & Processing</h4><p>UNEB candidate registration<br>Student records management<br>Examination result processing</p></div>
+            <div class="info-item"><h4>👨‍🏫 Community Training</h4><p>Weekend ICT classes for community members<br>Digital literacy programs for parents<br>Computer skills for local businesses (partnership)</p></div>
+            <div class="info-item"><h4>🏆 ICT Competitions</h4><p>Annual coding competitions<br>Robotics club participation<br>Regional and national ICT contests</p></div>
+            <div class="info-item"><h4>🛠️ Technical Support</h4><p>Computer maintenance and repair<br>Software installation and updates<br>Network troubleshooting</p></div>
+        </div>
+    </div>
+
+    <!-- Lab Schedule -->
+    <div class="content-card">
+        <h2>📅 ICT Lab Schedule</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>⏰ Lab Operating Hours</h4><p>Monday - Friday: 8:00 AM - 5:00 PM<br>Saturday: 9:00 AM - 1:00 PM<br>Sunday: Closed for maintenance</p></div>
+            <div class="info-item"><h4>📖 Class Sessions</h4><p>Morning: 8:30 AM - 12:30 PM (ICT lessons)<br>Afternoon: 2:00 PM - 4:00 PM (Practical sessions)<br>Evening: 4:30 PM - 6:00 PM (Open access)</p></div>
+            <div class="info-item"><h4>🎯 Open Access Policy</h4><p>Students can use the lab during free periods with permission<br>Weekend access for research and projects<br>Booking system for group projects</p></div>
+        </div>
+    </div>
+
+    <!-- Projects & Achievements -->
+    <div class="content-card">
+        <h2>🏆 ICT Projects & Achievements</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📱 Student Projects</h4><p>School website development and maintenance<br>Student information system<br>Digital yearbook project<br>Weekly online newsletter</p></div>
+            <div class="info-item"><h4>🏅 Competitions</h4><p>Regional Coding Champions 2025<br>National Robotics Competition finalists<br>ICT Olympiad participants<br>Annual Hackathon hosts</p></div>
+            <div class="info-item"><h4>🤝 Partnerships</h4><p>eduroam Internet Service Provider<br>Microsoft Office Specialist certification center<br>Computer for Schools Uganda collaborator<br>Local tech companies mentorship program</p></div>
+        </div>
+    </div>
+
+    <!-- Future Plans -->
+    <div class="content-card">
+        <h2>🔮 Future Plans & Development</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📈 Expansion Plans</h4><p>Increase computer lab capacity to 60 computers<br>Establish a dedicated programming lab<br>Upgrade to fiber optic internet (2026)<br>Install smart boards in all classrooms</p></div>
+            <div class="info-item"><h4>📚 Curriculum Development</h4><p>Introduce coding and robotics in lower secondary<br>Establish e-learning platform for all subjects<br>Develop digital content for remote learning</p></div>
+            <div class="info-item"><h4>🎓 Certification Programs</h4><p>Microsoft Office Specialist (MOS) certification center<br>ICDL (International Computer Driving License) training<br>Cisco Networking Academy partnership (planned)</p></div>
+        </div>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="content-card">
+        <h2>📞 Contact the ICT Department</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📍 Location</h4><p>ICT Laboratory, Second Floor<br>Science Block, Lira Secondary School Campus<br>Inomo Road, Lira City</p></div>
+            <div class="info-item"><h4>📞 Phone</h4><p>Head of Department: +256 706 789013<br>ICT Laboratory: +256 707 890124</p></div>
+            <div class="info-item"><h4>✉️ Email</h4><p>hod.ict@lirasecondary.sc.ug<br>ictlab@lirasecondary.sc.ug</p></div>
+            <div class="info-item"><h4>🕒 Office Hours</h4><p>Monday - Friday: 8:00 AM - 5:00 PM<br>Saturday: 9:00 AM - 1:00 PM</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container footer-top">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Lira Secondary School</h4><p>Government-aided, co-educational, day & boarding school since 1967. "No Pains No Gains"</p><div style="margin-top:15px;">📞 +256 772 570278<br>✉️ info@lirasecondary.sc.ug</div></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="#">School Profile</a></li><li><a href="#">Fee Structure</a></li><li><a href="#">Apply Online</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul class="footer-links"><li><a href="#">Download Forms</a></li><li><a href="#">Student Portal</a></li></ul></div>
+        </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>© 2026 Lira Secondary School | Excellence in Education | Developed by ICT Department</p></div></div>
+</footer>
+
+<script>
+    const toggleBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (toggleBtn) toggleBtn.addEventListener('click', () => navMenu.classList.toggle('show'));
+
+    document.querySelectorAll('.dropdown').forEach(dropdown => {
+        const trigger = dropdown.querySelector('> a');
+        if (trigger) trigger.addEventListener('click', (e) => {
+            if (window.innerWidth <= 992) { e.preventDefault(); dropdown.classList.toggle('active'); }
+        });
+    });
+</script>
+</body>
+</html>

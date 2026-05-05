@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Lira Secondary School | Home of Excellence</title>
+    <meta name="description" content="Welcome to Lira Secondary School - Premier government-aided secondary school in Lira City, Uganda. Offering O'Level and A'Level education with modern facilities." />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FDFBF7;
+            color: #2C2A27;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Modern Color Palette - Elegant Royal Teal & Warm Sunset */
+        :root {
+            --primary-dark: #0F4C5C;
+            --primary-accent: #E06D2C;
+            --accent-gold: #E8B550;
+            --bg-cream: #FDF8F0;
+            --bg-soft: #F4EDE2;
+            --text-dark: #1E1E1C;
+            --text-muted: #5C5954;
+            --white: #FFFFFF;
+            --shadow-sm: 0 5px 20px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 25px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        h1, h2, h3, h4, .heading-font {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-primary { background: var(--primary-accent); color: white; box-shadow: 0 4px 15px rgba(224,109,44,0.3); }
+        .btn-primary:hover { background: #C45A1F; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(224,109,44,0.4); }
+        .btn-secondary { background: var(--primary-dark); color: white; }
+        .btn-secondary:hover { background: #0A3D4A; transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary-accent); color: var(--primary-accent); }
+        .btn-outline:hover { background: var(--primary-accent); color: white; }
+
+        /* Top Bar */
+        .top-bar { background: var(--primary-dark); color: #E8E2D4; padding: 12px 0; font-size: 0.85rem; }
+        .top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .contact-info { display: flex; gap: 30px; flex-wrap: wrap; }
+        .contact-info span { display: inline-flex; align-items: center; gap: 8px; }
+        .social-links a { color: #E8E2D4; margin-left: 20px; text-decoration: none; font-weight: 500; transition: color 0.2s; font-size: 0.9rem; }
+        .social-links a:hover { color: var(--accent-gold); }
+
+        /* Main Header */
+        .main-header { background: var(--white); padding: 20px 0; box-shadow: 0 2px 15px rgba(0,0,0,0.03); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-icon { width: 65px; height: 65px; background: linear-gradient(135deg, var(--primary-accent), #C45A1F); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 28px; color: white; font-family: 'Playfair Display', serif; box-shadow: var(--shadow-sm); }
+        .logo-text h1 { font-size: 1.8rem; color: var(--primary-dark); letter-spacing: -0.5px; }
+        .logo-text p { font-size: 0.7rem; letter-spacing: 2.5px; color: var(--primary-accent); font-weight: 700; text-transform: uppercase; }
+        .action-buttons { display: flex; gap: 12px; }
+
+        /* Navigation */
+        .nav-wrapper { background: var(--primary-dark); position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; list-style: none; gap: 4px; flex-wrap: wrap; }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a { display: block; padding: 16px 22px; color: white; font-weight: 600; font-size: 0.9rem; transition: 0.2s; text-decoration: none; cursor: pointer; letter-spacing: 0.3px; }
+        .nav-links > li > a:hover { background: rgba(255,255,240,0.12); color: var(--accent-gold); }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 260px; opacity: 0; visibility: hidden; transition: 0.25s ease; border-radius: 14px; padding: 10px 0; z-index: 100; box-shadow: var(--shadow-md); border-top: 3px solid var(--primary-accent); }
+        .dropdown-menu a { display: block; padding: 10px 24px; color: var(--text-dark); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: 0.2s; cursor: pointer; }
+        .dropdown-menu a:hover { background: var(--bg-cream); color: var(--primary-accent); padding-left: 28px; }
+        .nav-links li:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 28px; color: white; cursor: pointer; }
+
+        /* Hero Section - Beautiful Two Column */
+        .hero { background: linear-gradient(115deg, #F8F3EB 0%, #EFE6D8 100%); padding: 80px 0; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: 0; right: 0; width: 40%; height: 100%; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="180" cy="100" r="80" fill="%23E06D2C" opacity="0.05"/><circle cx="150" cy="50" r="40" fill="%23E8B550" opacity="0.06"/></svg>') no-repeat; background-size: cover; pointer-events: none; }
+        .hero-grid { display: flex; align-items: center; gap: 60px; flex-wrap: wrap; }
+        .hero-text { flex: 1.2; }
+        .hero-badge { display: inline-block; background: rgba(224,109,44,0.12); color: var(--primary-accent); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 0.75rem; padding: 6px 14px; border-radius: 30px; margin-bottom: 20px; }
+        .hero-text h2 { font-size: 3.3rem; color: var(--primary-dark); margin-bottom: 22px; line-height: 1.2; }
+        .hero-text p { margin-bottom: 18px; color: var(--text-muted); font-size: 1.05rem; }
+        .signature { margin-top: 28px; border-left: 4px solid var(--accent-gold); padding-left: 22px; background: rgba(232,181,80,0.08); border-radius: 0 16px 16px 0; padding: 14px 24px; }
+        .signature strong { color: var(--primary-dark); font-size: 1.1rem; }
+        .hero-image { flex: 0.9; background: rgba(232,181,80,0.15); border-radius: 50%; padding: 20px; box-shadow: var(--shadow-lg); text-align: center; position: relative; }
+        .hero-image img { width: 100%; max-width: 320px; border-radius: 50%; object-fit: cover; border: 4px solid var(--white); box-shadow: var(--shadow-md); }
+        .headteacher-caption { margin-top: 18px; font-style: italic; color: var(--primary-dark); font-weight: 500; background: rgba(255,255,255,0.7); display: inline-block; padding: 6px 18px; border-radius: 30px; font-size: 0.85rem; }
+
+        /* Stats Section - Modern Cards */
+        .stats-section { background: var(--primary-accent); color: white; padding: 60px 0; }
+        .stats-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; text-align: center; }
+        .stat-item { flex: 1; min-width: 150px; }
+        .stat-item h3 { font-size: 3.2rem; color: white; margin-bottom: 8px; font-family: 'Playfair Display', serif; font-weight: 800; }
+        .stat-item hr { width: 55px; margin: 12px auto; border-color: var(--accent-gold); border-width: 2px; }
+        .stat-item p { font-weight: 600; letter-spacing: 1.5px; font-size: 0.9rem; opacity: 0.95; }
+
+        /* Features Section */
+        .features-section { padding: 80px 0; background: var(--white); }
+        .section-head { text-align: center; max-width: 700px; margin: 0 auto 55px auto; }
+        .section-head h5 { color: var(--primary-accent); font-size: 1rem; margin-bottom: 12px; font-weight: 600; letter-spacing: 2px; }
+        .section-head h2 { font-size: 2.5rem; color: var(--primary-dark); }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 35px; }
+        .feature-card { background: var(--bg-cream); padding: 38px 28px; border-radius: 28px; transition: 0.3s; border: 1px solid #EFE5D8; text-align: center; box-shadow: var(--shadow-sm); }
+        .feature-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); border-color: var(--accent-gold); }
+        .feature-icon { font-size: 52px; margin-bottom: 20px; display: inline-block; }
+        .feature-card h3 { font-size: 1.4rem; margin-bottom: 12px; color: var(--primary-dark); }
+        .feature-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Blog Section */
+        .blog-section { background: var(--bg-soft); padding: 80px 0; }
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 30px; }
+        .blog-card { background: var(--white); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-sm); transition: 0.3s; }
+        .blog-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        .blog-img { height: 200px; background: linear-gradient(135deg, var(--primary-dark), var(--primary-accent)); display: flex; align-items: center; justify-content: center; font-size: 48px; color: white; }
+        .blog-content { padding: 24px; }
+        .blog-category { display: inline-block; background: var(--primary-accent); color: white; padding: 4px 14px; border-radius: 30px; font-size: 0.7rem; margin-bottom: 12px; }
+        .blog-title { font-size: 1.2rem; margin-bottom: 10px; color: var(--primary-dark); }
+        .blog-meta { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 12px; }
+        .blog-excerpt { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px; line-height: 1.5; }
+        .read-more { color: var(--primary-accent); font-weight: 600; text-decoration: none; font-size: 0.85rem; }
+
+        /* Footer */
+        .footer { background: #1E2A2E; color: #D4CFC2; margin-top: 0; }
+        .footer-top { padding: 60px 0 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 45px; }
+        .footer-col h4 { color: var(--accent-gold); margin-bottom: 22px; font-size: 1.2rem; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #D4CFC2; text-decoration: none; transition: 0.2s; }
+        .footer-links a:hover { color: var(--accent-gold); padding-left: 5px; }
+        .footer-bottom { background: #0F2428; text-align: center; padding: 22px 0; font-size: 0.85rem; }
+
+        @media (max-width: 992px) {
+            .mobile-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; background: var(--primary-dark); padding: 15px 0; max-height: 70vh; overflow-y: auto; }
+            .nav-links.show { display: flex; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; display: none; background: #1A4A46; box-shadow: none; margin-top: 5px; border-top: none; }
+            .dropdown-menu a { color: white; }
+            .nav-links li:hover .dropdown-menu { display: none; }
+            .nav-links li.active .dropdown-menu { display: block; }
+            .hero-text h2 { font-size: 2.2rem; }
+            .hero-grid { gap: 40px; }
+            .stats-grid { gap: 20px; }
+            .stat-item h3 { font-size: 2.2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            .hero-text h2 { font-size: 1.8rem; }
+            .section-head h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container top-flex">
+        <div class="contact-info">
+            <span>📞 +256 782-830233</span>
+            <span>📍 Lira-Kampala Highway 5Km for Lira City, Uganda</span>
+            <span>✉️ lirasecondaryschool@gmail.com</span>
+        </div>
+        <div class="social-links">
+            <a href="#">Facebook</a> <a href="#">X</a> <a href="#">Instagram</a> <a href="#">LinkedIn</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<div class="main-header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">LSS</div>
+            <div class="logo-text">
+                <h1>Lira Secondary School</h1>
+                <p>EXCELLENCE • INTEGRITY • SERVICE</p>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <a href="#" class="btn btn-primary">📝 Apply Online</a>
+            <a href="#" class="btn btn-secondary">💰 Fees Structure</a>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-wrapper">
+
+    <div class="container nav-container">
+        <button class="mobile-toggle" id="menuToggle">☰ MENU</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="Home.html">🏠 Home</a></li>
+            <li class="dropdown"><a>📖 School Info ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="School profile & History.html">School Profile & History</a></li>
+                    <li><a href="#">Mission & Vision</a></li>
+                    <li><a href="Administration team.html">Administration Team</a></li>
+                    <li><a href="Strategic Plan.html">Strategic Plan</a></li>
+                </ul>
+            </li>
+            <li class="dropdown"><a>🎓 Academics ▼</a>
+                <ul class="dropdown-menu"><li><a href="O'level Curriculum.html">O'Level Curriculum</a></li><li><a href="Subject Offered.html">Subjects Offered</a></li><li><a href="A'level combination.html">A'Level Combinations</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📌 Admission ▼</a>
+                <ul class="dropdown-menu"><li><a href="requirements.html">Requirements</a></li><li><a href="fees.html">Fees Structure</a></li><li><a href="boarding.html">Boarding Info</a></li></ul>
+            </li>
+            <li class="dropdown"><a>💻 ICT Hub ▼</a>
+        <ul class="dropdown-menu"><li><a href="ICT Department.html">ICT Department</a></li><li><a href="Digital literacy.html">Digital Literacy</a></li></ul>
+            </li>
+            <li class="dropdown"><a>⚽ Student Life ▼</a>
+                <ul class="dropdown-menu"><li><a href="Leadership.html">Leadership</a></li><li><a href="Clubs.html">Clubs & Societies</a></li><li><a href="Sports.html">Sports Excellence</a></li></ul>
+            </li>
+            <li class="dropdown"><a>🌟 Alumni ▼</a>
+                <ul class="dropdown-menu"><li><a href="Alumni Registration.html">Alumni Registration</a></li><li><a href="Notable Alumni.html">Notable Alumni</a></li></ul>
+            </li>
+            <li><a href="Blog.html">📰 Blog</a></li>
+            <li class="dropdown"><a>📸 Gallery ▼</a>
+                <ul class="dropdown-menu"><li><a href="Campus Tour.html">Campus Tour</a></li><li><a href="Events and Sports.html">Events & Sports</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📎 Downloads ▼</a>
+                <ul class="dropdown-menu"><li><a href="Prospectus.html">Prospectus</a></li><li><a href="Application.html">Application Forms</a></li></ul>
+            </li>
+            <li><a href="Contact.html">📞 Contact</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<div class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <div class="hero-badge">✦ EST. 2004 | GOVT AIDED ✦</div>
+            <h2>Nurturing Future Leaders Through Quality Education</h2>
+            <p>Lira Secondary School is a premier government-aided institution offering O'Level and A'Level education in the heart of Lira City. We develop academically excellent, morally upright, and socially responsible students.</p>
+            <p>Our dedicated staff, modern facilities, and vibrant co-curricular programs ensure every student discovers their unique potential. Join us to experience education that transforms lives.</p>
+            <div class="signature">
+                <strong>Mr. Ocoo Isaac</strong><br>
+                Headteacher, Lira Secondary School
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='200' cy='180' r='100' fill='%23E06D2C' opacity='0.3'/%3E%3Cpath d='M140,260 L260,260 L240,330 L160,330 Z' fill='%230F4C5C' opacity='0.3'/%3E%3Ctext x='200' y='200' font-size='42' text-anchor='middle' fill='%230F4C5C' font-weight='bold'%3ELSS%3C/text%3E%3C/svg%3E" alt="Headteacher Mr. Ocoo Isaac">
+            <div class="headteacher-caption">👨‍🏫 Mr. Ocoo Isaac - Headteacher</div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Section -->
+<div class="stats-section">
+    <div class="container stats-grid">
+        <div class="stat-item"><h3>2,315+</h3><hr><p>STUDENTS</p></div>
+        <div class="stat-item"><h3>80+</h3><hr><p>TEACHING STAFF</p></div>
+        <div class="stat-item"><h3>38</h3><hr><p>CLASSROOMS</p></div>
+        <div class="stat-item"><h3>14</h3><hr><p>DORMITORIES</p></div>
+        <div class="stat-item"><h3>100%</h3><hr><p>UNEB PASS RATE</p></div>
+    </div>
+</div>
+
+<!-- Why Choose Us Section -->
+<div class="features-section">
+    <div class="container">
+        <div class="section-head">
+            <h5>✦ WHY LIRA SECONDARY SCHOOL ✦</h5>
+            <h2>A Tradition of Academic & Moral Excellence</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card"><div class="feature-icon">📚</div><h3>O' & A' Level</h3><p>Complete secondary education with diverse subject combinations for Arts and Sciences. UNEB accredited center.</p></div>
+            <div class="feature-card"><div class="feature-icon">🏡</div><h3>Day & Boarding</h3><p>Modern, secure boarding facilities with 24/7 supervision, nutritious meals, and a home-like environment.</p></div>
+            <div class="feature-card"><div class="feature-icon">💻</div><h3>ICT Integration</h3><p>State-of-the-art computer lab with 50+ computers, high-speed internet, and digital literacy programs.</p></div>
+            <div class="feature-card"><div class="feature-icon">⚽</div><h3>Sports Excellence</h3><p>National champions in football, athletics, volleyball, and netball. Professional coaching facilities.</p></div>
+            <div class="feature-card"><div class="feature-icon">💰</div><h3>Affordable Fees</h3><p>Quality education at accessible costs with flexible payment plans to support all families.</p></div>
+            <div class="feature-card"><div class="feature-icon">📍</div><h3>Prime Location</h3><p>Situated in the heart of Lira City, easily accessible yet peaceful for focused learning.</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- Blog Section -->
+<div class="blog-section">
+    <div class="container">
+        <div class="section-head">
+            <h5>📰 LATEST FROM CAMPUS</h5>
+            <h2>News, Stories & Achievements</h2>
+        </div>
+        <div class="blog-grid">
+            <div class="blog-card">
+                <div class="blog-img">🎤🏆</div>
+                <div class="blog-content">
+                    <span class="blog-category">Debate & Leadership</span>
+                    <h3 class="blog-title">Lira Secondary to Host Regional Debate Championship</h3>
+                    <div class="blog-meta">February 12, 2026 • Head of ICT</div>
+                    <p class="blog-excerpt">Lira Secondary School is set to host the Northern Uganda debate championship, welcoming 32 schools for a weekend of critical thinking and eloquence.</p>
+                    <a href="#" class="read-more">Read more →</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <div class="blog-img">🎓🤝</div>
+                <div class="blog-content">
+                    <span class="blog-category">Alumni Impact</span>
+                    <h3 class="blog-title">Class of 2016 Reunion: Giving Back to LSS</h3>
+                    <div class="blog-meta">December 11, 2025</div>
+                    <p class="blog-excerpt">Former students launched a mentorship fund and library renovation project to celebrate 10 years since graduation.</p>
+                    <a href="#" class="read-more">Read more →</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <div class="blog-img">⚽🏅</div>
+                <div class="blog-content">
+                    <span class="blog-category">Sports Excellence</span>
+                    <h3 class="blog-title">LSS to Host 2026 National Boys' Football</h3>
+                    <div class="blog-meta">November 15, 2025</div>
+                    <p class="blog-excerpt">Uganda Secondary Schools Sports Association announces Lira Secondary School as official host for next year's national football championship.</p>
+                    <a href="#" class="read-more">Read more →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container footer-top">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Lira Secondary School</h4>
+                <p>Government-aided, co-educational, day & boarding school since 1967. "Humble Be Lifted"</p>
+                <div style="margin-top:15px;">📞 +256 782-230233<br>✉️ lirasecondaryschool@gmail.com</div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#">School Profile</a></li>
+                    <li><a href="#">Fee Structure</a></li>
+                    <li><a href="#">Apply Online</a></li>
+                    <li><a href="#">Academic Calendar</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Download Forms</a></li>
+                    <li><a href="#">Student Portal</a></li>
+                    <li><a href="#">Alumni Registration</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li>📞 +256 782-830233</li>
+                    <li>📍 Lira-Kamapala Highway 5Km from Lira City</li>
+                    <li>🕒 Mon-Fri: 8:00am - 5:00pm</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <p>© 2026 Lira Secondary School | Excellence in Education | Developed by ICT Department</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Mobile Menu Script -->
+<script>
+    const toggleBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (toggleBtn) toggleBtn.addEventListener('click', () => navMenu.classList.toggle('show'));
+
+    document.querySelectorAll('.dropdown').forEach(dropdown => {
+        const trigger = dropdown.querySelector('> a');
+        if (trigger) trigger.addEventListener('click', (e) => {
+            if (window.innerWidth <= 992) { e.preventDefault(); dropdown.classList.toggle('active'); }
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Digital Literacy - Lira Secondary School</title>
+    <meta name="description" content="Digital Literacy program at Lira Secondary School - equipping students and staff with essential 21st-century digital skills, computer proficiency, and online safety awareness." />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FCFAF5;
+            color: #2C2A27;
+            line-height: 1.6;
+        }
+
+        :root {
+            --royal-teal: #0F4C5C;
+            --sunset-orange: #E06D2C;
+            --amber-glow: #F0A34B;
+            --cream-warm: #FEF8ED;
+            --stone-gray: #5A6268;
+            --deep-charcoal: #1E2A2E;
+            --white: #FFFFFF;
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .btn-primary {
+            background: var(--sunset-orange);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-primary:hover { background: #C45A1F; transform: translateY(-2px); }
+
+        /* Top Bar */
+        .top-bar { background: var(--royal-teal); color: #E8E2D4; padding: 10px 0; font-size: 0.85rem; }
+        .top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .contact-info { display: flex; gap: 30px; flex-wrap: wrap; }
+        .contact-info span { display: inline-flex; align-items: center; gap: 8px; }
+        .social-links a { color: #E8E2D4; margin-left: 20px; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .social-links a:hover { color: var(--amber-glow); }
+
+        /* Main Header */
+        .main-header { background: var(--white); padding: 20px 0; box-shadow: 0 2px 15px rgba(0,0,0,0.03); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-icon { width: 70px; height: 70px; background: var(--sunset-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 32px; color: white; font-family: 'Playfair Display', serif; box-shadow: var(--shadow-sm); }
+        .logo-text h1 { font-size: 1.9rem; color: var(--royal-teal); }
+        .logo-text p { font-size: 0.7rem; letter-spacing: 2.5px; color: var(--sunset-orange); font-weight: 700; text-transform: uppercase; }
+        .action-buttons { display: flex; gap: 12px; }
+
+        /* Navigation */
+        .nav-wrapper { background: var(--deep-charcoal); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; list-style: none; gap: 2px; flex-wrap: wrap; }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a { display: block; padding: 16px 20px; color: white; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
+        .nav-links > li > a:hover { background: rgba(255,255,240,0.12); color: var(--amber-glow); }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 280px; opacity: 0; visibility: hidden; transition: 0.25s ease; border-radius: 16px; padding: 12px 0; box-shadow: var(--shadow-md); border-top: 4px solid var(--sunset-orange); z-index: 100; }
+        .dropdown-menu a { display: block; padding: 10px 22px; color: #2C2A27; text-decoration: none; font-size: 0.85rem; cursor: pointer; }
+        .dropdown-menu a:hover { background: var(--cream-warm); color: var(--sunset-orange); padding-left: 28px; }
+        .nav-links li:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 28px; color: white; cursor: pointer; }
+
+        /* Page Header */
+        .page-header { background: var(--cream-warm); padding: 50px 0; text-align: center; margin-bottom: 45px; border-bottom: 1px solid #E8DDD0; }
+        .page-header h1 { font-size: 2.8rem; color: var(--royal-teal); margin-bottom: 15px; }
+        .page-header p { color: var(--stone-gray); max-width: 700px; margin: 0 auto; }
+
+        .content-card { background: var(--white); padding: 35px; border-radius: 28px; margin-bottom: 35px; box-shadow: var(--shadow-sm); border: 1px solid #E8DDD0; }
+        .content-card h2 { color: var(--royal-teal); margin-bottom: 20px; font-size: 1.6rem; border-left: 4px solid var(--sunset-orange); padding-left: 15px; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; margin: 25px 0; }
+        .info-item { background: var(--cream-warm); padding: 24px; border-radius: 20px; transition: 0.2s; }
+        .info-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+        .info-item h4 { color: var(--royal-teal); margin-bottom: 12px; font-size: 1.2rem; }
+
+        .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 25px 0; }
+        .skill-card { background: var(--cream-warm); padding: 20px; border-radius: 16px; border-left: 4px solid var(--sunset-orange); }
+        .skill-card h4 { color: var(--royal-teal); margin-bottom: 8px; }
+        .skill-card p { font-size: 0.85rem; color: var(--stone-gray); }
+
+        .footer { background: var(--deep-charcoal); color: #D4CFC2; margin-top: 60px; }
+        .footer-top { padding: 60px 0 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 45px; }
+        .footer-col h4 { color: var(--amber-glow); margin-bottom: 22px; font-size: 1.2rem; }
+        .footer-links { list-style: none; }
+        .footer-links a { color: #D4CFC2; text-decoration: none; transition: 0.2s; }
+        .footer-links a:hover { color: var(--amber-glow); padding-left: 5px; }
+        .footer-bottom { background: #0F2428; text-align: center; padding: 22px 0; font-size: 0.85rem; }
+
+        @media (max-width: 992px) {
+            .mobile-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; background: var(--deep-charcoal); padding: 15px 0; }
+            .nav-links.show { display: flex; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; display: none; background: #2A3A3F; box-shadow: none; margin-top: 5px; }
+            .dropdown-menu a { color: white; }
+            .nav-links li:hover .dropdown-menu { display: none; }
+            .nav-links li.active .dropdown-menu { display: block; }
+            .page-header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container top-flex">
+        <div class="contact-info">
+            <span>📞 +256 772 570278</span>
+            <span>📍 Inomo Road, Lira City, Uganda</span>
+            <span>✉️ info@lirasecondary.sc.ug</span>
+        </div>
+        <div class="social-links">
+            <a href="#">Facebook</a> <a href="#">X</a> <a href="#">Instagram</a> <a href="#">LinkedIn</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<div class="main-header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">LSS</div>
+            <div class="logo-text">
+                <h1>Lira Secondary School</h1>
+                <p>EXCELLENCE • INTEGRITY • SERVICE</p>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <a href="#" class="btn btn-primary">📝 Apply Online</a>
+            <a href="#" class="btn btn-secondary">💰 Fees Structure</a>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-wrapper">
+
+    <div class="container nav-container">
+        <button class="mobile-toggle" id="menuToggle">☰ MENU</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="Home.html">🏠 Home</a></li>
+            <li class="dropdown"><a>📖 School Info ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="School profile & History.html">School Profile & History</a></li>
+                    <li><a href="#">Mission & Vision</a></li>
+                    <li><a href="Administration team.html">Administration Team</a></li>
+                    <li><a href="Strategic Plan.html">Strategic Plan</a></li>
+                </ul>
+            </li>
+            <li class="dropdown"><a>🎓 Academics ▼</a>
+                <ul class="dropdown-menu"><li><a href="O'level Curriculum.html">O'Level Curriculum</a></li><li><a href="Subject Offered.html">Subjects Offered</a></li><li><a href="A'level combination.html">A'Level Combinations</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📌 Admission ▼</a>
+                <ul class="dropdown-menu"><li><a href="requirements.html">Requirements</a></li><li><a href="fees.html">Fees Structure</a></li><li><a href="boarding.html">Boarding Info</a></li></ul>
+            </li>
+            <li class="dropdown"><a>💻 ICT Hub ▼</a>
+                <ul class="dropdown-menu"><li><a href="ICT Department.html">ICT Department</a></li><li><a href="Digital literacy.html">Digital Literacy</a></li></ul>
+            </li>
+            <li class="dropdown"><a>⚽ Student Life ▼</a>
+                <ul class="dropdown-menu"><li><a href="Leadership.html">Leadership</a></li><li><a href="Clubs.html">Clubs & Societies</a></li><li><a href="Sports.html">Sports Excellence</a></li></ul>
+            </li>
+            <li class="dropdown"><a>🌟 Alumni ▼</a>
+                <ul class="dropdown-menu"><li><a href="Alumni Registration.html">Alumni Registration</a></li><li><a href="Notable Alumni.html">Notable Alumni</a></li></ul>
+            </li>
+            <li><a href="Blog.html">📰 Blog</a></li>
+            <li class="dropdown"><a>📸 Gallery ▼</a>
+                <ul class="dropdown-menu"><li><a href="Campus Tour.html">Campus Tour</a></li><li><a href="Events and Sports.html">Events & Sports</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📎 Downloads ▼</a>
+                <ul class="dropdown-menu"><li><a href="Prospectus.html">Prospectus</a></li><li><a href="Application.html">Application Forms</a></li></ul>
+            </li>
+            <li><a href="Contact.html">📞 Contact</a></li>
+        </ul>
+    </div>
+</div>
+<!-- Page Content -->
+<div class="page-header">
+    <div class="container">
+        <h1>Digital Literacy Program</h1>
+        <p>Empowering students with essential 21st-century digital skills for academic success and career readiness</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Overview -->
+    <div class="content-card">
+        <h2>📱 What is Digital Literacy?</h2>
+        <p>Digital Literacy at Lira Secondary School is a comprehensive program designed to equip students, teachers, and staff with the essential skills needed to navigate, evaluate, and create information using digital technologies. In today's technology-driven world, digital literacy is no longer optional—it is a fundamental requirement for academic success, employability, and active citizenship.</p>
+        <p>Our program focuses on developing competencies in computer operations, internet safety, online research, digital communication, content creation, and responsible technology use. We believe that every student should graduate with the digital skills necessary to thrive in the modern workforce and higher education.</p>
+    </div>
+
+    <!-- Core Digital Literacy Skills -->
+    <div class="content-card">
+        <h2>🎯 Core Digital Literacy Skills</h2>
+        <div class="skill-grid">
+            <div class="skill-card"><h4>💻 Basic Computer Operations</h4><p>Understanding hardware and software, file management, operating systems (Windows/Linux), keyboarding skills, and basic troubleshooting.</p></div>
+            <div class="skill-card"><h4>📝 Word Processing</h4><p>Creating, formatting, editing, and saving documents using Microsoft Word and Google Docs. Essential for academic writing and reports.</p></div>
+            <div class="skill-card"><h4>📊 Spreadsheets</h4><p>Data entry, formulas, functions, charts, and graphs using Microsoft Excel and Google Sheets. Critical for data analysis and organization.</p></div>
+            <div class="skill-card"><h4>📧 Email & Communication</h4><p>Creating email accounts, composing professional emails, managing attachments, and understanding email etiquette and netiquette.</p></div>
+            <div class="skill-card"><h4>🌐 Internet & Web Browsing</h4><p>Effective search techniques, evaluating online information, bookmarking, and understanding URLs and web addresses.</p></div>
+            <div class="skill-card"><h4>🔒 Online Safety & Security</h4><p>Password management, recognizing phishing attempts, privacy settings, safe social media use, and avoiding cyberbullying.</p></div>
+            <div class="skill-card"><h4>📱 Digital Communication</h4><p>Using messaging apps, video conferencing (Zoom, Google Meet), collaboration tools, and professional online communication.</p></div>
+            <div class="skill-card"><h4>📸 Digital Content Creation</h4><p>Creating presentations (PowerPoint, Google Slides), basic image editing, video creation, and digital storytelling.</p></div>
+        </div>
+    </div>
+
+    <!-- Digital Literacy Curriculum -->
+    <div class="content-card">
+        <h2>📚 Digital Literacy Curriculum by Level</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>🏫 Junior Secondary (S1-S2)</h4><p>Introduction to computers, keyboarding, basic word processing, internet safety, introduction to email, and responsible technology use.</p></div>
+            <div class="info-item"><h4>🎓 Senior Secondary (S3-S4)</h4><p>Advanced word processing, spreadsheet creation, presentation design, online research skills, digital citizenship, and basic coding concepts.</p></div>
+            <div class="info-item"><h4>📖 A'Level (S5-S6)</h4><p>Advanced digital skills, data analysis using spreadsheets, professional communication, online collaboration tools, digital portfolio creation, and career-ready technology skills.</p></div>
+            <div class="info-item"><h4>👨‍🏫 Staff Training</h4><p>Regular professional development workshops for teachers on integrating technology in the classroom, using e-learning platforms, and digital assessment tools.</p></div>
+        </div>
+    </div>
+
+    <!-- Training Programs -->
+    <div class="content-card">
+        <h2>🎓 Digital Literacy Training Programs</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📅 Weekly ICT Classes</h4><p>All students attend mandatory ICT/Computer Studies classes as part of the regular curriculum. Practical sessions in the computer lab complement theoretical learning.</p></div>
+            <div class="info-item"><h4>🌙 Evening Digital Skills Club</h4><p>Optional after-school program for students who want to enhance their digital skills. Covers coding, graphic design, and advanced computer applications.</p></div>
+            <div class="info-item"><h4>☀️ Holiday Digital Bootcamp</h4><p>Intensive week-long training during school holidays. Open to students and community members. Topics include website design, programming, and digital marketing.</p></div>
+            <div class="info-item"><h4>👵 Community Digital Literacy</h4><p>Weekend classes for parents and community members to learn basic computer skills, internet usage, and online safety. Promotes digital inclusion.</p></div>
+        </div>
+    </div>
+
+    <!-- Certification & Assessment -->
+    <div class="content-card">
+        <h2>📜 Certification & Assessment</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📋 Continuous Assessment (40%)</h4><p>Practical projects, assignments, class participation, and digital portfolio submissions throughout the term.</p></div>
+            <div class="info-item"><h4>📝 Practical Examinations (60%)</h4><p>End-of-term practical exams assessing hands-on computer skills and application of digital literacy concepts.</p></div>
+            <div class="info-item"><h4>🏅 UNEB ICT Certification</h4><p>Students taking ICT as a subject sit for UCE and UACE examinations. Successful candidates receive UNEB certification.</p></div>
+            <div class="info-item"><h4>💻 Microsoft Office Specialist</h4><p>Opportunity for advanced students to earn internationally recognized Microsoft certifications (Word, Excel, PowerPoint).</p></div>
+        </div>
+    </div>
+
+    <!-- Online Safety & Digital Citizenship -->
+    <div class="content-card">
+        <h2>🛡️ Online Safety & Digital Citizenship</h2>
+        <div class="skill-grid">
+            <div class="skill-card"><h4>🔐 Password Security</h4><p>Creating strong passwords, using password managers, and never sharing login credentials.</p></div>
+            <div class="skill-card"><h4>⚠️ Recognizing Scams</h4><p>Identifying phishing emails, fake websites, and online scams. Reporting suspicious activities.</p></div>
+            <div class="skill-card"><h4>👥 Cyberbullying Awareness</h4><p>Understanding cyberbullying, reporting mechanisms, and promoting respectful online behavior.</p></div>
+            <div class="skill-card"><h4>📸 Privacy Settings</h4><p>Managing privacy settings on social media platforms and understanding data collection practices.</p></div>
+            <div class="skill-card"><h4>📱 Responsible Social Media Use</h4><p>Using social media responsibly, avoiding misinformation, and maintaining a positive digital footprint.</p></div>
+            <div class="skill-card"><h4>⚖️ Digital Copyright</h4><p>Understanding copyright laws, fair use, citing sources, and respecting intellectual property.</p></div>
+        </div>
+    </div>
+
+    <!-- Facilities & Resources -->
+    <div class="content-card">
+        <h2>🖥️ Digital Literacy Facilities & Resources</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>💻 Computer Laboratory</h4><p>Modern computer lab with 38 workstations, high-speed internet, projector, and smart board for interactive learning.</p></div>
+            <div class="info-item"><h4>🌐 eduroam Wi-Fi Access</h4><p>Three internet access points providing free Wi-Fi for students and staff for educational purposes.</p></div>
+            <div class="info-item"><h4>📚 Digital Learning Resources</h4><p>Access to online learning platforms, educational videos, e-books, and digital libraries.</p></div>
+            <div class="info-item"><h4>📱 Student Email Accounts</h4><p>Free school email accounts for all students for official communication and access to educational resources.</p></div>
+        </div>
+    </div>
+
+    <!-- Digital Literacy Events -->
+    <div class="content-card">
+        <h2>🎉 Digital Literacy Events & Activities</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📅 Annual ICT Week</h4><p>Week-long celebration of digital skills featuring coding competitions, guest speakers, technology exhibitions, and workshops.</p></div>
+            <div class="info-item"><h4>💻 Coding Competitions</h4><p>Inter-house and inter-school coding challenges to promote programming skills and problem-solving.</p></div>
+            <div class="info-item"><h4>🎤 Guest Speaker Sessions</h4><p>Professionals from the technology industry share insights about digital careers, emerging technologies, and the future of work.</p></div>
+            <div class="info-item"><h4>🌍 Digital Citizenship Week</h4><p>Annual awareness campaign focusing on online safety, responsible technology use, and digital ethics.</p></div>
+        </div>
+    </div>
+
+    <!-- Success Stories -->
+    <div class="content-card">
+        <h2>⭐ Digital Literacy Success Stories</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>🏆 National Coding Champions 2025</h4><p>Lira Secondary School team won first place in the National Coding Competition, beating 45 schools from across Uganda.</p></div>
+            <div class="info-item"><h4>💻 Student Projects</h4><p>ICT students have developed school management systems, websites, and mobile applications as part of their coursework.</p></div>
+            <div class="info-item"><h4>📱 Digital Ambassadors</h4><p>Student digital ambassadors train fellow students and community members on computer basics and online safety.</p></div>
+            <div class="info-item"><h4>🎓 University Placements</h4><p>ICT students have gained admission to top universities for Computer Science, Software Engineering, and Information Technology programs.</p></div>
+        </div>
+    </div>
+
+    <!-- Future Plans -->
+    <div class="content-card">
+        <h2>🔮 Future Digital Literacy Initiatives</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>💻 1:1 Device Program</h4><p>Plans to introduce a Bring Your Own Device (BYOD) policy and school laptop program for senior students.</p></div>
+            <div class="info-item"><h4>📱 E-Learning Platform</h4><p>Development of an online learning portal with digital content for all subjects, accessible from anywhere.</p></div>
+            <div class="info-item"><h4>🤖 Coding & Robotics Lab</h4><p>Establishment of a dedicated coding and robotics laboratory with modern equipment and training resources.</p></div>
+            <div class="info-item"><h4>🌍 Global Partnerships</h4><p>Collaboration with international organizations to provide advanced digital skills training and certification.</p></div>
+        </div>
+    </div>
+
+    <!-- Contact Digital Literacy Coordinator -->
+    <div class="content-card">
+        <h2>📞 Contact Digital Literacy Coordinator</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>👩‍🏫 Digital Literacy Coordinator</h4><p>Mrs. Akello Grace<br>Senior ICT Teacher & Digital Literacy Coordinator</p></div>
+            <div class="info-item"><h4>📞 Phone</h4><p>+256 707 890124</p></div>
+            <div class="info-item"><h4>✉️ Email</h4><p>digitalliteracy@lirasecondary.sc.ug</p></div>
+            <div class="info-item"><h4>🕒 Office Hours</h4><p>Monday - Friday: 8:00 AM - 4:00 PM<br>ICT Laboratory, Second Floor</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container footer-top">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Lira Secondary School</h4><p>Government-aided, co-educational, day & boarding school since 1967. "No Pains No Gains"</p><div style="margin-top:15px;">📞 +256 772 570278<br>✉️ info@lirasecondary.sc.ug</div></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="#">School Profile</a></li><li><a href="#">Fee Structure</a></li><li><a href="#">Apply Online</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul class="footer-links"><li><a href="#">Download Forms</a></li><li><a href="#">Student Portal</a></li></ul></div>
+        </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>© 2026 Lira Secondary School | Excellence in Education | Developed by ICT Department</p></div></div>
+</footer>
+
+<script>
+    const toggleBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (toggleBtn) toggleBtn.addEventListener('click', () => navMenu.classList.toggle('show'));
+
+    document.querySelectorAll('.dropdown').forEach(dropdown => {
+        const trigger = dropdown.querySelector('> a');
+        if (trigger) trigger.addEventListener('click', (e) => {
+            if (window.innerWidth <= 992) { e.preventDefault(); dropdown.classList.toggle('active'); }
+        });
+    });
+</script>
+</body>
+</html>

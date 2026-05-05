@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Sports Excellence - Lira Secondary School</title>
+    <meta name="description" content="Sports Excellence at Lira Secondary School - Football, basketball, volleyball, athletics, netball programs, training facilities, and championship achievements." />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FCFAF5;
+            color: #2C2A27;
+            line-height: 1.6;
+        }
+
+        :root {
+            --royal-teal: #0F4C5C;
+            --sunset-orange: #E06D2C;
+            --amber-glow: #F0A34B;
+            --cream-warm: #FEF8ED;
+            --stone-gray: #5A6268;
+            --deep-charcoal: #1E2A2E;
+            --white: #FFFFFF;
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .btn-primary {
+            background: var(--sunset-orange);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-primary:hover { background: #C45A1F; transform: translateY(-2px); }
+
+        .top-bar { background: var(--royal-teal); color: #E8E2D4; padding: 10px 0; font-size: 0.85rem; }
+        .top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .contact-info { display: flex; gap: 30px; flex-wrap: wrap; }
+        .contact-info span { display: inline-flex; align-items: center; gap: 8px; }
+        .social-links a { color: #E8E2D4; margin-left: 20px; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .social-links a:hover { color: var(--amber-glow); }
+
+        .main-header { background: var(--white); padding: 20px 0; box-shadow: 0 2px 15px rgba(0,0,0,0.03); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-icon { width: 70px; height: 70px; background: var(--sunset-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 32px; color: white; font-family: 'Playfair Display', serif; box-shadow: var(--shadow-sm); }
+        .logo-text h1 { font-size: 1.9rem; color: var(--royal-teal); }
+        .logo-text p { font-size: 0.7rem; letter-spacing: 2.5px; color: var(--sunset-orange); font-weight: 700; text-transform: uppercase; }
+        .action-buttons { display: flex; gap: 12px; }
+
+        .nav-wrapper { background: var(--deep-charcoal); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; list-style: none; gap: 2px; flex-wrap: wrap; }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a { display: block; padding: 16px 20px; color: white; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
+        .nav-links > li > a:hover { background: rgba(255,255,240,0.12); color: var(--amber-glow); }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 280px; opacity: 0; visibility: hidden; transition: 0.25s ease; border-radius: 16px; padding: 12px 0; box-shadow: var(--shadow-md); border-top: 4px solid var(--sunset-orange); z-index: 100; }
+        .dropdown-menu a { display: block; padding: 10px 22px; color: #2C2A27; text-decoration: none; font-size: 0.85rem; cursor: pointer; }
+        .dropdown-menu a:hover { background: var(--cream-warm); color: var(--sunset-orange); padding-left: 28px; }
+        .nav-links li:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 28px; color: white; cursor: pointer; }
+
+        .page-header { background: var(--cream-warm); padding: 50px 0; text-align: center; margin-bottom: 45px; border-bottom: 1px solid #E8DDD0; }
+        .page-header h1 { font-size: 2.8rem; color: var(--royal-teal); margin-bottom: 15px; }
+        .page-header p { color: var(--stone-gray); max-width: 700px; margin: 0 auto; }
+
+        .content-card { background: var(--white); padding: 35px; border-radius: 28px; margin-bottom: 35px; box-shadow: var(--shadow-sm); border: 1px solid #E8DDD0; }
+        .content-card h2 { color: var(--royal-teal); margin-bottom: 20px; font-size: 1.6rem; border-left: 4px solid var(--sunset-orange); padding-left: 15px; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; margin: 25px 0; }
+        .info-item { background: var(--cream-warm); padding: 24px; border-radius: 20px; transition: 0.2s; }
+        .info-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+        .info-item h4 { color: var(--royal-teal); margin-bottom: 12px; font-size: 1.2rem; }
+
+        .sport-card { background: linear-gradient(135deg, var(--cream-warm) 0%, var(--white) 100%); border-radius: 24px; overflow: hidden; margin-bottom: 30px; border: 1px solid #E8DDD0; transition: 0.3s; }
+        .sport-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--amber-glow); }
+        .sport-header { background: var(--royal-teal); color: white; padding: 18px 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .sport-header h3 { color: white; margin: 0; font-size: 1.4rem; }
+        .sport-badge { background: var(--sunset-orange); padding: 5px 15px; border-radius: 30px; font-size: 0.8rem; font-weight: 600; }
+        .sport-body { padding: 25px; display: flex; flex-wrap: wrap; gap: 25px; }
+        .sport-info { flex: 2; }
+        .sport-stats { flex: 1; background: rgba(224,109,44,0.08); padding: 20px; border-radius: 20px; }
+        .sport-stats h4 { color: var(--royal-teal); margin-bottom: 12px; }
+        .achievement-list { list-style: none; }
+        .achievement-list li { padding: 8px 0; border-bottom: 1px solid #E8DDD0; display: flex; align-items: center; gap: 10px; }
+        .achievement-list li:before { content: "🏆"; font-size: 0.9rem; }
+
+        .footer { background: var(--deep-charcoal); color: #D4CFC2; margin-top: 60px; }
+        .footer-top { padding: 60px 0 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 45px; }
+        .footer-col h4 { color: var(--amber-glow); margin-bottom: 22px; font-size: 1.2rem; }
+        .footer-links { list-style: none; }
+        .footer-links a { color: #D4CFC2; text-decoration: none; transition: 0.2s; }
+        .footer-links a:hover { color: var(--amber-glow); padding-left: 5px; }
+        .footer-bottom { background: #0F2428; text-align: center; padding: 22px 0; font-size: 0.85rem; }
+
+        @media (max-width: 992px) {
+            .mobile-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; background: var(--deep-charcoal); padding: 15px 0; }
+            .nav-links.show { display: flex; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; display: none; background: #2A3A3F; box-shadow: none; margin-top: 5px; }
+            .dropdown-menu a { color: white; }
+            .nav-links li:hover .dropdown-menu { display: none; }
+            .nav-links li.active .dropdown-menu { display: block; }
+            .page-header h1 { font-size: 2rem; }
+            .sport-body { flex-direction: column; }
+            .sport-header { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container top-flex">
+        <div class="contact-info">
+            <span>📞 +256 772 570278</span>
+            <span>📍 Inomo Road, Lira City, Uganda</span>
+            <span>✉️ info@lirasecondary.sc.ug</span>
+        </div>
+        <div class="social-links">
+            <a href="#">Facebook</a> <a href="#">X</a> <a href="#">Instagram</a> <a href="#">LinkedIn</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<div class="main-header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">LSS</div>
+            <div class="logo-text">
+                <h1>Lira Secondary School</h1>
+                <p>EXCELLENCE • INTEGRITY • SERVICE</p>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <a href="#" class="btn btn-primary">📝 Apply Online</a>
+            <a href="#" class="btn btn-secondary">💰 Fees Structure</a>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-wrapper">
+
+    <div class="container nav-container">
+        <button class="mobile-toggle" id="menuToggle">☰ MENU</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="Home.html">🏠 Home</a></li>
+            <li class="dropdown"><a>📖 School Info ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="School profile & History.html">School Profile & History</a></li>
+                    <li><a href="#">Mission & Vision</a></li>
+                    <li><a href="Administration team.html">Administration Team</a></li>
+                    <li><a href="Strategic Plan.html">Strategic Plan</a></li>
+                </ul>
+            </li>
+            <li class="dropdown"><a>🎓 Academics ▼</a>
+                <ul class="dropdown-menu"><li><a href="O'level Curriculum.html">O'Level Curriculum</a></li><li><a href="Subject Offered.html">Subjects Offered</a></li><li><a href="A'level combination.html">A'Level Combinations</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📌 Admission ▼</a>
+                <ul class="dropdown-menu"><li><a href="requirements.html">Requirements</a></li><li><a href="fees.html">Fees Structure</a></li><li><a href="boarding.html">Boarding Info</a></li></ul>
+            </li>
+            <li class="dropdown"><a>💻 ICT Hub ▼</a>
+               <ul class="dropdown-menu"><li><a href="ICT Department.html">ICT Department</a></li><li><a href="Digital literacy.html">Digital Literacy</a></li></ul>
+            </li>
+            <li class="dropdown"><a>⚽ Student Life ▼</a>
+                <ul class="dropdown-menu"><li><a href="Leadership.html">Leadership</a></li><li><a href="Clubs.html">Clubs & Societies</a></li><li><a href="Sports.html">Sports Excellence</a></li></ul>
+            </li>
+            <li class="dropdown"><a>🌟 Alumni ▼</a>
+                <ul class="dropdown-menu"><li><a href="Alumni Registration.html">Alumni Registration</a></li><li><a href="Notable Alumni.html">Notable Alumni</a></li></ul>
+            </li>
+            <li><a href="Blog.html">📰 Blog</a></li>
+            <li class="dropdown"><a>📸 Gallery ▼</a>
+                <ul class="dropdown-menu"><li><a href="Campus Tour.html">Campus Tour</a></li><li><a href="Events and Sports.html">Events & Sports</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📎 Downloads ▼</a>
+                <ul class="dropdown-menu"><li><a href="Prospectus.html">Prospectus</a></li><li><a href="Application.html">Application Forms</a></li></ul>
+            </li>
+            <li><a href="Contact.html">📞 Contact</a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="page-header">
+    <div class="container">
+        <h1>Sports Excellence</h1>
+        <p>Developing champions through talent identification, professional coaching, and competitive excellence</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="content-card">
+        <h2>⚽ Sports at Lira Secondary School</h2>
+        <p>Sports Excellence is a cornerstone of holistic education at Lira Secondary School. We believe that physical activity develops discipline, teamwork, leadership, and resilience. Our sports program is designed to identify and nurture talent, provide professional coaching, and create opportunities for students to compete at district, regional, and national levels.</p>
+        <p>With state-of-the-art facilities, experienced coaches, and a strong tradition of sporting achievement, Lira Secondary School has produced national champions and student-athletes who have represented Uganda in international competitions.</p>
+    </div>
+
+    <!-- Football -->
+    <div class="sport-card">
+        <div class="sport-header">
+            <h3>⚽ Football (Soccer)</h3>
+            <div class="sport-badge">National Champions 2024 & 2025</div>
+        </div>
+        <div class="sport-body">
+            <div class="sport-info">
+                <p><strong>Coach:</strong> Mr. Okwir James (CAF C License) | <strong>Assistant:</strong> Mr. Okello Moses</p>
+                <p>The school's football program has produced exceptional talent, with teams competing in the USSSA Boys' and Girls' National Football Championships. The school was selected to host the 2026 USSSA Boys' National Football Championship.</p>
+                <p><strong>Training Schedule:</strong> Tuesday & Thursday, 4:00 PM - 6:00 PM | Saturday, 8:00 AM - 10:00 AM</p>
+                <p><strong>Teams:</strong> Boys' Senior Team, Girls' Senior Team, Junior Teams (U15, U17)</p>
+            </div>
+            <div class="sport-stats">
+                <h4>🏆 Major Achievements</h4>
+                <ul class="achievement-list">
+                    <li>USSSA National Champions 2024</li>
+                    <li>USSSA National Champions 2025</li>
+                    <li>Lira City Champions (5 consecutive years)</li>
+                    <li>Northern Uganda Regional Champions 2022-2025</li>
+                    <li>Host of 2026 National Championship</li>
+                    <li>3 players called to National U17 Team</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Basketball -->
+    <div class="sport-card">
+        <div class="sport-header">
+            <h3>🏀 Basketball</h3>
+            <div class="sport-badge">Regional Champions 2025</div>
+        </div>
+        <div class="sport-body">
+            <div class="sport-info">
+                <p><strong>Coach:</strong> Mr. Okwir James | <strong>Assistant:</strong> Mr. Ocen Patrick</p>
+                <p>The basketball program has grown significantly, with both boys' and girls' teams competing in the Lira City Basketball League and USSSA championships. The school has a modern outdoor basketball court with floodlights for evening training.</p>
+                <p><strong>Training Schedule:</strong> Monday & Wednesday, 4:00 PM - 6:00 PM | Friday, 4:00 PM - 5:30 PM</p>
+                <p><strong>Teams:</strong> Boys' Varsity, Girls' Varsity, Junior Development</p>
+            </div>
+            <div class="sport-stats">
+                <h4>🏆 Major Achievements</h4>
+                <ul class="achievement-list">
+                    <li>Lira City Basketball Champions 2025 (Boys)</li>
+                    <li>USSSA Regional Semi-finalists 2025</li>
+                    <li>Girls' Team - Regional Quarter-finalists 2025</li>
+                    <li>Host of Lira City Inter-School Tournament 2025</li>
+                    <li>2 players selected for Regional All-Star Team</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Athletics -->
+    <div class="sport-card">
+        <div class="sport-header">
+            <h3>🏃 Athletics (Track & Field)</h3>
+            <div class="sport-badge">National Medalists 2025</div>
+        </div>
+        <div class="sport-body">
+            <div class="sport-info">
+                <p><strong>Coach:</strong> Mr. Okwir James (Athletics Specialist) | <strong>Assistant:</strong> Mr. Okello David</p>
+                <p>The athletics program trains students in sprinting (100m, 200m, 400m), middle distance (800m, 1500m), long distance (3000m, 5000m), hurdles, relays, long jump, high jump, and shot put.</p>
+                <p><strong>Training Schedule:</strong> Monday & Thursday, 4:00 PM - 5:30 PM | Saturday, 7:00 AM - 9:00 AM</p>
+                <p><strong>Categories:</strong> Sprinter, Middle Distance, Long Distance, Field Events</p>
+            </div>
+            <div class="sport-stats">
+                <h4>🏆 Major Achievements</h4>
+                <ul class="achievement-list">
+                    <li>3 Gold Medals at USSSA Nationals 2025</li>
+                    <li>5 Silver Medals at Regional Championships 2025</li>
+                    <li>School Record: 100m - 10.8 seconds</li>
+                    <li>2 students qualified for East African Schools Championships</li>
+                    <li>Best Boys' Team - Lira City Athletics Meet 2025</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Volleyball -->
+    <div class="sport-card">
+        <div class="sport-header">
+            <h3>🏐 Volleyball</h3>
+            <div class="sport-badge">Regional Runners-up 2025</div>
+        </div>
+        <div class="sport-body">
+            <div class="sport-info">
+                <p><strong>Coach:</strong> Ms. Among Sandra | <strong>Assistant:</strong> Mr. Ocen Patrick</p>
+                <p>The volleyball program focuses on skill development, teamwork, and competitive excellence. Both boys' and girls' teams participate in inter-school competitions and regional tournaments.</p>
+                <p><strong>Training Schedule:</strong> Tuesday & Friday, 4:00 PM - 6:00 PM | Wednesday, 4:00 PM - 5:30 PM</p>
+                <p><strong>Teams:</strong> Boys' Senior, Girls' Senior, Junior Development</p>
+            </div>
+            <div class="sport-stats">
+                <h4>🏆 Major Achievements</h4>
+                <ul class="achievement-list">
+                    <li>Girls' Team - Regional Runners-up 2025</li>
+                    <li>Boys' Team - Regional Quarter-finalists 2025</li>
+                    <li>Lira City Champions (Girls) - 2024, 2025</li>
+                    <li>3 players selected for Regional Select Team</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Netball -->
+    <div class="sport-card">
+        <div class="sport-header">
+            <h3>🏐 Netball</h3>
+            <div class="sport-badge">Lira City Champions (3 Years)</div>
+        </div>
+        <div class="sport-body">
+            <div class="sport-info">
+                <p><strong>Coach:</strong> Ms. Among Sandra | <strong>Assistant:</strong> Ms. Akello Grace</p>
+                <p>Netball is one of the strongest sports at Lira Secondary School, with the girls' team dominating local competitions and performing well at regional and national levels.</p>
+                <p><strong>Training Schedule:</strong> Tuesday & Friday, 4:00 PM - 6:00 PM | Saturday, 9:00 AM - 11:00 AM</p>
+                <p><strong>Teams:</strong> Senior Team (U20), Junior Team (U17)</p>
+            </div>
+            <div class="sport-stats">
+                <h4>🏆 Major Achievements</h4>
+                <ul class="achievement-list">
+                    <li>Lira City Champions (3 consecutive years: 2023, 2024, 2025)</li>
+                    <li>USSSA Regional Semi-finalists 2025</li>
+                    <li>Best Goalkeeper Award - National Championships 2025</li>
+                    <li>1 player called to National U18 Camp</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Facilities -->
+    <div class="content-card">
+        <h2>🏟️ Sports Facilities</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>⚽ Football Pitch</h4><p>Standard-size grass football field with goal posts, spectator stands, and floodlights for evening matches. Used for training and hosting tournaments.</p></div>
+            <div class="info-item"><h4>🏀 Basketball Court</h4><p>Outdoor concrete court with marked lines, adjustable hoops, and floodlights for evening training. Hosts Lira City League matches.</p></div>
+            <div class="info-item"><h4>🏐 Volleyball & Netball Courts</h4><p>Two dedicated courts (one for volleyball, one for netball) with professional nets and marked boundaries.</p></div>
+            <div class="info-item"><h4>🏃 Athletics Track</h4><p>400-meter grass track for sprint and distance training. Long jump pit and shot put area available.</p></div>
+            <div class="info-item"><h4>🏋️ Gymnasium</h4><p>Fitness center with weights, resistance equipment, and cardio machines for athlete conditioning. Open to sports team members.</p></div>
+            <div class="info-item"><h4>🔄 Changing Rooms</h4><p>Modern changing facilities with showers and lockers adjacent to the sports field.</p></div>
+        </div>
+    </div>
+
+    <!-- Sports Staff -->
+    <div class="content-card">
+        <h2>👨‍🏫 Sports Department Staff</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>⚽ Sports Director</h4><p>Mr. Okwir James<br>📞 +256 710 123457<br>Specializes in Football & Athletics</p></div>
+            <div class="info-item"><h4>🏀 Basketball & Volleyball Coach</h4><p>Mr. Ocen Patrick<br>📞 +256 709 012346</p></div>
+            <div class="info-item"><h4>🏐 Netball Coach</h4><p>Ms. Among Sandra<br>📞 +256 705 678902</p></div>
+            <div class="info-item"><h4>🏃 Fitness & Conditioning</h4><p>Mr. Okello David<br>📞 +256 707 890124</p></div>
+        </div>
+    </div>
+
+    <!-- Talent Identification -->
+    <div class="content-card">
+        <h2>🔍 Talent Identification & Development</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📅 Annual Sports Trials</h4><p>Held in January and July each year. Open to all students. Scouts from national teams and clubs attend trials.</p></div>
+            <div class="info-item"><h4>🏆 Inter-House Competitions</h4><p>Termly sports competitions to identify talent at the house level. Winners represent houses and qualify for school teams.</p></div>
+            <div class="info-item"><h4>📈 Development Pathway</h4><p>House Team → School Team → District → Regional → National → International</p></div>
+            <div class="info-item"><h4>🎓 Sports Scholarships</h4><p>Exceptional athletes may qualify for sports scholarships for secondary education and university placements.</p></div>
+        </div>
+    </div>
+
+    <!-- Upcoming Events -->
+    <div class="content-card">
+        <h2>📅 Upcoming Sports Events</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>🏆 2026 USSSA National Football Championship</h4><p><strong>Date:</strong> June 2026<br><strong>Venue:</strong> Lira Secondary School<br>School is the official host. All welcome to attend.</p></div>
+            <div class="info-item"><h4>⚽ Inter-House Football Tournament</h4><p><strong>Date:</strong> March 15-20, 2026<br>All four houses compete for the championship trophy.</p></div>
+            <div class="info-item"><h4>🏃 Annual Athletics Meet</h4><p><strong>Date:</strong> April 10-12, 2026<br>Open to all students. Prizes for winners.</p></div>
+            <div class="info-item"><h4>🏀 Lira City Basketball League</h4><p><strong>Dates:</strong> February - November 2026<br>Home matches at Lira Secondary School court.</p></div>
+        </div>
+    </div>
+
+    <!-- Contact Sports Department -->
+    <div class="content-card">
+        <h2>📞 Contact Sports Department</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📍 Location</h4><p>Sports Office, Next to Gymnasium<br>Lira Secondary School Campus</p></div>
+            <div class="info-item"><h4>📞 Phone</h4><p>Sports Director: +256 710 123457<br>Sports Secretary: +256 711 234568</p></div>
+            <div class="info-item"><h4>✉️ Email</h4><p>sports@lirasecondary.sc.ug</p></div>
+            <div class="info-item"><h4>🕒 Office Hours</h4><p>Monday - Friday: 8:00 AM - 5:00 PM<br>Saturday: 9:00 AM - 1:00 PM</p></div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container footer-top">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Lira Secondary School</h4><p>Government-aided, co-educational, day & boarding school since 1967. "No Pains No Gains"</p><div style="margin-top:15px;">📞 +256 772 570278<br>✉️ info@lirasecondary.sc.ug</div></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="#">School Profile</a></li><li><a href="#">Fee Structure</a></li><li><a href="#">Apply Online</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul class="footer-links"><li><a href="#">Download Forms</a></li><li><a href="#">Student Portal</a></li></ul></div>
+        </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>© 2026 Lira Secondary School | Excellence in Education | Developed by ICT Department</p></div></div>
+</footer>
+
+<script>
+    const toggleBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (toggleBtn) toggleBtn.addEventListener('click', () => navMenu.classList.toggle('show'));
+    document.querySelectorAll('.dropdown').forEach(d => { d.querySelector('> a')?.addEventListener('click', (e) => { if (window.innerWidth <= 992) { e.preventDefault(); d.classList.toggle('active'); } }); });
+</script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Blog - Lira Secondary School</title>
+    <meta name="description" content="Latest news, announcements, events, and updates from Lira Secondary School - Celebrating achievements, sharing stories, and keeping our community informed." />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FCFAF5;
+            color: #2C2A27;
+            line-height: 1.6;
+        }
+
+        :root {
+            --royal-teal: #0F4C5C;
+            --sunset-orange: #E06D2C;
+            --amber-glow: #F0A34B;
+            --cream-warm: #FEF8ED;
+            --stone-gray: #5A6268;
+            --deep-charcoal: #1E2A2E;
+            --white: #FFFFFF;
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .btn-primary {
+            background: var(--sunset-orange);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-primary:hover { background: #C45A1F; transform: translateY(-2px); }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--sunset-orange);
+            color: var(--sunset-orange);
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-outline:hover { background: var(--sunset-orange); color: white; }
+
+        .top-bar { background: var(--royal-teal); color: #E8E2D4; padding: 10px 0; font-size: 0.85rem; }
+        .top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .contact-info { display: flex; gap: 30px; flex-wrap: wrap; }
+        .contact-info span { display: inline-flex; align-items: center; gap: 8px; }
+        .social-links a { color: #E8E2D4; margin-left: 20px; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .social-links a:hover { color: var(--amber-glow); }
+
+        .main-header { background: var(--white); padding: 20px 0; box-shadow: 0 2px 15px rgba(0,0,0,0.03); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-icon { width: 70px; height: 70px; background: var(--sunset-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 32px; color: white; font-family: 'Playfair Display', serif; box-shadow: var(--shadow-sm); }
+        .logo-text h1 { font-size: 1.9rem; color: var(--royal-teal); }
+        .logo-text p { font-size: 0.7rem; letter-spacing: 2.5px; color: var(--sunset-orange); font-weight: 700; text-transform: uppercase; }
+        .action-buttons { display: flex; gap: 12px; }
+
+        .nav-wrapper { background: var(--deep-charcoal); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; list-style: none; gap: 2px; flex-wrap: wrap; }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a { display: block; padding: 16px 20px; color: white; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
+        .nav-links > li > a:hover { background: rgba(255,255,240,0.12); color: var(--amber-glow); }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 280px; opacity: 0; visibility: hidden; transition: 0.25s ease; border-radius: 16px; padding: 12px 0; box-shadow: var(--shadow-md); border-top: 4px solid var(--sunset-orange); z-index: 100; }
+        .dropdown-menu a { display: block; padding: 10px 22px; color: #2C2A27; text-decoration: none; font-size: 0.85rem; cursor: pointer; }
+        .dropdown-menu a:hover { background: var(--cream-warm); color: var(--sunset-orange); padding-left: 28px; }
+        .nav-links li:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 28px; color: white; cursor: pointer; }
+
+        .page-header { background: linear-gradient(135deg, var(--cream-warm) 0%, #F4EDE2 100%); padding: 60px 0; text-align: center; margin-bottom: 45px; }
+        .page-header h1 { font-size: 3rem; color: var(--royal-teal); margin-bottom: 15px; }
+        .page-header p { color: var(--stone-gray); max-width: 700px; margin: 0 auto; }
+
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 35px; margin-bottom: 50px; }
+        .blog-card { background: var(--white); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid #E8DDD0; transition: 0.3s; }
+        .blog-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--amber-glow); }
+        .blog-image { height: 220px; background: linear-gradient(135deg, var(--royal-teal), var(--sunset-orange)); display: flex; align-items: center; justify-content: center; font-size: 56px; color: white; }
+        .blog-content { padding: 25px; }
+        .blog-category { display: inline-block; background: var(--sunset-orange); color: white; padding: 4px 14px; border-radius: 30px; font-size: 0.7rem; font-weight: 600; margin-bottom: 12px; }
+        .blog-date { font-size: 0.75rem; color: var(--stone-gray); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .blog-title { font-size: 1.3rem; color: var(--royal-teal); margin-bottom: 12px; line-height: 1.3; }
+        .blog-excerpt { color: var(--stone-gray); font-size: 0.9rem; margin-bottom: 15px; line-height: 1.5; }
+        .read-more { color: var(--sunset-orange); font-weight: 600; text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 5px; }
+        .read-more:hover { gap: 10px; }
+
+        .sidebar { background: var(--cream-warm); padding: 25px; border-radius: 24px; margin-bottom: 30px; }
+        .sidebar h3 { color: var(--royal-teal); margin-bottom: 20px; font-size: 1.3rem; border-left: 3px solid var(--sunset-orange); padding-left: 12px; }
+        .category-list { list-style: none; }
+        .category-list li { margin-bottom: 12px; }
+        .category-list a { color: var(--stone-gray); text-decoration: none; transition: 0.2s; display: flex; justify-content: space-between; }
+        .category-list a:hover { color: var(--sunset-orange); padding-left: 5px; }
+
+        .pagination { display: flex; justify-content: center; gap: 12px; margin: 50px 0; }
+        .page-numbers { padding: 10px 16px; background: var(--white); border: 1px solid #E8DDD0; border-radius: 8px; text-decoration: none; color: var(--royal-teal); transition: 0.2s; }
+        .page-numbers:hover, .page-numbers.current { background: var(--sunset-orange); color: white; border-color: var(--sunset-orange); }
+
+        .newsletter { background: linear-gradient(135deg, var(--royal-teal), #0A3D4A); color: white; padding: 50px 0; margin-top: 30px; }
+        .newsletter-inner { text-align: center; max-width: 600px; margin: 0 auto; }
+        .newsletter h2 { color: white; margin-bottom: 15px; }
+        .newsletter-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; justify-content: center; }
+        .newsletter-form input { flex: 1; min-width: 250px; padding: 14px 20px; border: none; border-radius: 50px; font-size: 1rem; }
+        .newsletter-form button { background: var(--sunset-orange); color: white; border: none; padding: 14px 32px; border-radius: 50px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .newsletter-form button:hover { background: #C45A1F; }
+
+        .footer { background: var(--deep-charcoal); color: #D4CFC2; margin-top: 60px; }
+        .footer-top { padding: 60px 0 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 45px; }
+        .footer-col h4 { color: var(--amber-glow); margin-bottom: 22px; font-size: 1.2rem; }
+        .footer-links { list-style: none; }
+        .footer-links a { color: #D4CFC2; text-decoration: none; transition: 0.2s; }
+        .footer-links a:hover { color: var(--amber-glow); padding-left: 5px; }
+        .footer-bottom { background: #0F2428; text-align: center; padding: 22px 0; font-size: 0.85rem; }
+
+        @media (max-width: 992px) {
+            .mobile-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; background: var(--deep-charcoal); padding: 15px 0; }
+            .nav-links.show { display: flex; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; display: none; background: #2A3A3F; box-shadow: none; margin-top: 5px; }
+            .dropdown-menu a { color: white; }
+            .nav-links li:hover .dropdown-menu { display: none; }
+            .nav-links li.active .dropdown-menu { display: block; }
+            .page-header h1 { font-size: 2rem; }
+            .blog-grid { grid-template-columns: 1fr; }
+            .sidebar { margin-top: 30px; }
+        }
+
+        @media (min-width: 993px) {
+            .blog-layout { display: flex; gap: 40px; }
+            .blog-main { flex: 3; }
+            .blog-sidebar { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container top-flex">
+        <div class="contact-info">
+            <span>📞 +256 772 570278</span>
+            <span>📍 Inomo Road, Lira City, Uganda</span>
+            <span>✉️ info@lirasecondary.sc.ug</span>
+        </div>
+        <div class="social-links">
+            <a href="#">Facebook</a> <a href="#">X</a> <a href="#">Instagram</a> <a href="#">LinkedIn</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<div class="main-header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">LSS</div>
+            <div class="logo-text">
+                <h1>Lira Secondary School</h1>
+                <p>EXCELLENCE • INTEGRITY • SERVICE</p>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <a href="#" class="btn btn-primary">📝 Apply Online</a>
+            <a href="#" class="btn btn-secondary">💰 Fees Structure</a>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-wrapper">
+
+    <div class="container nav-container">
+        <button class="mobile-toggle" id="menuToggle">☰ MENU</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="Home.html">🏠 Home</a></li>
+            <li class="dropdown"><a>📖 School Info ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="School profile & History.html">School Profile & History</a></li>
+                    <li><a href="#">Mission & Vision</a></li>
+                    <li><a href="Administration team.html">Administration Team</a></li>
+                    <li><a href="Strategic Plan.html">Strategic Plan</a></li>
+                </ul>
+            </li>
+            <li class="dropdown"><a>🎓 Academics ▼</a>
+                <ul class="dropdown-menu"><li><a href="O'level Curriculum.html">O'Level Curriculum</a></li><li><a href="Subject Offered.html">Subjects Offered</a></li><li><a href="A'level combination.html">A'Level Combinations</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📌 Admission ▼</a>
+                <ul class="dropdown-menu"><li><a href="requirements.html">Requirements</a></li><li><a href="fees.html">Fees Structure</a></li><li><a href="boarding.html">Boarding Info</a></li></ul>
+            </li>
+            <li class="dropdown"><a>💻 ICT Hub ▼</a>
+                <ul class="dropdown-menu"><li><a href="ICT Department.html">ICT Department</a></li><li><a href="Digital literacy.html">Digital Literacy</a></li></ul>
+            </li>
+            <li class="dropdown"><a>⚽ Student Life ▼</a>
+                <ul class="dropdown-menu"><li><a href="Leadership.html">Leadership</a></li><li><a href="Clubs.html">Clubs & Societies</a></li><li><a href="Sports.html">Sports Excellence</a></li></ul>
+            </li>
+            <li class="dropdown"><a>🌟 Alumni ▼</a>
+                <ul class="dropdown-menu"><li><a href="Alumni Registration.html">Alumni Registration</a></li><li><a href="Notable Alumni.html">Notable Alumni</a></li></ul>
+            </li>
+            <li><a href="Blog.html">📰 Blog</a></li>
+            <li class="dropdown"><a>📸 Gallery ▼</a>
+                <ul class="dropdown-menu"><li><a href="Campus Tour.html">Campus Tour</a></li><li><a href="Events and Sports.html">Events & Sports</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📎 Downloads ▼</a>
+                <ul class="dropdown-menu"><li><a href="Prospectus.html">Prospectus</a></li><li><a href="Application.html">Application Forms</a></li></ul>
+            </li>
+            <li><a href="Contact.html">📞 Contact</a></li>
+        </ul>
+    </div>
+</div>
+<div class="page-header">
+    <div class="container">
+        <h1>Our Blog</h1>
+        <p>Latest news, announcements, and stories from Lira Secondary School</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="blog-layout">
+        <!-- Main Blog Content -->
+        <div class="blog-main">
+            <div class="blog-grid">
+                <!-- Blog Post 1 -->
+                <div class="blog-card">
+                    <div class="blog-image">🎤🏆</div>
+                    <div class="blog-content">
+                        <span class="blog-category">News & Announcements</span>
+                        <div class="blog-date">📅 February 12, 2026 | ✍️ Head of ICT</div>
+                        <h3 class="blog-title">Lira Secondary School to Host Regional Debate Trainings and Tournaments</h3>
+                        <p class="blog-excerpt">Lira Secondary School is set to take centre stage in advancing academic excellence and co-curricular development in Northern Uganda by hosting and participating in two major debate initiatives this February...</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+
+                <!-- Blog Post 2 -->
+                <div class="blog-card">
+                    <div class="blog-image">🎓🤝</div>
+                    <div class="blog-content">
+                        <span class="blog-category">Alumni</span>
+                        <div class="blog-date">📅 December 11, 2025 | ✍️ Head of ICT</div>
+                        <h3 class="blog-title">Class of 2016 Alumni unite to Give Back to the College</h3>
+                        <p class="blog-excerpt">As 2026 approaches, the Lira Secondary School Class of 2016 is gearing up to mark ten years since sitting their UACE exams—and they're doing it in style. Under the leadership of their committee, the alumni have launched a mentorship fund...</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+
+                <!-- Blog Post 3 -->
+                <div class="blog-card">
+                    <div class="blog-image">⚽🏅</div>
+                    <div class="blog-content">
+                        <span class="blog-category">Sports</span>
+                        <div class="blog-date">📅 November 15, 2025 | ✍️ Head of ICT</div>
+                        <h3 class="blog-title">Lira Secondary School selected to host 2026 National Boys Football</h3>
+                        <p class="blog-excerpt">Lira Secondary School has been officially selected to host the 2026 USSSA Boys' National Football Championship, according to a press release from the 43rd USSSA Annual General Meeting taking place in Kampala...</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+
+                <!-- Blog Post 4 -->
+                <div class="blog-card">
+                    <div class="blog-image">🎙️📢</div>
+                    <div class="blog-content">
+                        <span class="blog-category">News & Announcements</span>
+                        <div class="blog-date">📅 November 10, 2025 | ✍️ Head of ICT</div>
+                        <h3 class="blog-title">Lira Secondary School heads to UCC Debate Grand Finale</h3>
+                        <p class="blog-excerpt">Lira Secondary School has once again demonstrated its growing reputation for excellence in academics and public discourse after being invited to represent Northern Uganda in the 2025 Uganda Communications Commission National Debate Championship...</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+
+                <!-- Blog Post 5 -->
+                <div class="blog-card">
+                    <div class="blog-image">🌍⚽</div>
+                    <div class="blog-content">
+                        <span class="blog-category">Sports</span>
+                        <div class="blog-date">📅 November 8, 2025 | ✍️ Head of ICT</div>
+                        <h3 class="blog-title">LSS Students eye ISF Football World Cup 2026 in China</h3>
+                        <p class="blog-excerpt">Excitement is growing at Lira Secondary School as the International School Sport Federation (ISF) announced that the ISF Football World Cup 2026 will be hosted in Suzhou, China, from 17th to 24th May 2026. Our talented football squad is preparing for qualifiers...</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+
+                <!-- Blog Post 6 -->
+                <div class="blog-card">
+                    <div class="blog-image">📖💰</div>
+                    <div class="blog-content">
+                        <span class="blog-category">Announcements</span>
+                        <div class="blog-date">📅 October 30, 2025 | ✍️ Head of ICT</div>
+                        <h3 class="blog-title">Call for Sponsors for School Magazine</h3>
+                        <p class="blog-excerpt">The editorial team of Lira Secondary School Magazine project invites individuals, companies, organizations, and well-wishers to sponsor the 2026 Edition of the Lira Secondary School Magazine. The school magazine will showcase student creativity, academic achievements, and school history...</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <span class="page-numbers current">1</span>
+                <a href="#" class="page-numbers">2</a>
+                <a href="#" class="page-numbers">3</a>
+                <a href="#" class="page-numbers">Next →</a>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="blog-sidebar">
+            <div class="sidebar">
+                <h3>📂 Categories</h3>
+                <ul class="category-list">
+                    <li><a href="#">News & Announcements <span>(12)</span></a></li>
+                    <li><a href="#">Sports <span>(8)</span></a></li>
+                    <li><a href="#">Alumni <span>(6)</span></a></li>
+                    <li><a href="#">Academics <span>(10)</span></a></li>
+                    <li><a href="#">Student Life <span>(7)</span></a></li>
+                    <li><a href="#">Events <span>(5)</span></a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar">
+                <h3>📅 Recent Posts</h3>
+                <ul class="category-list">
+                    <li><a href="#">LSS to Host Regional Debate Trainings</a></li>
+                    <li><a href="#">Class of 2016 Alumni Give Back</a></li>
+                    <li><a href="#">LSS to Host 2026 National Football</a></li>
+                    <li><a href="#">UCC Debate Grand Finale</a></li>
+                    <li><a href="#">ISF Football World Cup 2026</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar">
+                <h3>📅 Archive</h3>
+                <ul class="category-list">
+                    <li><a href="#">February 2026</a></li>
+                    <li><a href="#">December 2025</a></li>
+                    <li><a href="#">November 2025</a></li>
+                    <li><a href="#">October 2025</a></li>
+                    <li><a href="#">September 2025</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar">
+                <h3>🏷️ Tags</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <span style="background: var(--white); padding: 5px 12px; border-radius: 30px; font-size: 0.75rem;">Debate</span>
+                    <span style="background: var(--white); padding: 5px 12px; border-radius: 30px; font-size: 0.75rem;">Football</span>
+                    <span style="background: var(--white); padding: 5px 12px; border-radius: 30px; font-size: 0.75rem;">Alumni</span>
+                    <span style="background: var(--white); padding: 5px 12px; border-radius: 30px; font-size: 0.75rem;">Sports</span>
+                    <span style="background: var(--white); padding: 5px 12px; border-radius: 30px; font-size: 0.75rem;">Scholarships</span>
+                    <span style="background: var(--white); padding: 5px 12px; border-radius: 30px; font-size: 0.75rem;">ICT</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Newsletter Section -->
+<div class="newsletter">
+    <div class="container newsletter-inner">
+        <h2>📧 Subscribe to Our Newsletter</h2>
+        <p>Stay updated with the latest news, events, and announcements from Lira Secondary School.</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit">Subscribe →</button>
+        </form>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container footer-top">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Lira Secondary School</h4><p>Government-aided, co-educational, day & boarding school since 1967. "No Pains No Gains"</p><div style="margin-top:15px;">📞 +256 772 570278<br>✉️ info@lirasecondary.sc.ug</div></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="#">School Profile</a></li><li><a href="#">Fee Structure</a></li><li><a href="#">Apply Online</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul class="footer-links"><li><a href="#">Download Forms</a></li><li><a href="#">Student Portal</a></li></ul></div>
+        </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>© 2026 Lira Secondary School | Excellence in Education | Developed by ICT Department</p></div></div>
+</footer>
+
+<script>
+    const toggleBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (toggleBtn) toggleBtn.addEventListener('click', () => navMenu.classList.toggle('show'));
+    document.querySelectorAll('.dropdown').forEach(d => { d.querySelector('> a')?.addEventListener('click', (e) => { if (window.innerWidth <= 992) { e.preventDefault(); d.classList.toggle('active'); } }); });
+</script>
+</body>
+</html>

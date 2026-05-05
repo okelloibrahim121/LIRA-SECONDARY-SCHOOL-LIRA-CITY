@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Alumni Registration - Lira Secondary School</title>
+    <meta name="description" content="Join the Lira Secondary School Alumni Association. Register as an alumnus, reconnect with former classmates, support school development, and access exclusive alumni benefits." />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FCFAF5;
+            color: #2C2A27;
+            line-height: 1.6;
+        }
+
+        :root {
+            --royal-teal: #0F4C5C;
+            --sunset-orange: #E06D2C;
+            --amber-glow: #F0A34B;
+            --cream-warm: #FEF8ED;
+            --stone-gray: #5A6268;
+            --deep-charcoal: #1E2A2E;
+            --white: #FFFFFF;
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .btn-primary {
+            background: var(--sunset-orange);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: #C45A1F; transform: translateY(-2px); }
+        .btn-secondary { background: var(--royal-teal); color: white; padding: 12px 32px; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-block; transition: 0.3s; }
+        .btn-secondary:hover { background: #0A3D4A; transform: translateY(-2px); }
+
+        .top-bar { background: var(--royal-teal); color: #E8E2D4; padding: 10px 0; font-size: 0.85rem; }
+        .top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .contact-info { display: flex; gap: 30px; flex-wrap: wrap; }
+        .contact-info span { display: inline-flex; align-items: center; gap: 8px; }
+        .social-links a { color: #E8E2D4; margin-left: 20px; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .social-links a:hover { color: var(--amber-glow); }
+
+        .main-header { background: var(--white); padding: 20px 0; box-shadow: 0 2px 15px rgba(0,0,0,0.03); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-icon { width: 70px; height: 70px; background: var(--sunset-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 32px; color: white; font-family: 'Playfair Display', serif; box-shadow: var(--shadow-sm); }
+        .logo-text h1 { font-size: 1.9rem; color: var(--royal-teal); }
+        .logo-text p { font-size: 0.7rem; letter-spacing: 2.5px; color: var(--sunset-orange); font-weight: 700; text-transform: uppercase; }
+        .action-buttons { display: flex; gap: 12px; }
+
+        .nav-wrapper { background: var(--deep-charcoal); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; list-style: none; gap: 2px; flex-wrap: wrap; }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a { display: block; padding: 16px 20px; color: white; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
+        .nav-links > li > a:hover { background: rgba(255,255,240,0.12); color: var(--amber-glow); }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 280px; opacity: 0; visibility: hidden; transition: 0.25s ease; border-radius: 16px; padding: 12px 0; box-shadow: var(--shadow-md); border-top: 4px solid var(--sunset-orange); z-index: 100; }
+        .dropdown-menu a { display: block; padding: 10px 22px; color: #2C2A27; text-decoration: none; font-size: 0.85rem; cursor: pointer; }
+        .dropdown-menu a:hover { background: var(--cream-warm); color: var(--sunset-orange); padding-left: 28px; }
+        .nav-links li:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 28px; color: white; cursor: pointer; }
+
+        .page-header { background: var(--cream-warm); padding: 50px 0; text-align: center; margin-bottom: 45px; border-bottom: 1px solid #E8DDD0; }
+        .page-header h1 { font-size: 2.8rem; color: var(--royal-teal); margin-bottom: 15px; }
+        .page-header p { color: var(--stone-gray); max-width: 700px; margin: 0 auto; }
+
+        .content-card { background: var(--white); padding: 35px; border-radius: 28px; margin-bottom: 35px; box-shadow: var(--shadow-sm); border: 1px solid #E8DDD0; }
+        .content-card h2 { color: var(--royal-teal); margin-bottom: 20px; font-size: 1.6rem; border-left: 4px solid var(--sunset-orange); padding-left: 15px; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; margin: 25px 0; }
+        .info-item { background: var(--cream-warm); padding: 24px; border-radius: 20px; transition: 0.2s; }
+        .info-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+        .info-item h4 { color: var(--royal-teal); margin-bottom: 12px; font-size: 1.2rem; }
+
+        .registration-form { background: var(--cream-warm); padding: 35px; border-radius: 28px; margin-top: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--royal-teal); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 1px solid #E8DDD0; border-radius: 12px; font-family: 'Inter', sans-serif; transition: 0.2s; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--sunset-orange); box-shadow: 0 0 0 3px rgba(224,109,44,0.1); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .form-row { grid-template-columns: 1fr; } }
+
+        .footer { background: var(--deep-charcoal); color: #D4CFC2; margin-top: 60px; }
+        .footer-top { padding: 60px 0 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 45px; }
+        .footer-col h4 { color: var(--amber-glow); margin-bottom: 22px; font-size: 1.2rem; }
+        .footer-links { list-style: none; }
+        .footer-links a { color: #D4CFC2; text-decoration: none; transition: 0.2s; }
+        .footer-links a:hover { color: var(--amber-glow); padding-left: 5px; }
+        .footer-bottom { background: #0F2428; text-align: center; padding: 22px 0; font-size: 0.85rem; }
+
+        @media (max-width: 992px) {
+            .mobile-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; background: var(--deep-charcoal); padding: 15px 0; }
+            .nav-links.show { display: flex; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; display: none; background: #2A3A3F; box-shadow: none; margin-top: 5px; }
+            .dropdown-menu a { color: white; }
+            .nav-links li:hover .dropdown-menu { display: none; }
+            .nav-links li.active .dropdown-menu { display: block; }
+            .page-header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container top-flex">
+        <div class="contact-info">
+            <span>📞 +256 772 570278</span>
+            <span>📍 Inomo Road, Lira City, Uganda</span>
+            <span>✉️ info@lirasecondary.sc.ug</span>
+        </div>
+        <div class="social-links">
+            <a href="#">Facebook</a> <a href="#">X</a> <a href="#">Instagram</a> <a href="#">LinkedIn</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<div class="main-header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">LSS</div>
+            <div class="logo-text">
+                <h1>Lira Secondary School</h1>
+                <p>EXCELLENCE • INTEGRITY • SERVICE</p>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <a href="#" class="btn btn-primary">📝 Apply Online</a>
+            <a href="#" class="btn btn-secondary">💰 Fees Structure</a>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-wrapper">
+
+    <div class="container nav-container">
+        <button class="mobile-toggle" id="menuToggle">☰ MENU</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="Home.html">🏠 Home</a></li>
+            <li class="dropdown"><a>📖 School Info ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="School profile & History.html">School Profile & History</a></li>
+                    <li><a href="#">Mission & Vision</a></li>
+                    <li><a href="Administration team.html">Administration Team</a></li>
+                    <li><a href="Strategic Plan.html">Strategic Plan</a></li>
+                </ul>
+            </li>
+            <li class="dropdown"><a>🎓 Academics ▼</a>
+                <ul class="dropdown-menu"><li><a href="O'level Curriculum.html">O'Level Curriculum</a></li><li><a href="Subject Offered.html">Subjects Offered</a></li><li><a href="A'level combination.html">A'Level Combinations</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📌 Admission ▼</a>
+                <ul class="dropdown-menu"><li><a href="requirements.html">Requirements</a></li><li><a href="fees.html">Fees Structure</a></li><li><a href="boarding.html">Boarding Info</a></li></ul>
+            </li>
+            <li class="dropdown"><a>💻 ICT Hub ▼</a>
+                <ul class="dropdown-menu"><li><a href="ICT Department.html">ICT Department</a></li><li><a href="Digital literacy.html">Digital Literacy</a></li></ul>
+            </li>
+            <li class="dropdown"><a>⚽ Student Life ▼</a>
+                <ul class="dropdown-menu"><li><a href="Leadership.html">Leadership</a></li><li><a href="Clubs.html">Clubs & Societies</a></li><li><a href="Sports.html">Sports Excellence</a></li></ul>
+            </li>
+            <li class="dropdown"><a>🌟 Alumni ▼</a>
+                <ul class="dropdown-menu"><li><a href="Alumni Registration.html">Alumni Registration</a></li><li><a href="Notable Alumni.html">Notable Alumni</a></li></ul>
+            </li>
+            <li><a href="Blog.html">📰 Blog</a></li>
+            <li class="dropdown"><a>📸 Gallery ▼</a>
+                <ul class="dropdown-menu"><li><a href="Campus Tour.html">Campus Tour</a></li><li><a href="Events and Sports.html">Events & Sports</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📎 Downloads ▼</a>
+                <ul class="dropdown-menu"><li><a href="Prospectus.html">Prospectus</a></li><li><a href="Application.html">Application Forms</a></li></ul>
+            </li>
+            <li><a href="Contact.html">📞 Contact</a></li>
+        </ul>
+    </div>
+</div>
+<div class="container">
+    <div class="content-card">
+        <h2>🌟 Welcome to the LSS Alumni Association</h2>
+        <p>The Lira Secondary School Alumni Association is a vibrant community of former students dedicated to staying connected, supporting current students, and contributing to the development of our beloved school. Since our founding in 1967, thousands of alumni have gone on to excel in various fields including medicine, law, engineering, education, business, and public service.</p>
+        <p>By registering as an alumnus, you become part of a network of over 15,000 former students across Uganda and around the world. Together, we celebrate our shared heritage and work towards a brighter future for Lira Secondary School.</p>
+    </div>
+
+    <div class="content-card">
+        <h2>📋 Registration Form</h2>
+        <p>Complete the form below to register as an alumnus of Lira Secondary School. All fields marked with * are required.</p>
+        
+        <form class="registration-form" action="#" method="POST">
+            <div class="form-row">
+                <div class="form-group"><label>Full Name *</label><input type="text" name="fullname" required placeholder="Enter your full name"></div>
+                <div class="form-group"><label>Year of Graduation *</label><select name="grad_year" required><option value="">Select Year</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2000-2005</option><option>1990-1999</option><option>1980-1989</option><option>1970-1979</option><option>1967-1969</option></select></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Email Address *</label><input type="email" name="email" required placeholder="your.email@example.com"></div>
+                <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" required placeholder="+256 XXX XXX XXX"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Current Location (City, Country) *</label><input type="text" name="location" required placeholder="e.g., Kampala, Uganda / London, UK"></div>
+                <div class="form-group"><label>Occupation / Profession</label><input type="text" name="occupation" placeholder="e.g., Doctor, Engineer, Teacher, Business Owner"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Class/Form Completed *</label><select name="class_completed" required><option value="">Select Class</option><option>S.4 (UCE) - 1967-1975</option><option>S.4 (UCE) - 1976-1985</option><option>S.4 (UCE) - 1986-1995</option><option>S.4 (UCE) - 1996-2005</option><option>S.4 (UCE) - 2006-2015</option><option>S.4 (UCE) - 2016-2025</option><option>S.6 (UACE) - 1967-1975</option><option>S.6 (UACE) - 1976-1985</option><option>S.6 (UACE) - 1986-1995</option><option>S.6 (UACE) - 1996-2005</option><option>S.6 (UACE) - 2006-2015</option><option>S.6 (UACE) - 2016-2025</option></select></div>
+                <div class="form-group"><label>House Name (if applicable)</label><input type="text" name="house" placeholder="e.g., Nile House, Victoria House"></div>
+            </div>
+            <div class="form-group"><label>Current Employer / Business Name</label><input type="text" name="employer" placeholder="Name of organization or business"></div>
+            <div class="form-group"><label>Brief Bio / Professional Highlights</label><textarea name="bio" rows="3" placeholder="Share your achievements, career highlights, or any other information you'd like fellow alumni to know..."></textarea></div>
+            <div class="form-group"><label>Interests (Select all that apply)</label><div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 10px;"><label style="display: flex; align-items: center; gap: 5px;"><input type="checkbox" name="interests[]" value="networking"> Networking</label><label style="display: flex; align-items: center; gap: 5px;"><input type="checkbox" name="interests[]" value="mentorship"> Mentorship</label><label style="display: flex; align-items: center; gap: 5px;"><input type="checkbox" name="interests[]" value="donations"> Donations/Support</label><label style="display: flex; align-items: center; gap: 5px;"><input type="checkbox" name="interests[]" value="events"> Alumni Events</label><label style="display: flex; align-items: center; gap: 5px;"><input type="checkbox" name="interests[]" value="career_talks"> Career Talks</label><label style="display: flex; align-items: center; gap: 5px;"><input type="checkbox" name="interests[]" value="projects"> Alumni Projects</label></div></div>
+            <div class="form-group"><label>Preferred Communication</label><div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 10px;"><label style="display: flex; align-items: center; gap: 5px;"><input type="radio" name="communication" value="email" checked> Email</label><label style="display: flex; align-items: center; gap: 5px;"><input type="radio" name="communication" value="whatsapp"> WhatsApp</label><label style="display: flex; align-items: center; gap: 5px;"><input type="radio" name="communication" value="sms"> SMS</label></div></div>
+            <div style="display: flex; gap: 15px; margin-top: 25px;"><button type="submit" class="btn-primary">✓ Submit Registration</button><button type="reset" class="btn-secondary" style="background: #5A6268;">Reset Form</button></div>
+            <p style="margin-top: 20px; font-size: 0.85rem; color: var(--stone-gray);">✅ Your information will be kept confidential and used only for alumni association communications.</p>
+        </form>
+    </div>
+
+    <div class="content-card">
+        <h2>✨ Benefits of Alumni Registration</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>🤝 Networking Opportunities</h4><p>Connect with fellow alumni across various professions and industries. Access our online alumni directory and attend networking events.</p></div>
+            <div class="info-item"><h4>📰 Alumni Newsletter</h4><p>Receive quarterly newsletters with school updates, alumni achievements, upcoming events, and opportunities to get involved.</p></div>
+            <div class="info-item"><h4>🎓 Career Support</h4><p>Access job postings, career mentorship programs, and professional development opportunities through the alumni network.</p></div>
+            <div class="info-item"><h4>🏅 Alumni Events</h4><p>Invitations to reunions, homecoming celebrations, sports tournaments, and special school events.</p></div>
+            <div class="info-item"><h4>📚 Library & Archives Access</h4><p>Access to school archives, yearbooks, historical records, and the opportunity to contribute your own memories.</p></div>
+            <div class="info-item"><h4>💝 Give Back</h4><p>Support current students through mentorship, scholarships, infrastructure projects, and career guidance programs.</p></div>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <h2>💝 Ways to Give Back</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>🎓 Scholarship Fund</h4><p>Support financially disadvantaged but academically talented students. Donations directly fund tuition, books, and supplies.</p></div>
+            <div class="info-item"><h4>🏗️ Infrastructure Projects</h4><p>Contribute to school development projects including classroom construction, laboratory equipment, and library resources.</p></div>
+            <div class="info-item"><h4>👨‍🏫 Mentorship Program</h4><p>Volunteer as a mentor for current students, offering career guidance, academic support, and life skills training.</p></div>
+            <div class="info-item"><h4>📚 Donate Books & Equipment</h4><p>Donate textbooks, computers, laboratory equipment, or sports gear to enhance the learning environment.</p></div>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <h2>📅 Upcoming Alumni Events</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>🎓 Class of 2016 Reunion</h4><p><strong>Date:</strong> June 15, 2026<br><strong>Venue:</strong> Lira Secondary School Campus<br>10-year reunion celebration. All Class of 2016 members invited.</p></div>
+            <div class="info-item"><h4>🏆 Alumni Homecoming Weekend</h4><p><strong>Date:</strong> August 20-22, 2026<br>Sports matches, campus tour, dinner gala. Open to all alumni.</p></div>
+            <div class="info-item"><h4>📚 Alumni Mentorship Day</h4><p><strong>Date:</strong> October 10, 2026<br>Career talks and mentorship sessions with current students.</p></div>
+            <div class="info-item"><h4>🎄 Annual Alumni Dinner</h4><p><strong>Date:</strong> December 20, 2026<br>End-of-year celebration and fundraising gala.</p></div>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <h2>📢 Stay Connected</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📱 Official WhatsApp Channel</h4><p>Join our alumni WhatsApp channel for real-time updates, announcements, and networking. Link provided after registration.</p></div>
+            <div class="info-item"><h4>📘 Facebook Group</h4><p>Lira Secondary School Alumni Association - Official. Over 5,000 members. Share memories and connect.</p></div>
+            <div class="info-item"><h4>📸 Instagram</h4><p>@LSS_Alumni - Follow for photos of events and alumni spotlights.</p></div>
+            <div class="info-item"><h4>🐦 X (Twitter)</h4><p>@LSS_Alumni - Latest updates and announcements.</p></div>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <h2>📞 Contact Alumni Office</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📍 Alumni Office Location</h4><p>Administration Block, Room 12<br>Lira Secondary School Campus</p></div>
+            <div class="info-item"><h4>📞 Phone</h4><p>Alumni Coordinator: +256 712 345678<br>Alumni Office: +256 713 456789</p></div>
+            <div class="info-item"><h4>✉️ Email</h4><p>alumni@lirasecondary.sc.ug</p></div>
+            <div class="info-item"><h4>🕒 Office Hours</h4><p>Monday - Friday: 9:00 AM - 4:00 PM<br>Saturday: 10:00 AM - 1:00 PM</p></div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container footer-top">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Lira Secondary School</h4><p>Government-aided, co-educational, day & boarding school since 1967. "No Pains No Gains"</p><div style="margin-top:15px;">📞 +256 772 570278<br>✉️ info@lirasecondary.sc.ug</div></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="#">School Profile</a></li><li><a href="#">Fee Structure</a></li><li><a href="#">Apply Online</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul class="footer-links"><li><a href="#">Download Forms</a></li><li><a href="#">Student Portal</a></li></ul></div>
+        </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>© 2026 Lira Secondary School | Excellence in Education | Developed by ICT Department</p></div></div>
+</footer>
+
+<script>
+    const toggleBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (toggleBtn) toggleBtn.addEventListener('click', () => navMenu.classList.toggle('show'));
+    document.querySelectorAll('.dropdown').forEach(d => { d.querySelector('> a')?.addEventListener('click', (e) => { if (window.innerWidth <= 992) { e.preventDefault(); d.classList.toggle('active'); } }); });
+</script>
+</body>
+</html>

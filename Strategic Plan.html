@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Strategic Plan - Lira Secondary School</title>
+    <meta name="description" content="Lira Secondary School Strategic Plan 2025-2030 - Our roadmap for academic excellence, infrastructure development, ICT integration, and holistic student development." />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FCFAF5;
+            color: #2C2A27;
+            line-height: 1.6;
+        }
+
+        :root {
+            --royal-teal: #0F4C5C;
+            --sunset-orange: #E06D2C;
+            --amber-glow: #F0A34B;
+            --cream-warm: #FEF8ED;
+            --stone-gray: #5A6268;
+            --deep-charcoal: #1E2A2E;
+            --white: #FFFFFF;
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .btn-primary {
+            background: var(--sunset-orange);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-primary:hover { background: #C45A1F; transform: translateY(-2px); }
+
+        /* Top Bar */
+        .top-bar { background: var(--royal-teal); color: #E8E2D4; padding: 10px 0; font-size: 0.85rem; }
+        .top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .contact-info { display: flex; gap: 30px; flex-wrap: wrap; }
+        .contact-info span { display: inline-flex; align-items: center; gap: 8px; }
+        .social-links a { color: #E8E2D4; margin-left: 20px; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .social-links a:hover { color: var(--amber-glow); }
+
+        /* Main Header */
+        .main-header { background: var(--white); padding: 20px 0; box-shadow: 0 2px 15px rgba(0,0,0,0.03); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-icon { width: 70px; height: 70px; background: var(--sunset-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 32px; color: white; font-family: 'Playfair Display', serif; box-shadow: var(--shadow-sm); }
+        .logo-text h1 { font-size: 1.9rem; color: var(--royal-teal); }
+        .logo-text p { font-size: 0.7rem; letter-spacing: 2.5px; color: var(--sunset-orange); font-weight: 700; text-transform: uppercase; }
+        .action-buttons { display: flex; gap: 12px; }
+
+        /* Navigation */
+        .nav-wrapper { background: var(--deep-charcoal); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; list-style: none; gap: 2px; flex-wrap: wrap; }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a { display: block; padding: 16px 20px; color: white; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
+        .nav-links > li > a:hover { background: rgba(255,255,240,0.12); color: var(--amber-glow); }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 280px; opacity: 0; visibility: hidden; transition: 0.25s ease; border-radius: 16px; padding: 12px 0; box-shadow: var(--shadow-md); border-top: 4px solid var(--sunset-orange); z-index: 100; }
+        .dropdown-menu a { display: block; padding: 10px 22px; color: #2C2A27; text-decoration: none; font-size: 0.85rem; cursor: pointer; }
+        .dropdown-menu a:hover { background: var(--cream-warm); color: var(--sunset-orange); padding-left: 28px; }
+        .nav-links li:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 28px; color: white; cursor: pointer; }
+
+        /* Page Header */
+        .page-header { background: var(--cream-warm); padding: 50px 0; text-align: center; margin-bottom: 45px; border-bottom: 1px solid #E8DDD0; }
+        .page-header h1 { font-size: 2.8rem; color: var(--royal-teal); margin-bottom: 15px; }
+        .page-header p { color: var(--stone-gray); max-width: 700px; margin: 0 auto; }
+
+        .content-card { background: var(--white); padding: 35px; border-radius: 28px; margin-bottom: 35px; box-shadow: var(--shadow-sm); border: 1px solid #E8DDD0; }
+        .content-card h2 { color: var(--royal-teal); margin-bottom: 20px; font-size: 1.6rem; border-left: 4px solid var(--sunset-orange); padding-left: 15px; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; margin: 25px 0; }
+        .info-item { background: var(--cream-warm); padding: 24px; border-radius: 20px; transition: 0.2s; }
+        .info-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+        .info-item h4 { color: var(--royal-teal); margin-bottom: 12px; font-size: 1.2rem; }
+        
+        .timeline { display: flex; flex-direction: column; gap: 20px; margin: 30px 0; }
+        .timeline-item { display: flex; gap: 20px; align-items: flex-start; padding: 15px; background: var(--cream-warm); border-radius: 16px; }
+        .timeline-year { min-width: 100px; background: var(--royal-teal); color: white; padding: 8px 16px; border-radius: 40px; text-align: center; font-weight: 700; }
+        .timeline-content { flex: 1; }
+        .timeline-content h4 { color: var(--royal-teal); margin-bottom: 8px; }
+
+        .progress-bar-container { background: #E8DDD0; border-radius: 30px; height: 12px; margin: 15px 0; overflow: hidden; }
+        .progress-bar { background: var(--sunset-orange); height: 100%; border-radius: 30px; }
+
+        .footer { background: var(--deep-charcoal); color: #D4CFC2; margin-top: 60px; }
+        .footer-top { padding: 60px 0 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 45px; }
+        .footer-col h4 { color: var(--amber-glow); margin-bottom: 22px; font-size: 1.2rem; }
+        .footer-links { list-style: none; }
+        .footer-links a { color: #D4CFC2; text-decoration: none; transition: 0.2s; }
+        .footer-links a:hover { color: var(--amber-glow); padding-left: 5px; }
+        .footer-bottom { background: #0F2428; text-align: center; padding: 22px 0; font-size: 0.85rem; }
+
+        @media (max-width: 992px) {
+            .mobile-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; background: var(--deep-charcoal); padding: 15px 0; }
+            .nav-links.show { display: flex; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; display: none; background: #2A3A3F; box-shadow: none; margin-top: 5px; }
+            .dropdown-menu a { color: white; }
+            .nav-links li:hover .dropdown-menu { display: none; }
+            .nav-links li.active .dropdown-menu { display: block; }
+            .page-header h1 { font-size: 2rem; }
+            .timeline-item { flex-direction: column; gap: 10px; }
+            .timeline-year { align-self: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container top-flex">
+        <div class="contact-info">
+            <span>📞 +256 772 570278</span>
+            <span>📍 Inomo Road, Lira City, Uganda</span>
+            <span>✉️ info@lirasecondary.sc.ug</span>
+        </div>
+        <div class="social-links">
+            <a href="#">Facebook</a> <a href="#">X</a> <a href="#">Instagram</a> <a href="#">LinkedIn</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<div class="main-header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">LSS</div>
+            <div class="logo-text">
+                <h1>Lira Secondary School</h1>
+                <p>EXCELLENCE • INTEGRITY • SERVICE</p>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <a href="#" class="btn btn-primary">📝 Apply Online</a>
+            <a href="#" class="btn btn-secondary">💰 Fees Structure</a>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-wrapper">
+
+    <div class="container nav-container">
+        <button class="mobile-toggle" id="menuToggle">☰ MENU</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="Home.html">🏠 Home</a></li>
+            <li class="dropdown"><a>📖 School Info ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="School profile & History.html">School Profile & History</a></li>
+                    <li><a href="#">Mission & Vision</a></li>
+                    <li><a href="Administration team.html">Administration Team</a></li>
+                    <li><a href="Strategic Plan.html">Strategic Plan</a></li>
+                </ul>
+            </li>
+            <li class="dropdown"><a>🎓 Academics ▼</a>
+                <ul class="dropdown-menu"><li><a href="O'level Curriculum.html">O'Level Curriculum</a></li><li><a href="Subject Offered.html">Subjects Offered</a></li><li><a href="A'level combination.html">A'Level Combinations</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📌 Admission ▼</a>
+                <ul class="dropdown-menu"><li><a href="requirements.html">Requirements</a></li><li><a href="fees.html">Fees Structure</a></li><li><a href="boarding.html">Boarding Info</a></li></ul>
+            </li>
+            <li class="dropdown"><a>💻 ICT Hub ▼</a>
+                <ul class="dropdown-menu"><li><a href="ICT Department.html">ICT Department</a></li><li><a href="Digital literacy.html">Digital Literacy</a></li></ul>
+            </li>
+            <li class="dropdown"><a>⚽ Student Life ▼</a>
+                <ul class="dropdown-menu"><li><a href="Leadership.html">Leadership</a></li><li><a href="Clubs.html">Clubs & Societies</a></li><li><a href="Sports.html">Sports Excellence</a></li></ul>
+            </li>
+            <li class="dropdown"><a>🌟 Alumni ▼</a>
+                <ul class="dropdown-menu"><li><a href="Alumni Registration.html">Alumni Registration</a></li><li><a href="Notable Alumni.html">Notable Alumni</a></li></ul>
+            </li>
+            <li><a href="Blog.html">📰 Blog</a></li>
+            <li class="dropdown"><a>📸 Gallery ▼</a>
+                <ul class="dropdown-menu"><li><a href="Campus Tour.html">Campus Tour</a></li><li><a href="Events and Sports.html">Events & Sports</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📎 Downloads ▼</a>
+                <ul class="dropdown-menu"><li><a href="Prospectus.html">Prospectus</a></li><li><a href="Application.html">Application Forms</a></li></ul>
+            </li>
+            <li><a href="Contact.html">📞 Contact</a></li>
+        </ul>
+    </div>
+</div>
+<!-- Page Content -->
+<div class="page-header">
+    <div class="container">
+        <h1>Strategic Plan 2025-2030</h1>
+        <p>Our roadmap for academic excellence, infrastructure development, ICT integration, and holistic student development</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Executive Summary -->
+    <div class="content-card">
+        <h2>📈 Executive Summary</h2>
+        <p>The Lira Secondary School Strategic Plan 2025-2030 outlines our commitment to academic excellence, infrastructure development, and holistic student formation. This five-year roadmap is designed to transform the school into a center of excellence in Northern Uganda and beyond.</p>
+        <p>Developed through extensive consultation with stakeholders including teachers, parents, alumni, and education experts, this plan sets ambitious yet achievable goals aligned with the Uganda National Development Plan and Sustainable Development Goal 4 (Quality Education).</p>
+        <div class="progress-bar-container"><div class="progress-bar" style="width: 20%;"></div></div>
+        <p style="text-align: center; font-size: 0.85rem;">Strategic Plan Progress: 20% (Year 1 of 5)</p>
+    </div>
+
+    <!-- Strategic Vision -->
+    <div class="content-card">
+        <h2>🎯 Strategic Vision & Mission Alignment</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <h4>🌟 Our Vision</h4>
+                <p>To provide fundamental education for sustainable development and to nurture God-fearing citizens who are self-reliant and contribute positively to society.</p>
+            </div>
+            <div class="info-item">
+                <h4>📖 Our Mission</h4>
+                <p>To develop intellectual capacity that provides a progressive learning structure, enabling students to achieve academic excellence, moral integrity, and practical skills for lifelong success.</p>
+            </div>
+            <div class="info-item">
+                <h4>🎯 2030 Aspiration</h4>
+                <p>By 2030, Lira Secondary School aims to be recognized as the leading secondary school in Northern Uganda, with 100% UNEB pass rate, state-of-the-art facilities, and a reputation for producing well-rounded, responsible citizens.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Six Strategic Pillars -->
+    <div class="content-card">
+        <h2>🏛️ Six Strategic Pillars</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <h4>📚 1. Academic Excellence</h4>
+                <p>Improve UNEB pass rate from 90% to 100% by 2028. Strengthen subject mastery, examination preparedness, and continuous assessment systems.</p>
+                <div class="progress-bar-container"><div class="progress-bar" style="width: 40%;"></div></div>
+            </div>
+            <div class="info-item">
+                <h4>🏗️ 2. Infrastructure Development</h4>
+                <p>Construct 2 new science laboratories, expand library, build modern classroom block, and upgrade sports facilities.</p>
+                <div class="progress-bar-container"><div class="progress-bar" style="width: 15%;"></div></div>
+            </div>
+            <div class="info-item">
+                <h4>💻 3. ICT Integration</h4>
+                <p>Digitize administrative processes, expand computer lab to 100+ computers, implement e-learning platforms, and introduce coding programs.</p>
+                <div class="progress-bar-container"><div class="progress-bar" style="width: 25%;"></div></div>
+            </div>
+            <div class="info-item">
+                <h4>👨‍🏫 4. Teacher Development</h4>
+                <p>Continuous professional development for all staff, specialized training for laboratory instructors, and mentorship programs for new teachers.</p>
+                <div class="progress-bar-container"><div class="progress-bar" style="width: 30%;"></div></div>
+            </div>
+            <div class="info-item">
+                <h4>⚽ 5. Co-curricular Excellence</h4>
+                <p>Strengthen sports programs, expand clubs and societies, host regional and national competitions, and nurture talent identification.</p>
+                <div class="progress-bar-container"><div class="progress-bar" style="width: 35%;"></div></div>
+            </div>
+            <div class="info-item">
+                <h4>🤝 6. Community Engagement</h4>
+                <p>Enhance parent participation, strengthen alumni relations, establish partnerships with local businesses and universities, and expand scholarship programs.</p>
+                <div class="progress-bar-container"><div class="progress-bar" style="width: 20%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Implementation Timeline -->
+    <div class="content-card">
+        <h2>📅 Implementation Timeline</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">2025</div>
+                <div class="timeline-content"><h4>Year 1: Foundation & Assessment</h4><p>Complete baseline assessment, launch ICT digitization project, begin teacher professional development programs, initiate alumni registration drive.</p></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2026</div>
+                <div class="timeline-content"><h4>Year 2: Infrastructure Launch</h4><p>Begin construction of first science laboratory, expand computer lab to 70 computers, launch coding club, host national football championship.</p></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2027</div>
+                <div class="timeline-content"><h4>Year 3: Academic Enhancement</h4><p>Complete library expansion, implement new assessment system, achieve 95% UNEB pass rate, launch scholarship program for needy students.</p></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2028</div>
+                <div class="timeline-content"><h4>Year 4: Excellence Consolidation</h4><p>Complete second science laboratory, achieve 100% UNEB pass rate, fully digitize administrative processes, establish alumni endowment fund.</p></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2029-2030</div>
+                <div class="timeline-content"><h4>Year 5-6: Sustainability & Legacy</h4><p>Review and refine strategic goals, ensure sustainability of programs, position school as regional model, develop next strategic plan.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Performance Indicators -->
+    <div class="content-card">
+        <h2>📊 Key Performance Indicators (KPIs)</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>🎓 Academic KPIs</h4><p>UNEB Pass Rate: Target 100% by 2028<br>Student to Teacher Ratio: 25:1<br>Subject Pass Rate: Above 90% in all core subjects</p></div>
+            <div class="info-item"><h4>🏗️ Infrastructure KPIs</h4><p>New Science Laboratories: 2 by 2028<br>Computer Lab Capacity: 100+ computers by 2028<br>Library Capacity: 5,000+ books by 2027</p></div>
+            <div class="info-item"><h4>💻 ICT KPIs</h4><p>Students Trained in Digital Literacy: 100% by 2027<br>Administrative Processes Digitized: 90% by 2028<br>E-learning Platforms: 3 by 2026</p></div>
+            <div class="info-item"><h4>👨‍🏫 Teacher Development KPIs</h4><p>Teachers with Specialized Training: 100% by 2027<br>Annual Professional Development Hours: 40+ per teacher<br>Teacher Retention Rate: 95%</p></div>
+            <div class="info-item"><h4>⚽ Co-curricular KPIs</h4><p>Active Clubs and Societies: 15+ by 2027<br>Annual Sports Championships Hosted: 2 by 2027<br>Students in Leadership Positions: 20% by 2028</p></div>
+            <div class="info-item"><h4>🤝 Community KPIs</h4><p>Alumni Registered: 1,000+ by 2028<br>Annual Parent-Teacher Meetings: 4 per year<br>Scholarships Awarded: 50+ annually</p></div>
+        </div>
+    </div>
+
+    <!-- Budget & Resources -->
+    <div class="content-card">
+        <h2>💰 Budget & Resource Mobilization</h2>
+        <p>The strategic plan requires an estimated investment of UGX 4.5 billion over the five-year period. Resources will be mobilized through:</p>
+        <ul style="margin-left: 20px; margin-top: 15px;">
+            <li><strong>Government Funding:</strong> 40% - Capitation grants and development funding from Ministry of Education</li>
+            <li><strong>School Fees & PTA Contributions:</strong> 30% - Strategic fee adjustments and parent contributions</li>
+            <li><strong>Alumni & Development Partners:</strong> 20% - Alumni donations, corporate sponsorships, and partnerships</li>
+            <li><strong>Income Generating Activities:</strong> 10% - School farm proceeds, rental income, and other revenue streams</li>
+        </ul>
+        <div class="progress-bar-container"><div class="progress-bar" style="width: 25%;"></div></div>
+        <p style="margin-top: 15px;"><strong>Funding Secured to Date (2025):</strong> UGX 1.1 Billion (25% of target)</p>
+    </div>
+
+    <!-- Risk Management -->
+    <div class="content-card">
+        <h2>⚠️ Risk Management</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>Financial Risk</h4><p>Insufficient funding for planned projects.<br><strong>Mitigation:</strong> Diversify funding sources, establish contingency budget, phased implementation.</p></div>
+            <div class="info-item"><h4>Implementation Risk</h4><p>Delays in project completion.<br><strong>Mitigation:</strong> Regular monitoring and evaluation, quarterly progress reviews, dedicated implementation committee.</p></div>
+            <div class="info-item"><h4>Stakeholder Risk</h4><p>Low stakeholder engagement.<br><strong>Mitigation:</strong> Regular communication, stakeholder forums, feedback mechanisms, transparency in reporting.</p></div>
+            <div class="info-item"><h4>External Risk</h4><p>Policy changes or economic challenges.<br><strong>Mitigation:</strong> Flexible planning, advocacy engagement, adaptive management approach.</p></div>
+        </div>
+    </div>
+
+    <!-- Monitoring & Evaluation -->
+    <div class="content-card">
+        <h2>📋 Monitoring & Evaluation Framework</h2>
+        <p>The Strategic Plan will be monitored through a robust M&E framework with:</p>
+        <ul style="margin-left: 20px; margin-top: 15px;">
+            <li><strong>Quarterly Progress Reviews</strong> by the School Administration</li>
+            <li><strong>Bi-Annual Reports</strong> to the Board of Governors</li>
+            <li><strong>Annual Stakeholder Meetings</strong> to review progress and gather feedback</li>
+            <li><strong>External Evaluation</strong> at mid-point (2027) and end of plan (2030)</li>
+        </ul>
+        <div class="progress-bar-container"><div class="progress-bar" style="width: 20%;"></div></div>
+        <p style="margin-top: 15px;">Plan progress will be published on the school website and shared with all stakeholders.</p>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container footer-top">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Lira Secondary School</h4><p>Government-aided, co-educational, day & boarding school since 1967. "No Pains No Gains"</p><div style="margin-top:15px;">📞 +256 772 570278<br>✉️ info@lirasecondary.sc.ug</div></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="#">School Profile</a></li><li><a href="#">Fee Structure</a></li><li><a href="#">Apply Online</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul class="footer-links"><li><a href="#">Download Forms</a></li><li><a href="#">Student Portal</a></li></ul></div>
+        </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>© 2026 Lira Secondary School | Excellence in Education | Developed by ICT Department</p></div></div>
+</footer>
+
+<script>
+    const toggleBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (toggleBtn) toggleBtn.addEventListener('click', () => navMenu.classList.toggle('show'));
+
+    document.querySelectorAll('.dropdown').forEach(dropdown => {
+        const trigger = dropdown.querySelector('> a');
+        if (trigger) trigger.addEventListener('click', (e) => {
+            if (window.innerWidth <= 992) { e.preventDefault(); dropdown.classList.toggle('active'); }
+        });
+    });
+</script>
+</body>
+</html>

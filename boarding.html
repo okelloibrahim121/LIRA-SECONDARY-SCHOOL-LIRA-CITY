@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Boarding Information - Lira Secondary School</title>
+    <meta name="description" content="Comprehensive boarding information for Lira Secondary School - modern dormitories, meals, daily routine, rules, and boarding life for boys and girls." />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FCFAF5;
+            color: #2C2A27;
+            line-height: 1.6;
+        }
+
+        :root {
+            --royal-teal: #0F4C5C;
+            --sunset-orange: #E06D2C;
+            --amber-glow: #F0A34B;
+            --cream-warm: #FEF8ED;
+            --stone-gray: #5A6268;
+            --deep-charcoal: #1E2A2E;
+            --white: #FFFFFF;
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .btn-primary {
+            background: var(--sunset-orange);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-primary:hover { background: #C45A1F; transform: translateY(-2px); }
+
+        /* Top Bar */
+        .top-bar { background: var(--royal-teal); color: #E8E2D4; padding: 10px 0; font-size: 0.85rem; }
+        .top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .contact-info { display: flex; gap: 30px; flex-wrap: wrap; }
+        .contact-info span { display: inline-flex; align-items: center; gap: 8px; }
+        .social-links a { color: #E8E2D4; margin-left: 20px; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .social-links a:hover { color: var(--amber-glow); }
+
+        /* Main Header */
+        .main-header { background: var(--white); padding: 20px 0; box-shadow: 0 2px 15px rgba(0,0,0,0.03); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-icon { width: 70px; height: 70px; background: var(--sunset-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 32px; color: white; font-family: 'Playfair Display', serif; box-shadow: var(--shadow-sm); }
+        .logo-text h1 { font-size: 1.9rem; color: var(--royal-teal); }
+        .logo-text p { font-size: 0.7rem; letter-spacing: 2.5px; color: var(--sunset-orange); font-weight: 700; text-transform: uppercase; }
+        .action-buttons { display: flex; gap: 12px; }
+
+        /* Navigation */
+        .nav-wrapper { background: var(--deep-charcoal); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; list-style: none; gap: 2px; flex-wrap: wrap; }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a { display: block; padding: 16px 20px; color: white; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
+        .nav-links > li > a:hover { background: rgba(255,255,240,0.12); color: var(--amber-glow); }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 280px; opacity: 0; visibility: hidden; transition: 0.25s ease; border-radius: 16px; padding: 12px 0; box-shadow: var(--shadow-md); border-top: 4px solid var(--sunset-orange); z-index: 100; }
+        .dropdown-menu a { display: block; padding: 10px 22px; color: #2C2A27; text-decoration: none; font-size: 0.85rem; cursor: pointer; }
+        .dropdown-menu a:hover { background: var(--cream-warm); color: var(--sunset-orange); padding-left: 28px; }
+        .nav-links li:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 28px; color: white; cursor: pointer; }
+
+        /* Page Header */
+        .page-header { background: var(--cream-warm); padding: 50px 0; text-align: center; margin-bottom: 45px; border-bottom: 1px solid #E8DDD0; }
+        .page-header h1 { font-size: 2.8rem; color: var(--royal-teal); margin-bottom: 15px; }
+        .page-header p { color: var(--stone-gray); max-width: 700px; margin: 0 auto; }
+
+        .content-card { background: var(--white); padding: 35px; border-radius: 28px; margin-bottom: 35px; box-shadow: var(--shadow-sm); border: 1px solid #E8DDD0; }
+        .content-card h2 { color: var(--royal-teal); margin-bottom: 20px; font-size: 1.6rem; border-left: 4px solid var(--sunset-orange); padding-left: 15px; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; margin: 25px 0; }
+        .info-item { background: var(--cream-warm); padding: 24px; border-radius: 20px; transition: 0.2s; }
+        .info-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+        .info-item h4 { color: var(--royal-teal); margin-bottom: 12px; font-size: 1.2rem; }
+
+        .schedule-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 20px; overflow: hidden; margin: 25px 0; box-shadow: var(--shadow-sm); }
+        .schedule-table th { background: var(--royal-teal); color: white; padding: 14px; text-align: left; font-weight: 600; }
+        .schedule-table td { padding: 12px 15px; border-bottom: 1px solid #E8DDD0; }
+        .schedule-table tr:hover { background: var(--cream-warm); }
+
+        .footer { background: var(--deep-charcoal); color: #D4CFC2; margin-top: 60px; }
+        .footer-top { padding: 60px 0 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 45px; }
+        .footer-col h4 { color: var(--amber-glow); margin-bottom: 22px; font-size: 1.2rem; }
+        .footer-links { list-style: none; }
+        .footer-links a { color: #D4CFC2; text-decoration: none; transition: 0.2s; }
+        .footer-links a:hover { color: var(--amber-glow); padding-left: 5px; }
+        .footer-bottom { background: #0F2428; text-align: center; padding: 22px 0; font-size: 0.85rem; }
+
+        @media (max-width: 992px) {
+            .mobile-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; background: var(--deep-charcoal); padding: 15px 0; }
+            .nav-links.show { display: flex; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; display: none; background: #2A3A3F; box-shadow: none; margin-top: 5px; }
+            .dropdown-menu a { color: white; }
+            .nav-links li:hover .dropdown-menu { display: none; }
+            .nav-links li.active .dropdown-menu { display: block; }
+            .page-header h1 { font-size: 2rem; }
+            .schedule-table th, .schedule-table td { padding: 8px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container top-flex">
+        <div class="contact-info">
+            <span>📞 +256 772 570278</span>
+            <span>📍 Inomo Road, Lira City, Uganda</span>
+            <span>✉️ info@lirasecondary.sc.ug</span>
+        </div>
+        <div class="social-links">
+            <a href="#">Facebook</a> <a href="#">X</a> <a href="#">Instagram</a> <a href="#">LinkedIn</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<div class="main-header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">LSS</div>
+            <div class="logo-text">
+                <h1>Lira Secondary School</h1>
+                <p>EXCELLENCE • INTEGRITY • SERVICE</p>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <a href="#" class="btn btn-primary">📝 Apply Online</a>
+            <a href="#" class="btn btn-secondary">💰 Fees Structure</a>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-wrapper">
+
+    <div class="container nav-container">
+        <button class="mobile-toggle" id="menuToggle">☰ MENU</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="Home.html">🏠 Home</a></li>
+            <li class="dropdown"><a>📖 School Info ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="School profile & History.html">School Profile & History</a></li>
+                    <li><a href="#">Mission & Vision</a></li>
+                    <li><a href="Administration team.html">Administration Team</a></li>
+                    <li><a href="Strategic Plan.html">Strategic Plan</a></li>
+                </ul>
+            </li>
+            <li class="dropdown"><a>🎓 Academics ▼</a>
+                <ul class="dropdown-menu"><li><a href="O'level Curriculum.html">O'Level Curriculum</a></li><li><a href="Subject Offered.html">Subjects Offered</a></li><li><a href="A'level combination.html">A'Level Combinations</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📌 Admission ▼</a>
+                <ul class="dropdown-menu"><li><a href="requirements.html">Requirements</a></li><li><a href="fees.html">Fees Structure</a></li><li><a href="boarding.html">Boarding Info</a></li></ul>
+            </li>
+            <li class="dropdown"><a>💻 ICT Hub ▼</a>
+           <ul class="dropdown-menu"><li><a href="ICT Department.html">ICT Department</a></li><li><a href="Digital literacy.html">Digital Literacy</a></li></ul>
+            </li>
+            <li class="dropdown"><a>⚽ Student Life ▼</a>
+                <ul class="dropdown-menu"><li><a href="Leadership.html">Leadership</a></li><li><a href="Clubs.html">Clubs & Societies</a></li><li><a href="Sports.html">Sports Excellence</a></li></ul>
+            </li>
+            <li class="dropdown"><a>🌟 Alumni ▼</a>
+                <ul class="dropdown-menu"><li><a href="Alumni Registration.html">Alumni Registration</a></li><li><a href="Notable Alumni.html">Notable Alumni</a></li></ul>
+            </li>
+            <li><a href="Blog.html">📰 Blog</a></li>
+            <li class="dropdown"><a>📸 Gallery ▼</a>
+                <ul class="dropdown-menu"><li><a href="Campus Tour.html">Campus Tour</a></li><li><a href="Events and Sports.html">Events & Sports</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📎 Downloads ▼</a>
+                <ul class="dropdown-menu"><li><a href="Prospectus.html">Prospectus</a></li><li><a href="Application.html">Application Forms</a></li></ul>
+            </li>
+            <li><a href="Contact.html">📞 Contact</a></li>
+        </ul>
+    </div>
+</div>
+<!-- Page Content -->
+<div class="page-header">
+    <div class="container">
+        <h1>Boarding Information</h1>
+        <p>Your home away from home - Safe, comfortable, and conducive boarding environment for academic excellence</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Overview -->
+    <div class="content-card">
+        <h2>🏡 Welcome to Boarding Life at Lira Secondary School</h2>
+        <p>Lira Secondary School offers modern boarding facilities for both boys and girls, providing a safe, nurturing, and academically stimulating environment. Our boarding section is designed to be a "home away from home" where students can focus on their studies while developing independence, responsibility, and lifelong friendships.</p>
+        <p>With 14 modern dormitory blocks (7 for boys, 7 for girls) accommodating over 1,200 boarding students, we ensure comfortable living conditions with 24/7 supervision by qualified house parents and matrons.</p>
+    </div>
+
+    <!-- Dormitory Facilities -->
+    <div class="content-card">
+        <h2>🛏️ Dormitory Facilities</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>🏠 Boys' Dormitories</h4><p>7 modern dormitory blocks<br>Separate sections for O'Level and A'Level boys<br>Each dormitory: 60-80 beds<br>Senior prefects assigned per dormitory</p></div>
+            <div class="info-item"><h4>🏠 Girls' Dormitories</h4><p>7 modern dormitory blocks<br>Separate sections for O'Level and A'Level girls<br>Matrons available 24/7<br>Enhanced security measures</p></div>
+            <div class="info-item"><h4>🛋️ Dormitory Amenities</h4><p>Bunk beds with mattresses<br>Personal lockable cupboard per student<br>Study desks and reading lamps<br>Common room with TV and board games</p></div>
+            <div class="info-item"><h4>🚿 Washroom Facilities</h4><p>Modern flush toilets and showers<br>Hot water available (mornings and evenings)<br>Separate bathing schedules<br>Laundry services available</p></div>
+            <div class="info-item"><h4>🔐 Security</h4><p>24/7 security guards at dormitory gates<br>Strict visitor policy<br>Night patrols by security staff<br>Emergency lighting in all dormitories</p></div>
+            <div class="info-item"><h4>🏥 Health Care</h4><p>School nurse on call 24/7<br>First aid kit in each dormitory<br>Partnership with Lira Regional Referral Hospital<br>Regular health inspections</p></div>
+        </div>
+    </div>
+
+    <!-- Daily Routine -->
+    <div class="content-card">
+        <h2>⏰ Daily Boarding Routine</h2>
+        <table class="schedule-table">
+            <thead>
+                <tr><th>Time</th><th>Activity</th><th>Details</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>5:30 AM</td><td>Wake Up Bell</td><td>Students rise, make beds, personal hygiene</td></tr>
+                <tr><td>5:45 AM - 6:45 AM</td><td>Morning Prep/Study</td><td>Quiet study time in dormitory or classroom</td></tr>
+                <tr><td>6:45 AM - 7:15 AM</td><td>Morning Tea & Breakfast</td><td>Light breakfast with tea/bread and porridge</td></tr>
+                <tr><td>7:15 AM - 7:30 AM</td><td>Dormitory Inspection</td><td>House master/matron inspects cleanliness</td></tr>
+                <tr><td>7:30 AM - 2:30 PM</td><td>School Day</td><td>Classes, breaks, lunch break (1:00 PM - 2:00 PM)</td></tr>
+                <tr><td>2:30 PM - 4:00 PM</td><td>Lunch & Rest</td><td>Main meal of the day, rest period</td></tr>
+                <tr><td>4:00 PM - 5:30 PM</td><td>Sports & Activities</td><td>Sports, clubs, co-curricular activities</td></tr>
+                <tr><td>5:30 PM - 6:30 PM</td><td>Evening Prep/Study</td><td>Supervised homework and revision</td></tr>
+                <tr><td>6:30 PM - 7:30 PM</td><td>Dinner</td><td>Evening meal preparation</td></tr>
+                <tr><td>7:30 PM - 9:30 PM</td><td>Evening Study</td><td>Silent study, teacher supervision</td></tr>
+                <tr><td>9:30 PM - 10:00 PM</td><td>Evening Tea & Freshen Up</td><td>Light refreshment, personal time</td></tr>
+                <tr><td>10:00 PM</td><td>Lights Out</td><td>All students in beds, quiet time begins</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Meal Program -->
+    <div class="content-card">
+        <h2>🍽️ Meal Program</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>🍞 Breakfast (6:45 AM - 7:15 AM)</h4><p>Porridge, tea, bread with margarine/peanut butter<br>Occasional: Chapati, mandazi, boiled eggs</p></div>
+            <div class="info-item"><h4>🍚 Lunch (12:30 PM - 1:30 PM)</h4><p>Main meal of the day<br>Rice, posho, beans, peas, groundnuts, vegetables<br>Meat (chicken/beef/fish) once per week</p></div>
+            <div class="info-item"><h4>🥣 Dinner (6:30 PM - 7:30 PM)</h4><p>Balanced meal with carbohydrates and protein<br>Posho, rice, beans, greens, occasional meat/fish</p></div>
+            <div class="info-item"><h4>☕ Evening Tea (9:30 PM)</h4><p>Tea, bread/biscuits before bedtime study</p></div>
+            <div class="info-item"><h4>🥤 Weekend Specials</h4><p>Soda on Saturdays (special occasions)<br>More varied menu including matooke, sweet potatoes</p></div>
+            <div class="info-item"><h4>🥗 Dietary Considerations</h4><p>Special dietary arrangements available for medical conditions (with doctor's note). Halal and vegetarian options available upon request.</p></div>
+        </div>
+    </div>
+
+    <!-- Rules & Regulations -->
+    <div class="content-card">
+        <h2>📋 Boarding Rules & Regulations</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>✅ Attendance</h4><p>All boarders must attend all study sessions, meals, and school activities. Absence requires written permission from house master/matron.</p></div>
+            <div class="info-item"><h4>🚫 Prohibited Items</h4><p>Mobile phones (restricted use during designated hours only), illegal substances, weapons, pornographic materials, expensive jewelry, electrical appliances (without approval).</p></div>
+            <div class="info-item"><h4>👔 Dress Code</h4><p>Proper attire at all times. School uniform during school hours. Decent casual wear during free time. Nightwear appropriate for dormitory.</p></div>
+            <div class="info-item"><h4>🚪 Visitor Policy</h4><p>Visits only in designated areas with prior approval. No visitors in dormitories. Parents visiting hours: Saturday 2:00 PM - 5:00 PM, Sunday 10:00 AM - 4:00 PM.</p></div>
+            <div class="info-item"><h4>📱 Technology Use</h4><p>Mobile phones surrendered to house parent on reporting day. Retrieved for supervised use on weekends (2-5 PM). Laptops for study only with permission.</p></div>
+            <div class="info-item"><h4>🧹 Cleanliness</h4><p>Daily bed making and room organization. Weekly deep cleaning. Assigned chores rotate among students. Personal hygiene mandatory.</p></div>
+        </div>
+    </div>
+
+    <!-- Weekend Activities -->
+    <div class="content-card">
+        <h2>🎉 Weekend Activities for Boarders</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📖 Saturday Schedule</h4><p>Morning: Extra study/weakness clinics (8 AM - 12 PM)<br>Afternoon: Sports, clubs, cultural activities<br>Evening: Entertainment (movies, music, games)</p></div>
+            <div class="info-item"><h4>⛪ Sunday Schedule</h4><p>Morning: Chapel service/prayer time (9 AM - 11 AM)<br>Afternoon: Free time, parent visits, laundry<br>Evening: Prep/study (4 PM - 6 PM)</p></div>
+            <div class="info-item"><h4>⚽ Sports Activities</h4><p>Football, basketball, volleyball, athletics<br>Inter-house competitions<br>Friendly matches with other schools</p></div>
+            <div class="info-item"><h4>🎭 Club Activities</h4><p>Debate Club, Environmental Club, Coding Club<br>Drama, music, talent shows<br>Community service projects</p></div>
+        </div>
+    </div>
+
+    <!-- House Parent System -->
+    <div class="content-card">
+        <h2>👨‍🏫 House Parent & Supervision</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>🏠 Boys' House Master</h4><p>Mr. Okello David<br>Contact: +256 707 890124<br>Resides within boys' dormitory area<br>24/7 availability for emergencies</p></div>
+            <div class="info-item"><h4>🏠 Girls' Matron</h4><p>Mrs. Among Sandra<br>Contact: +256 705 678902<br>Resides within girls' dormitory area<br>Supports female students' welfare</p></div>
+            <div class="info-item"><h4>🔄 Prefect System</h4><p>Senior prefects and dormitory captains assist with supervision<br>Role models for younger students<br>Monthly leadership training sessions</p></div>
+            <div class="info-item"><h4>🌙 Night Supervision</h4><p>Security guards patrol dormitories throughout the night<br>House parent on call for emergencies<br>Regular bed checks after lights out</p></div>
+        </div>
+    </div>
+
+    <!-- Boarding Checklist -->
+    <div class="content-card">
+        <h2>✅ Boarding Checklist (What to Bring)</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>🛏️ Bedding</h4><p>Bed sheets (2 pairs)<br>Blanket (1 thick or 2 light)<br>Pillow and pillowcase<br>Mosquito net (recommended)</p></div>
+            <div class="info-item"><h4>🚿 Toiletries</h4><p>Soap (bathing and laundry)<br>Toothbrush and toothpaste<br>Towel (2 minimum)<br>Toilet paper, sanitary towels (for girls)</p></div>
+            <div class="info-item"><h4>📚 Study Materials</h4><p>All required textbooks<br>Exercise books and stationery<br>Calculator (for science students)<br>Dictionary (optional)</p></div>
+            <div class="info-item"><h4>👕 Clothing</h4><p>School uniform (2 pairs)<br>PE/Sports kit<br>Casual wear for weekends (2 sets)<br>Nightwear, underwear, socks</p></div>
+            <div class="info-item"><h4>🍽️ Utensils</h4><p>Plate, cup, spoon, fork (labeled with name)<br>Water bottle (1 liter minimum)<br>Food container (for snacks)</p></div>
+            <div class="info-item"><h4>🛠️ Miscellaneous</h4><p>Padlock for cupboard<br>Small torch/flashlight<br>First aid kit (basic)<br>Laundry basket/bag</p></div>
+        </div>
+        <p style="margin-top: 20px;"><strong>Note:</strong> All items should be clearly labeled with the student's name. Expensive items should not be brought to school.</p>
+    </div>
+
+    <!-- Prohibited Items -->
+    <div class="content-card">
+        <h2>⛔ Prohibited Items in Boarding</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>🚫 Electronics</h4><p>Personal TVs, gaming consoles, speakers<br>Unauthorized charging devices<br>Personal fans, heaters, kettles</p></div>
+            <div class="info-item"><h4>💰 Valuables</h4><p>Large sums of money (keep limited amount with bursar)<br>Expensive jewelry, watches<br>Designer items (risk of theft)</p></div>
+            <div class="info-item"><h4>⚠️ Dangerous Items</h4><p>Knives, razors (except for shaving), scissors<br>Matches, lighters, candles<br>Any form of weapon</p></div>
+            <div class="info-item"><h4>🚭 Substances</h4><p>Alcohol, cigarettes, any narcotics<br>Drugs (prescription medicines must be registered)</p></div>
+        </div>
+    </div>
+
+    <!-- Contact Boarding Office -->
+    <div class="content-card">
+        <h2>📞 Boarding Office Contact</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📍 Location</h4><p>Boarding Masters' Office, Main Dormitory Area<br>Lira Secondary School Campus</p></div>
+            <div class="info-item"><h4>📞 Phone</h4><p>Dean of Students: +256 705 678902<br>Boarding Secretary: +256 706 789013</p></div>
+            <div class="info-item"><h4>✉️ Email</h4><p>boarding@lirasecondary.sc.ug</p></div>
+            <div class="info-item"><h4>🕒 Office Hours</h4><p>Monday - Saturday: 7:00 AM - 8:00 PM<br>Sunday: 2:00 PM - 6:00 PM<br>24-hour emergency contact available</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container footer-top">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Lira Secondary School</h4><p>Government-aided, co-educational, day & boarding school since 1967. "No Pains No Gains"</p><div style="margin-top:15px;">📞 +256 772 570278<br>✉️ info@lirasecondary.sc.ug</div></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="#">School Profile</a></li><li><a href="#">Fee Structure</a></li><li><a href="#">Apply Online</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul class="footer-links"><li><a href="#">Download Forms</a></li><li><a href="#">Student Portal</a></li></ul></div>
+        </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>© 2026 Lira Secondary School | Excellence in Education | Developed by ICT Department</p></div></div>
+</footer>
+
+<script>
+    const toggleBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (toggleBtn) toggleBtn.addEventListener('click', () => navMenu.classList.toggle('show'));
+
+    document.querySelectorAll('.dropdown').forEach(dropdown => {
+        const trigger = dropdown.querySelector('> a');
+        if (trigger) trigger.addEventListener('click', (e) => {
+            if (window.innerWidth <= 992) { e.preventDefault(); dropdown.classList.toggle('active'); }
+        });
+    });
+</script>
+</body>
+</html>

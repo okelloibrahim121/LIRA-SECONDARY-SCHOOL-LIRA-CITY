@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Notable Alumni - Lira Secondary School</title>
+    <meta name="description" content="Meet the notable alumni of Lira Secondary School - distinguished graduates who have excelled in politics, medicine, education, business, sports, and public service." />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FCFAF5;
+            color: #2C2A27;
+            line-height: 1.6;
+        }
+
+        :root {
+            --royal-teal: #0F4C5C;
+            --sunset-orange: #E06D2C;
+            --amber-glow: #F0A34B;
+            --cream-warm: #FEF8ED;
+            --stone-gray: #5A6268;
+            --deep-charcoal: #1E2A2E;
+            --white: #FFFFFF;
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .btn-primary {
+            background: var(--sunset-orange);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-primary:hover { background: #C45A1F; transform: translateY(-2px); }
+
+        .top-bar { background: var(--royal-teal); color: #E8E2D4; padding: 10px 0; font-size: 0.85rem; }
+        .top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .contact-info { display: flex; gap: 30px; flex-wrap: wrap; }
+        .contact-info span { display: inline-flex; align-items: center; gap: 8px; }
+        .social-links a { color: #E8E2D4; margin-left: 20px; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .social-links a:hover { color: var(--amber-glow); }
+
+        .main-header { background: var(--white); padding: 20px 0; box-shadow: 0 2px 15px rgba(0,0,0,0.03); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-icon { width: 70px; height: 70px; background: var(--sunset-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 32px; color: white; font-family: 'Playfair Display', serif; box-shadow: var(--shadow-sm); }
+        .logo-text h1 { font-size: 1.9rem; color: var(--royal-teal); }
+        .logo-text p { font-size: 0.7rem; letter-spacing: 2.5px; color: var(--sunset-orange); font-weight: 700; text-transform: uppercase; }
+        .action-buttons { display: flex; gap: 12px; }
+
+        .nav-wrapper { background: var(--deep-charcoal); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; list-style: none; gap: 2px; flex-wrap: wrap; }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a { display: block; padding: 16px 20px; color: white; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
+        .nav-links > li > a:hover { background: rgba(255,255,240,0.12); color: var(--amber-glow); }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 280px; opacity: 0; visibility: hidden; transition: 0.25s ease; border-radius: 16px; padding: 12px 0; box-shadow: var(--shadow-md); border-top: 4px solid var(--sunset-orange); z-index: 100; }
+        .dropdown-menu a { display: block; padding: 10px 22px; color: #2C2A27; text-decoration: none; font-size: 0.85rem; cursor: pointer; }
+        .dropdown-menu a:hover { background: var(--cream-warm); color: var(--sunset-orange); padding-left: 28px; }
+        .nav-links li:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 28px; color: white; cursor: pointer; }
+
+        .page-header { background: var(--cream-warm); padding: 50px 0; text-align: center; margin-bottom: 45px; border-bottom: 1px solid #E8DDD0; }
+        .page-header h1 { font-size: 2.8rem; color: var(--royal-teal); margin-bottom: 15px; }
+        .page-header p { color: var(--stone-gray); max-width: 700px; margin: 0 auto; }
+
+        .alumni-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin: 40px 0; }
+        .alumni-card { background: var(--white); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid #E8DDD0; transition: 0.3s; }
+        .alumni-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); border-color: var(--amber-glow); }
+        .alumni-image { height: 200px; background: linear-gradient(135deg, var(--royal-teal), var(--sunset-orange)); display: flex; align-items: center; justify-content: center; font-size: 64px; color: white; }
+        .alumni-info { padding: 25px; }
+        .alumni-name { font-size: 1.4rem; color: var(--royal-teal); margin-bottom: 8px; }
+        .alumni-title { color: var(--sunset-orange); font-weight: 600; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; }
+        .alumni-bio { color: var(--stone-gray); font-size: 0.9rem; margin-bottom: 15px; }
+        .alumni-year { font-size: 0.8rem; color: var(--amber-glow); font-weight: 600; }
+
+        .content-card { background: var(--white); padding: 35px; border-radius: 28px; margin-bottom: 35px; box-shadow: var(--shadow-sm); border: 1px solid #E8DDD0; }
+        .content-card h2 { color: var(--royal-teal); margin-bottom: 20px; font-size: 1.6rem; border-left: 4px solid var(--sunset-orange); padding-left: 15px; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; margin: 25px 0; }
+        .info-item { background: var(--cream-warm); padding: 24px; border-radius: 20px; transition: 0.2s; }
+        .info-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+        .info-item h4 { color: var(--royal-teal); margin-bottom: 12px; font-size: 1.2rem; }
+
+        .footer { background: var(--deep-charcoal); color: #D4CFC2; margin-top: 60px; }
+        .footer-top { padding: 60px 0 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 45px; }
+        .footer-col h4 { color: var(--amber-glow); margin-bottom: 22px; font-size: 1.2rem; }
+        .footer-links { list-style: none; }
+        .footer-links a { color: #D4CFC2; text-decoration: none; transition: 0.2s; }
+        .footer-links a:hover { color: var(--amber-glow); padding-left: 5px; }
+        .footer-bottom { background: #0F2428; text-align: center; padding: 22px 0; font-size: 0.85rem; }
+
+        @media (max-width: 992px) {
+            .mobile-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; background: var(--deep-charcoal); padding: 15px 0; }
+            .nav-links.show { display: flex; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; display: none; background: #2A3A3F; box-shadow: none; margin-top: 5px; }
+            .dropdown-menu a { color: white; }
+            .nav-links li:hover .dropdown-menu { display: none; }
+            .nav-links li.active .dropdown-menu { display: block; }
+            .page-header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container top-flex">
+        <div class="contact-info">
+            <span>📞 +256 772 570278</span>
+            <span>📍 Inomo Road, Lira City, Uganda</span>
+            <span>✉️ info@lirasecondary.sc.ug</span>
+        </div>
+        <div class="social-links">
+            <a href="#">Facebook</a> <a href="#">X</a> <a href="#">Instagram</a> <a href="#">LinkedIn</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<div class="main-header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">LSS</div>
+            <div class="logo-text">
+                <h1>Lira Secondary School</h1>
+                <p>EXCELLENCE • INTEGRITY • SERVICE</p>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <a href="#" class="btn btn-primary">📝 Apply Online</a>
+            <a href="#" class="btn btn-secondary">💰 Fees Structure</a>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-wrapper">
+
+    <div class="container nav-container">
+        <button class="mobile-toggle" id="menuToggle">☰ MENU</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="Home.html">🏠 Home</a></li>
+            <li class="dropdown"><a>📖 School Info ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="School profile & History.html">School Profile & History</a></li>
+                    <li><a href="#">Mission & Vision</a></li>
+                    <li><a href="Administration team.html">Administration Team</a></li>
+                    <li><a href="Strategic Plan.html">Strategic Plan</a></li>
+                </ul>
+            </li>
+            <li class="dropdown"><a>🎓 Academics ▼</a>
+                <ul class="dropdown-menu"><li><a href="O'level Curriculum.html">O'Level Curriculum</a></li><li><a href="Subject Offered.html">Subjects Offered</a></li><li><a href="A'level combination.html">A'Level Combinations</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📌 Admission ▼</a>
+                <ul class="dropdown-menu"><li><a href="requirements.html">Requirements</a></li><li><a href="fees.html">Fees Structure</a></li><li><a href="boarding.html">Boarding Info</a></li></ul>
+            </li>
+            <li class="dropdown"><a>💻 ICT Hub ▼</a>
+                <ul class="dropdown-menu"><li><a href="ICT Department.html">ICT Department</a></li><li><a href="Digital literacy.html">Digital Literacy</a></li></ul>
+            </li>
+            <li class="dropdown"><a>⚽ Student Life ▼</a>
+                <ul class="dropdown-menu"><li><a href="Leadership.html">Leadership</a></li><li><a href="Clubs.html">Clubs & Societies</a></li><li><a href="Sports.html">Sports Excellence</a></li></ul>
+            </li>
+            <li class="dropdown"><a>🌟 Alumni ▼</a>
+                <ul class="dropdown-menu"><li><a href="Alumni Registration.html">Alumni Registration</a></li><li><a href="Notable Alumni.html">Notable Alumni</a></li></ul>
+            </li>
+            <li><a href="Blog.html">📰 Blog</a></li>
+            <li class="dropdown"><a>📸 Gallery ▼</a>
+                <ul class="dropdown-menu"><li><a href="Campus Tour.html">Campus Tour</a></li><li><a href="Events and Sports.html">Events & Sports</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📎 Downloads ▼</a>
+                <ul class="dropdown-menu"><li><a href="Prospectus.html">Prospectus</a></li><li><a href="Application.html">Application Forms</a></li></ul>
+            </li>
+            <li><a href="Contact.html">📞 Contact</a></li>
+        </ul>
+    </div>
+</div>
+<div class="page-header">
+    <div class="container">
+        <h1>Notable Alumni</h1>
+        <p>Celebrating distinguished graduates who have made significant contributions in various fields worldwide</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="content-card">
+        <h2>🌟 Distinguished Graduates</h2>
+        <p>Since its founding in 1967, Lira Secondary School has produced thousands of graduates who have gone on to excel in various professions. Our alumni include Members of Parliament, university vice chancellors, medical doctors, engineers, business leaders, athletes, and educators who continue to make Uganda proud. Below are some of our most distinguished alumni.</p>
+    </div>
+
+    <div class="alumni-grid">
+        <!-- Hon. Dr. Akello Janet -->
+        <div class="alumni-card">
+            <div class="alumni-image">👩‍⚖️</div>
+            <div class="alumni-info">
+                <div class="alumni-name">Hon. Dr. Akello Janet</div>
+                <div class="alumni-title">Member of Parliament, Lira District</div>
+                <div class="alumni-bio">Distinguished legislator and medical doctor. Served on the Parliamentary Health Committee and has been a strong advocate for healthcare reform in Northern Uganda. Holds a Master's in Public Health from Makerere University.</div>
+                <div class="alumni-year">Class of 1992</div>
+            </div>
+        </div>
+
+        <!-- Prof. Okello Mark -->
+        <div class="alumni-card">
+            <div class="alumni-image">👨‍🏫</div>
+            <div class="alumni-info">
+                <div class="alumni-name">Prof. Okello Mark</div>
+                <div class="alumni-title">Vice Chancellor, Lira University</div>
+                <div class="alumni-bio">Renowned academic and university administrator. Previously served as Dean of the Faculty of Education at Makerere University. Ph.D. in Educational Management from the University of Oslo.</div>
+                <div class="alumni-year">Class of 1988</div>
+            </div>
+        </div>
+
+        <!-- Mr. Omoding James -->
+        <div class="alumni-card">
+            <div class="alumni-image">🏦</div>
+            <div class="alumni-info">
+                <div class="alumni-name">Mr. Omoding James</div>
+                <div class="alumni-title">CEO, Northern Uganda Development Bank</div>
+                <div class="alumni-bio">Banking and finance executive with over 20 years of experience. Transformed the Northern Uganda Development Bank into a leading financial institution supporting regional economic growth.</div>
+                <div class="alumni-year">Class of 1995</div>
+            </div>
+        </div>
+
+        <!-- Ms. Achieng Sarah -->
+        <div class="alumni-card">
+            <div class="alumni-image">⚽</div>
+            <div class="alumni-info">
+                <div class="alumni-name">Ms. Achieng Sarah</div>
+                <div class="alumni-title">National Female Football Captain - Uganda Crested Cranes</div>
+                <div class="alumni-bio">Professional footballer who has captained the Uganda Women's National Team (Crested Cranes). Led the team to the 2022 Africa Women Cup of Nations and has been named Uganda's Female Footballer of the Year twice.</div>
+                <div class="alumni-year">Class of 2010</div>
+            </div>
+        </div>
+
+        <!-- Dr. Otim Peter -->
+        <div class="alumni-card">
+            <div class="alumni-image">🩺</div>
+            <div class="alumni-info">
+                <div class="alumni-name">Dr. Otim Peter</div>
+                <div class="alumni-title">Senior Consultant Surgeon, Lira Regional Referral Hospital</div>
+                <div class="alumni-bio">Leading surgeon specializing in general and laparoscopic surgery. Trained at Makerere University and received fellowship training in South Africa. Serves as head of the surgical department at Lira Regional Referral Hospital.</div>
+                <div class="alumni-year">Class of 1998</div>
+            </div>
+        </div>
+
+        <!-- Ms. Akello Grace -->
+        <div class="alumni-card">
+            <div class="alumni-image">💼</div>
+            <div class="alumni-info">
+                <div class="alumni-name">Ms. Akello Grace</div>
+                <div class="alumni-title">CEO, Akello Foundation</div>
+                <div class="alumni-bio">Philanthropist and education advocate. The Akello Foundation has provided scholarships to over 500 girls in Northern Uganda and constructed two primary schools in underserved communities.</div>
+                <div class="alumni-year">Class of 2000</div>
+            </div>
+        </div>
+
+        <!-- Eng. Okello Robert -->
+        <div class="alumni-card">
+            <div class="alumni-image">🏗️</div>
+            <div class="alumni-info">
+                <div class="alumni-name">Eng. Okello Robert</div>
+                <div class="alumni-title">Chief Engineer, Uganda National Roads Authority</div>
+                <div class="alumni-bio">Civil engineer responsible for major road infrastructure projects across Uganda, including the Kampala-Entebbe Expressway and several Northern Uganda road rehabilitation projects.</div>
+                <div class="alumni-year">Class of 1996</div>
+            </div>
+        </div>
+
+        <!-- Hon. Justice Ocen Moses -->
+        <div class="alumni-card">
+            <div class="alumni-image">⚖️</div>
+            <div class="alumni-info">
+                <div class="alumni-name">Hon. Justice Ocen Moses</div>
+                <div class="alumni-title">Judge, High Court of Uganda</div>
+                <div class="alumni-bio">Appointed to the High Court bench in 2018. Previously served as a state attorney and magistrate. Known for landmark rulings in commercial law and human rights cases.</div>
+                <div class="alumni-year">Class of 1990</div>
+            </div>
+        </div>
+
+        <!-- Mrs. Amongin Betty -->
+        <div class="alumni-card">
+            <div class="alumni-image">📺</div>
+            <div class="alumni-info">
+                <div class="alumni-name">Mrs. Amongin Betty</div>
+                <div class="alumni-title">Senior News Anchor, UBC Television</div>
+                <div class="alumni-bio">Award-winning broadcast journalist with 15 years of experience. Has covered major national events including presidential elections and peace talks. Mentor for aspiring female journalists.</div>
+                <div class="alumni-year">Class of 2002</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alumni by Category Section -->
+    <div class="content-card">
+        <h2>📊 Alumni by Field</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>🏛️ Politics & Public Service</h4><p>15+ Alumni serving as MPs, Local Government Leaders, and Civil Servants</p></div>
+            <div class="info-item"><h4>🎓 Academia & Education</h4><p>20+ University Professors, 50+ Secondary School Headteachers</p></div>
+            <div class="info-item"><h4>🩺 Medicine & Healthcare</h4><p>30+ Medical Doctors, 100+ Nurses, 15+ Pharmacists</p></div>
+            <div class="info-item"><h4>⚖️ Law & Judiciary</h4><p>8 Lawyers, 3 Magistrates, 1 High Court Judge</p></div>
+            <div class="info-item"><h4>🏦 Business & Finance</h4><p>Entrepreneurs, Bank Executives, Business Owners across Uganda</p></div>
+            <div class="info-item"><h4>⚽ Sports</h4><p>National Team Players, Coaches, Sports Administrators</p></div>
+        </div>
+    </div>
+
+    <!-- Share Your Story -->
+    <div class="content-card">
+        <h2>📢 Share Your Success Story</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📝 Nominate an Alumnus</h4><p>Know a fellow alumnus who deserves recognition? Submit their name and achievements to be featured on our Notable Alumni page.</p></div>
+            <div class="info-item"><h4>📸 Alumni Spotlight</h4><p>Each month, we feature one alumnus in our newsletter and social media. Share your journey to inspire current students.</p></div>
+            <div class="info-item"><h4>✉️ Contact Alumni Office</h4><p>Email: alumni@lirasecondary.sc.ug<br>Phone: +256 712 345678</p></div>
+        </div>
+    </div>
+
+    <!-- Submit Nomination Form -->
+    <div class="content-card">
+        <h2>📋 Nominate an Alumnus</h2>
+        <form action="#" method="POST" style="background: var(--cream-warm); padding: 30px; border-radius: 24px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                <div><label style="display: block; margin-bottom: 8px; font-weight: 600;">Alumnus Name *</label><input type="text" style="width: 100%; padding: 10px; border-radius: 12px; border: 1px solid #E8DDD0;"></div>
+                <div><label style="display: block; margin-bottom: 8px; font-weight: 600;">Year of Graduation *</label><input type="text" style="width: 100%; padding: 10px; border-radius: 12px; border: 1px solid #E8DDD0;"></div>
+            </div>
+            <div style="margin-bottom: 20px;"><label style="display: block; margin-bottom: 8px; font-weight: 600;">Achievements / Reason for Nomination *</label><textarea rows="3" style="width: 100%; padding: 10px; border-radius: 12px; border: 1px solid #E8DDD0;"></textarea></div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                <div><label style="display: block; margin-bottom: 8px; font-weight: 600;">Your Name *</label><input type="text" style="width: 100%; padding: 10px; border-radius: 12px; border: 1px solid #E8DDD0;"></div>
+                <div><label style="display: block; margin-bottom: 8px; font-weight: 600;">Your Email *</label><input type="email" style="width: 100%; padding: 10px; border-radius: 12px; border: 1px solid #E8DDD0;"></div>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%;">Submit Nomination</button>
+        </form>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container footer-top">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Lira Secondary School</h4><p>Government-aided, co-educational, day & boarding school since 1967. "No Pains No Gains"</p><div style="margin-top:15px;">📞 +256 772 570278<br>✉️ info@lirasecondary.sc.ug</div></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="#">School Profile</a></li><li><a href="#">Fee Structure</a></li><li><a href="#">Apply Online</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul class="footer-links"><li><a href="#">Download Forms</a></li><li><a href="#">Student Portal</a></li></ul></div>
+        </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>© 2026 Lira Secondary School | Excellence in Education | Developed by ICT Department</p></div></div>
+</footer>
+
+<script>
+    const toggleBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (toggleBtn) toggleBtn.addEventListener('click', () => navMenu.classList.toggle('show'));
+    document.querySelectorAll('.dropdown').forEach(d => { d.querySelector('> a')?.addEventListener('click', (e) => { if (window.innerWidth <= 992) { e.preventDefault(); d.classList.toggle('active'); } }); });
+</script>
+</body>
+</html>

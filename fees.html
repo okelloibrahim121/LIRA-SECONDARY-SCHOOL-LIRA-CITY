@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Fees Structure - Lira Secondary School</title>
+    <meta name="description" content="View the complete fees structure for Lira Secondary School - O'Level and A'Level fees for day and boarding students, payment policies, banking details, and financial assistance options." />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FCFAF5;
+            color: #2C2A27;
+            line-height: 1.6;
+        }
+
+        :root {
+            --royal-teal: #0F4C5C;
+            --sunset-orange: #E06D2C;
+            --amber-glow: #F0A34B;
+            --cream-warm: #FEF8ED;
+            --stone-gray: #5A6268;
+            --deep-charcoal: #1E2A2E;
+            --white: #FFFFFF;
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .btn-primary {
+            background: var(--sunset-orange);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-primary:hover { background: #C45A1F; transform: translateY(-2px); }
+
+        /* Top Bar */
+        .top-bar { background: var(--royal-teal); color: #E8E2D4; padding: 10px 0; font-size: 0.85rem; }
+        .top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .contact-info { display: flex; gap: 30px; flex-wrap: wrap; }
+        .contact-info span { display: inline-flex; align-items: center; gap: 8px; }
+        .social-links a { color: #E8E2D4; margin-left: 20px; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .social-links a:hover { color: var(--amber-glow); }
+
+        /* Main Header */
+        .main-header { background: var(--white); padding: 20px 0; box-shadow: 0 2px 15px rgba(0,0,0,0.03); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-icon { width: 70px; height: 70px; background: var(--sunset-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 32px; color: white; font-family: 'Playfair Display', serif; box-shadow: var(--shadow-sm); }
+        .logo-text h1 { font-size: 1.9rem; color: var(--royal-teal); }
+        .logo-text p { font-size: 0.7rem; letter-spacing: 2.5px; color: var(--sunset-orange); font-weight: 700; text-transform: uppercase; }
+        .action-buttons { display: flex; gap: 12px; }
+
+        /* Navigation */
+        .nav-wrapper { background: var(--deep-charcoal); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; list-style: none; gap: 2px; flex-wrap: wrap; }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a { display: block; padding: 16px 20px; color: white; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
+        .nav-links > li > a:hover { background: rgba(255,255,240,0.12); color: var(--amber-glow); }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 280px; opacity: 0; visibility: hidden; transition: 0.25s ease; border-radius: 16px; padding: 12px 0; box-shadow: var(--shadow-md); border-top: 4px solid var(--sunset-orange); z-index: 100; }
+        .dropdown-menu a { display: block; padding: 10px 22px; color: #2C2A27; text-decoration: none; font-size: 0.85rem; cursor: pointer; }
+        .dropdown-menu a:hover { background: var(--cream-warm); color: var(--sunset-orange); padding-left: 28px; }
+        .nav-links li:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 28px; color: white; cursor: pointer; }
+
+        /* Page Header */
+        .page-header { background: var(--cream-warm); padding: 50px 0; text-align: center; margin-bottom: 45px; border-bottom: 1px solid #E8DDD0; }
+        .page-header h1 { font-size: 2.8rem; color: var(--royal-teal); margin-bottom: 15px; }
+        .page-header p { color: var(--stone-gray); max-width: 700px; margin: 0 auto; }
+
+        .content-card { background: var(--white); padding: 35px; border-radius: 28px; margin-bottom: 35px; box-shadow: var(--shadow-sm); border: 1px solid #E8DDD0; }
+        .content-card h2 { color: var(--royal-teal); margin-bottom: 20px; font-size: 1.6rem; border-left: 4px solid var(--sunset-orange); padding-left: 15px; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; margin: 25px 0; }
+        .info-item { background: var(--cream-warm); padding: 24px; border-radius: 20px; transition: 0.2s; }
+        .info-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+        .info-item h4 { color: var(--royal-teal); margin-bottom: 12px; font-size: 1.2rem; }
+
+        .fee-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 20px; overflow: hidden; margin: 25px 0; box-shadow: var(--shadow-sm); }
+        .fee-table th { background: var(--royal-teal); color: white; padding: 14px; text-align: left; font-weight: 600; }
+        .fee-table td { padding: 12px 15px; border-bottom: 1px solid #E8DDD0; }
+        .fee-table tr:hover { background: var(--cream-warm); }
+        .fee-table .total-row { background: var(--amber-glow); font-weight: 600; }
+
+        .footer { background: var(--deep-charcoal); color: #D4CFC2; margin-top: 60px; }
+        .footer-top { padding: 60px 0 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 45px; }
+        .footer-col h4 { color: var(--amber-glow); margin-bottom: 22px; font-size: 1.2rem; }
+        .footer-links { list-style: none; }
+        .footer-links a { color: #D4CFC2; text-decoration: none; transition: 0.2s; }
+        .footer-links a:hover { color: var(--amber-glow); padding-left: 5px; }
+        .footer-bottom { background: #0F2428; text-align: center; padding: 22px 0; font-size: 0.85rem; }
+
+        @media (max-width: 992px) {
+            .mobile-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; background: var(--deep-charcoal); padding: 15px 0; }
+            .nav-links.show { display: flex; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; display: none; background: #2A3A3F; box-shadow: none; margin-top: 5px; }
+            .dropdown-menu a { color: white; }
+            .nav-links li:hover .dropdown-menu { display: none; }
+            .nav-links li.active .dropdown-menu { display: block; }
+            .page-header h1 { font-size: 2rem; }
+            .fee-table th, .fee-table td { padding: 8px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container top-flex">
+        <div class="contact-info">
+            <span>📞 +256 772 570278</span>
+            <span>📍 Inomo Road, Lira City, Uganda</span>
+            <span>✉️ info@lirasecondary.sc.ug</span>
+        </div>
+        <div class="social-links">
+            <a href="#">Facebook</a> <a href="#">X</a> <a href="#">Instagram</a> <a href="#">LinkedIn</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<div class="main-header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">LSS</div>
+            <div class="logo-text">
+                <h1>Lira Secondary School</h1>
+                <p>EXCELLENCE • INTEGRITY • SERVICE</p>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <a href="#" class="btn btn-primary">📝 Apply Online</a>
+            <a href="#" class="btn btn-secondary">💰 Fees Structure</a>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-wrapper">
+
+    <div class="container nav-container">
+        <button class="mobile-toggle" id="menuToggle">☰ MENU</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="Home.html">🏠 Home</a></li>
+            <li class="dropdown"><a>📖 School Info ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="School profile & History.html">School Profile & History</a></li>
+                    <li><a href="#">Mission & Vision</a></li>
+                    <li><a href="Administration team.html">Administration Team</a></li>
+                    <li><a href="Strategic Plan.html">Strategic Plan</a></li>
+                </ul>
+            </li>
+            <li class="dropdown"><a>🎓 Academics ▼</a>
+                <ul class="dropdown-menu"><li><a href="O'level Curriculum.html">O'Level Curriculum</a></li><li><a href="Subject Offered.html">Subjects Offered</a></li><li><a href="A'level combination.html">A'Level Combinations</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📌 Admission ▼</a>
+                <ul class="dropdown-menu"><li><a href="requirements.html">Requirements</a></li><li><a href="fees.html">Fees Structure</a></li><li><a href="boarding.html">Boarding Info</a></li></ul>
+            </li>
+            <li class="dropdown"><a>💻 ICT Hub ▼</a>
+ <ul class="dropdown-menu"><li><a href="ICT Department.html">ICT Department</a></li><li><a href="Digital literacy.html">Digital Literacy</a></li></ul>
+            </li>
+            <li class="dropdown"><a>⚽ Student Life ▼</a>
+                <ul class="dropdown-menu"><li><a href="Leadership.html">Leadership</a></li><li><a href="Clubs.html">Clubs & Societies</a></li><li><a href="Sports.html">Sports Excellence</a></li></ul>
+            </li>
+            <li class="dropdown"><a>🌟 Alumni ▼</a>
+                <ul class="dropdown-menu"><li><a href="Alumni Registration.html">Alumni Registration</a></li><li><a href="Notable Alumni.html">Notable Alumni</a></li></ul>
+            </li>
+            <li><a href="Blog.html">📰 Blog</a></li>
+            <li class="dropdown"><a>📸 Gallery ▼</a>
+                <ul class="dropdown-menu"><li><a href="Campus Tour.html">Campus Tour</a></li><li><a href="Events and Sports.html">Events & Sports</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📎 Downloads ▼</a>
+                <ul class="dropdown-menu"><li><a href="Prospectus.html">Prospectus</a></li><li><a href="Application.html">Application Forms</a></li></ul>
+            </li>
+            <li><a href="Contact.html">📞 Contact</a></li>
+        </ul>
+    </div>
+</div>
+<!-- Page Content -->
+<div class="page-header">
+    <div class="container">
+        <h1>Fees Structure 2026</h1>
+        <p>Quality education at affordable costs - Transparent fee structure with flexible payment options</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Overview -->
+    <div class="content-card">
+        <h2>💰 Fees Overview</h2>
+        <p>Lira Secondary School is committed to providing quality education at affordable costs. The fees structure is reviewed annually by the Board of Governors in consultation with the Parents Teachers Association (PTA). Fees are payable per term, and there are three terms in an academic year.</p>
+        <p>Below is the complete fees structure for the 2026 Academic Year. All fees are in Uganda Shillings (UGX).</p>
+    </div>
+
+    <!-- O'Level Fees -->
+    <div class="content-card">
+        <h2>📚 O'Level Fees (Senior One to Senior Four)</h2>
+        <table class="fee-table">
+            <thead>
+                <tr><th>Fee Component</th><th>Day Students (UGX)</th><th>Boarding Students (UGX)</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Tuition Fee</td><td>150,000</td><td>150,000</td></tr>
+                <tr><td>Development Levy</td><td>50,000</td><td>50,000</td></tr>
+                <tr><td>Library Fee</td><td>20,000</td><td>20,000</td></tr>
+                <tr><td>Sports & Games Fee</td><td>15,000</td><td>15,000</td></tr>
+                <tr><td>Medical Fee</td><td>10,000</td><td>10,000</td></tr>
+                <tr><td>Co-curricular Activities Fee</td><td>15,000</td><td>15,000</td></tr>
+                <tr><td>Examination Fee</td><td>25,000</td><td>25,000</td></tr>
+                <tr><td>Boarding Fee (Meals & Accommodation)</td><td>-</td><td>320,000</td></tr>
+                <tr><td>Utilities (Water, Electricity)</td><td>-</td><td>15,000</td></tr>
+                <tr class="total-row"><td><strong>TOTAL PER TERM</strong></td><td><strong>285,000</strong></td><td><strong>620,000</strong></td></tr>
+            </tbody>
+        </table>
+        <p style="margin-top: 15px;"><strong>Note:</strong> Additional fees for special programs (ICT certificate, music, etc.) may apply. Uniform and books are paid separately upon admission.</p>
+    </div>
+
+    <!-- A'Level Fees -->
+    <div class="content-card">
+        <h2>🎓 A'Level Fees (Senior Five and Senior Six)</h2>
+        
+        <h3 style="color: var(--royal-teal); margin: 20px 0 15px 0;">📘 Arts Combinations</h3>
+        <table class="fee-table">
+            <thead><tr><th>Fee Component</th><th>Day Students (UGX)</th><th>Boarding Students (UGX)</th></tr></thead>
+            <tbody>
+                <tr><td>Tuition Fee</td><td>200,000</td><td>200,000</td></tr>
+                <tr><td>Development Levy</td><td>50,000</td><td>50,000</td></tr>
+                <tr><td>Library Fee</td><td>20,000</td><td>20,000</td></tr>
+                <tr><td>Sports & Games Fee</td><td>15,000</td><td>15,000</td></tr>
+                <tr><td>Medical Fee</td><td>10,000</td><td>10,000</td></tr>
+                <tr><td>Co-curricular Activities Fee</td><td>15,000</td><td>15,000</td></tr>
+                <tr><td>Examination Fee</td><td>40,000</td><td>40,000</td></tr>
+                <tr><td>Boarding Fee (Meals & Accommodation)</td><td>-</td><td>360,000</td></tr>
+                <tr><td>Utilities (Water, Electricity)</td><td>-</td><td>15,000</td></tr>
+                <tr class="total-row"><td><strong>TOTAL PER TERM</strong></td><td><strong>350,000</strong></td><td><strong>720,000</strong></td></tr>
+            </tbody>
+        </table>
+
+        <h3 style="color: var(--royal-teal); margin: 30px 0 15px 0;">🔬 Science Combinations</h3>
+        <table class="fee-table">
+            <thead><tr><th>Fee Component</th><th>Day Students (UGX)</th><th>Boarding Students (UGX)</th></tr></thead>
+            <tbody>
+                <tr><td>Tuition Fee</td><td>220,000</td><td>220,000</td></tr>
+                <tr><td>Development Levy</td><td>50,000</td><td>50,000</td></tr>
+                <tr><td>Library Fee</td><td>20,000</td><td>20,000</td></tr>
+                <tr><td>Sports & Games Fee</td><td>15,000</td><td>15,000</td></tr>
+                <tr><td>Medical Fee</td><td>10,000</td><td>10,000</td></tr>
+                <tr><td>Co-curricular Activities Fee</td><td>15,000</td><td>15,000</td></tr>
+                <tr><td>Examination Fee</td><td>40,000</td><td>40,000</td></tr>
+                <tr><td>Science Practical Fee</td><td>10,000</td><td>10,000</td></tr>
+                <tr><td>Boarding Fee (Meals & Accommodation)</td><td>-</td><td>370,000</td></tr>
+                <tr><td>Utilities (Water, Electricity)</td><td>-</td><td>15,000</td></tr>
+                <tr class="total-row"><td><strong>TOTAL PER TERM</strong></td><td><strong>380,000</strong></td><td><strong>760,000</strong></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- One-Time Fees -->
+    <div class="content-card">
+        <h2>📋 One-Time Fees (Payable upon Admission)</h2>
+        <table class="fee-table">
+            <thead><tr><th>Item</th><th>Amount (UGX)</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td>Application Fee</td><td>30,000</td><td>Non-refundable, payable when submitting application form</td></tr>
+                <tr><td>Admission Fee</td><td>50,000</td><td>Payable upon acceptance of admission offer</td></tr>
+                <tr><td>Uniform (Full Set)</td><td>120,000</td><td>Includes shirt, trousers/skirt, sweater, tie, socks</td></tr>
+                <tr><td>Sports Uniform</td><td>50,000</td><td>PE kit and house sports attire</td></tr>
+                <tr><td>Books & Stationery</td><td>80,000</td><td>Core textbooks and exercise books (estimate)</td></tr>
+                <tr><td>ID Card</td><td>5,000</td><td>Student identification card</td></tr>
+                <tr><td>Laboratory Deposit (Science Students)</td><td>20,000</td><td>Refundable upon completion of studies</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Payment Policy -->
+    <div class="content-card">
+        <h2>📅 Payment Policy</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>💵 Payment Schedule</h4><p>Fees are payable <strong>in full at the beginning of each term</strong> before the student reports to school. Late payment incurs a penalty of UGX 10,000 per week.</p></div>
+            <div class="info-item"><h4>📝 Installment Plan</h4><p>Parents/guardians may apply for a payment plan through the Bursar's office. A formal agreement is required with 50% upfront payment and remaining balance within 6 weeks.</p></div>
+            <div class="info-item"><h4>🏦 Payment Methods</h4><p>Cash at Bursar's office<br>Bank deposit to school account<br>Mobile money (Airtel Money, MTN MoMo - transaction fees apply)<br>Bank cheque</p></div>
+            <div class="info-item"><h4>📜 Receipts</h4><p>Official receipts are issued for all payments. Keep all receipts for verification purposes. Receipts required for fee clearance at end of term.</p></div>
+        </div>
+    </div>
+
+    <!-- Banking Details -->
+    <div class="content-card">
+        <h2>🏦 Banking Details</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>🏛️ Bank: Stanbic Bank Uganda</h4><p>Account Name: Lira Secondary School<br>Account Number: 0140012345601<br>Branch: Lira Main Branch<br>Swift Code: SBICUGKX</p></div>
+            <div class="info-item"><h4>🏛️ Bank: Centenary Bank</h4><p>Account Name: Lira Secondary School<br>Account Number: 321000123456<br>Branch: Lira Branch</p></div>
+            <div class="info-item"><h4>📱 Mobile Money</h4><p>Airtel Money Merchant Code: 7890123<br>MTN MoMo Merchant Code: 5678901<br>Transaction fees apply (1%)</p></div>
+            <div class="info-item"><h4>📞 Bursar Contact</h4><p>Mr. Acuma Godfrey<br>Phone: +256 704 567891<br>Email: bursar@lirasecondary.sc.ug</p></div>
+        </div>
+    </div>
+
+    <!-- Additional Fees -->
+    <div class="content-card">
+        <h2>📌 Additional Fees (When Applicable)</h2>
+        <table class="fee-table">
+            <thead><tr><th>Item</th><th>Amount (UGX)</th><th>Details</th></tr></thead>
+            <tbody>
+                <tr><td>ICT Certificate Program</td><td>50,000</td><td>Voluntary computer certification program (per term)</td></tr>
+                <tr><td>Music & Instrumental Classes</td><td>30,000</td><td>Weekly music lessons (per term)</td></tr>
+                <tr><td>Swimming Program</td><td>25,000</td><td>Weekly swimming lessons at municipal pool (per term)</td></tr>
+                <tr><td>External Examination Fees</td><td>As per UNEB</td><td>UCE/UACE registration fees (payable in S4/S6)</td></tr>
+                <tr><td>Field Trip/Study Tour</td><td>50,000-150,000</td><td>As organized per term (optional)</td></tr>
+                <tr><td>Medical Emergency</td><td>At cost</td><td>Additional medical expenses beyond basic care</td></tr>
+                <tr><td>Lost/Damaged Property</td><td>Replacement cost</td><td>Library books, laboratory equipment, school property</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Discounts & Bursaries -->
+    <div class="content-card">
+        <h2>🎓 Discounts & Bursaries</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>👨‍👩‍👧‍👦 Sibling Discount</h4><p>10% discount on tuition fee for the second sibling<br>15% discount for third and subsequent siblings</p></div>
+            <div class="info-item"><h4>💰 Early Payment Discount</h4><p>5% discount for full academic year fees paid before first term reporting date</p></div>
+            <div class="info-item"><h4>🏆 Academic Merit Bursary</h4><p>Top 5 students in each class receive 25% fee reduction<br>Based on previous term's academic performance</p></div>
+            <div class="info-item"><h4>🤝 Need-Based Bursary</h4><p>Limited bursaries available for vulnerable students<br>Apply through the Bursar's office with supporting documentation</p></div>
+        </div>
+    </div>
+
+    <!-- Important Notes -->
+    <div class="content-card">
+        <h2>⚠️ Important Notes</h2>
+        <ul style="margin-left: 20px;">
+            <li>All fees are non-refundable except the refundable deposit mentioned above.</li>
+            <li>Students with outstanding fees beyond the first month of term may not be allowed to sit for examinations.</li>
+            <li>Fees are subject to change with one term's notice from the Board of Governors.</li>
+            <li>Report cards are released only after full fee clearance.</li>
+            <li>Transfer students must clear all outstanding balances before transfer documents are released.</li>
+            <li>For any fee-related inquiries, contact the Bursar's office Monday-Friday between 9:00 AM - 4:00 PM.</li>
+        </ul>
+    </div>
+
+    <!-- Contact Bursar -->
+    <div class="content-card">
+        <h2>📞 Contact the Bursar's Office</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📍 Location</h4><p>Finance Office, Main Administration Block<br>Plot 3-9 Inomo Road, Lira City</p></div>
+            <div class="info-item"><h4>📞 Phone</h4><p>Bursar: +256 704 567891<br>Assistant Bursar: +256 705 678902</p></div>
+            <div class="info-item"><h4>✉️ Email</h4><p>bursar@lirasecondary.sc.ug<br>finance@lirasecondary.sc.ug</p></div>
+            <div class="info-item"><h4>🕒 Office Hours</h4><p>Monday - Friday: 8:30 AM - 4:30 PM<br>Saturday: 9:00 AM - 12:00 PM</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container footer-top">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Lira Secondary School</h4><p>Government-aided, co-educational, day & boarding school since 1967. "No Pains No Gains"</p><div style="margin-top:15px;">📞 +256 772 570278<br>✉️ info@lirasecondary.sc.ug</div></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="#">School Profile</a></li><li><a href="#">Fee Structure</a></li><li><a href="#">Apply Online</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul class="footer-links"><li><a href="#">Download Forms</a></li><li><a href="#">Student Portal</a></li></ul></div>
+        </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>© 2026 Lira Secondary School | Excellence in Education | Developed by ICT Department</p></div></div>
+</footer>
+
+<script>
+    const toggleBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (toggleBtn) toggleBtn.addEventListener('click', () => navMenu.classList.toggle('show'));
+
+    document.querySelectorAll('.dropdown').forEach(dropdown => {
+        const trigger = dropdown.querySelector('> a');
+        if (trigger) trigger.addEventListener('click', (e) => {
+            if (window.innerWidth <= 992) { e.preventDefault(); dropdown.classList.toggle('active'); }
+        });
+    });
+</script>
+</body>
+</html>

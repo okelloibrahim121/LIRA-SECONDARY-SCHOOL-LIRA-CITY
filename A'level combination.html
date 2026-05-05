@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>A'Level Combinations - Lira Secondary School</title>
+    <meta name="description" content="Explore A'Level subject combinations at Lira Secondary School - Arts and Science programs with detailed career pathways for Senior Five and Senior Six students." />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FCFAF5;
+            color: #2C2A27;
+            line-height: 1.6;
+        }
+
+        :root {
+            --royal-teal: #0F4C5C;
+            --sunset-orange: #E06D2C;
+            --amber-glow: #F0A34B;
+            --cream-warm: #FEF8ED;
+            --stone-gray: #5A6268;
+            --deep-charcoal: #1E2A2E;
+            --white: #FFFFFF;
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .btn-primary {
+            background: var(--sunset-orange);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-primary:hover { background: #C45A1F; transform: translateY(-2px); }
+
+        /* Top Bar */
+        .top-bar { background: var(--royal-teal); color: #E8E2D4; padding: 10px 0; font-size: 0.85rem; }
+        .top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .contact-info { display: flex; gap: 30px; flex-wrap: wrap; }
+        .contact-info span { display: inline-flex; align-items: center; gap: 8px; }
+        .social-links a { color: #E8E2D4; margin-left: 20px; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .social-links a:hover { color: var(--amber-glow); }
+
+        /* Main Header */
+        .main-header { background: var(--white); padding: 20px 0; box-shadow: 0 2px 15px rgba(0,0,0,0.03); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-icon { width: 70px; height: 70px; background: var(--sunset-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 32px; color: white; font-family: 'Playfair Display', serif; box-shadow: var(--shadow-sm); }
+        .logo-text h1 { font-size: 1.9rem; color: var(--royal-teal); }
+        .logo-text p { font-size: 0.7rem; letter-spacing: 2.5px; color: var(--sunset-orange); font-weight: 700; text-transform: uppercase; }
+        .action-buttons { display: flex; gap: 12px; }
+
+        /* Navigation */
+        .nav-wrapper { background: var(--deep-charcoal); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; list-style: none; gap: 2px; flex-wrap: wrap; }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a { display: block; padding: 16px 20px; color: white; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
+        .nav-links > li > a:hover { background: rgba(255,255,240,0.12); color: var(--amber-glow); }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 280px; opacity: 0; visibility: hidden; transition: 0.25s ease; border-radius: 16px; padding: 12px 0; box-shadow: var(--shadow-md); border-top: 4px solid var(--sunset-orange); z-index: 100; }
+        .dropdown-menu a { display: block; padding: 10px 22px; color: #2C2A27; text-decoration: none; font-size: 0.85rem; cursor: pointer; }
+        .dropdown-menu a:hover { background: var(--cream-warm); color: var(--sunset-orange); padding-left: 28px; }
+        .nav-links li:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 28px; color: white; cursor: pointer; }
+
+        /* Page Header */
+        .page-header { background: var(--cream-warm); padding: 50px 0; text-align: center; margin-bottom: 45px; border-bottom: 1px solid #E8DDD0; }
+        .page-header h1 { font-size: 2.8rem; color: var(--royal-teal); margin-bottom: 15px; }
+        .page-header p { color: var(--stone-gray); max-width: 700px; margin: 0 auto; }
+
+        .content-card { background: var(--white); padding: 35px; border-radius: 28px; margin-bottom: 35px; box-shadow: var(--shadow-sm); border: 1px solid #E8DDD0; }
+        .content-card h2 { color: var(--royal-teal); margin-bottom: 20px; font-size: 1.6rem; border-left: 4px solid var(--sunset-orange); padding-left: 15px; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; margin: 25px 0; }
+        .info-item { background: var(--cream-warm); padding: 24px; border-radius: 20px; transition: 0.2s; }
+        .info-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+        .info-item h4 { color: var(--royal-teal); margin-bottom: 12px; font-size: 1.2rem; }
+        
+        .combination-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 20px; overflow: hidden; margin: 25px 0; box-shadow: var(--shadow-sm); }
+        .combination-table th { background: var(--royal-teal); color: white; padding: 14px; text-align: left; font-weight: 600; }
+        .combination-table td { padding: 12px 15px; border-bottom: 1px solid #E8DDD0; }
+        .combination-table tr:hover { background: var(--cream-warm); }
+
+        .footer { background: var(--deep-charcoal); color: #D4CFC2; margin-top: 60px; }
+        .footer-top { padding: 60px 0 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 45px; }
+        .footer-col h4 { color: var(--amber-glow); margin-bottom: 22px; font-size: 1.2rem; }
+        .footer-links { list-style: none; }
+        .footer-links a { color: #D4CFC2; text-decoration: none; transition: 0.2s; }
+        .footer-links a:hover { color: var(--amber-glow); padding-left: 5px; }
+        .footer-bottom { background: #0F2428; text-align: center; padding: 22px 0; font-size: 0.85rem; }
+
+        @media (max-width: 992px) {
+            .mobile-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; background: var(--deep-charcoal); padding: 15px 0; }
+            .nav-links.show { display: flex; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; display: none; background: #2A3A3F; box-shadow: none; margin-top: 5px; }
+            .dropdown-menu a { color: white; }
+            .nav-links li:hover .dropdown-menu { display: none; }
+            .nav-links li.active .dropdown-menu { display: block; }
+            .page-header h1 { font-size: 2rem; }
+            .combination-table th, .combination-table td { padding: 8px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container top-flex">
+        <div class="contact-info">
+            <span>📞 +256 772 570278</span>
+            <span>📍 Inomo Road, Lira City, Uganda</span>
+            <span>✉️ info@lirasecondary.sc.ug</span>
+        </div>
+        <div class="social-links">
+            <a href="#">Facebook</a> <a href="#">X</a> <a href="#">Instagram</a> <a href="#">LinkedIn</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<div class="main-header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">LSS</div>
+            <div class="logo-text">
+                <h1>Lira Secondary School</h1>
+                <p>EXCELLENCE • INTEGRITY • SERVICE</p>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <a href="#" class="btn btn-primary">📝 Apply Online</a>
+            <a href="#" class="btn btn-secondary">💰 Fees Structure</a>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-wrapper">
+
+    <div class="container nav-container">
+        <button class="mobile-toggle" id="menuToggle">☰ MENU</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="Home.html">🏠 Home</a></li>
+            <li class="dropdown"><a>📖 School Info ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="School profile & History.html">School Profile & History</a></li>
+                    <li><a href="#">Mission & Vision</a></li>
+                    <li><a href="Administration team.html">Administration Team</a></li>
+                    <li><a href="Strategic Plan.html">Strategic Plan</a></li>
+                </ul>
+            </li>
+            <li class="dropdown"><a>🎓 Academics ▼</a>
+                <ul class="dropdown-menu"><li><a href="O'level Curriculum.html">O'Level Curriculum</a></li><li><a href="Subject Offered.html">Subjects Offered</a></li><li><a href="A'level combination.html">A'Level Combinations</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📌 Admission ▼</a>
+                <ul class="dropdown-menu"><li><a href="requirements.html">Requirements</a></li><li><a href="fees.html">Fees Structure</a></li><li><a href="boarding.html">Boarding Info</a></li></ul>
+            </li>
+            <li class="dropdown"><a>💻 ICT Hub ▼</a>
+                <ul class="dropdown-menu"><li><a href="ICT Department.html">ICT Department</a></li><li><a href="Digital literacy.html">Digital Literacy</a></li></ul>
+            </li>
+            <li class="dropdown"><a>⚽ Student Life ▼</a>
+                <ul class="dropdown-menu"><li><a href="Leadership.html">Leadership</a></li><li><a href="Clubs.html">Clubs & Societies</a></li><li><a href="Sports.html">Sports Excellence</a></li></ul>
+            </li>
+            <li class="dropdown"><a>🌟 Alumni ▼</a>
+                <ul class="dropdown-menu"><li><a href="Alumni Registration.html">Alumni Registration</a></li><li><a href="Notable Alumni.html">Notable Alumni</a></li></ul>
+            </li>
+            <li><a href="Blog.html">📰 Blog</a></li>
+            <li class="dropdown"><a>📸 Gallery ▼</a>
+                <ul class="dropdown-menu"><li><a href="Campus Tour.html">Campus Tour</a></li><li><a href="Events and Sports.html">Events & Sports</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📎 Downloads ▼</a>
+                <ul class="dropdown-menu"><li><a href="Prospectus.html">Prospectus</a></li><li><a href="Application.html">Application Forms</a></li></ul>
+            </li>
+            <li><a href="Contact.html">📞 Contact</a></li>
+        </ul>
+    </div>
+</div>
+<!-- Page Content -->
+<div class="page-header">
+    <div class="container">
+        <h1>A'Level Subject Combinations</h1>
+        <p>Advanced Level (Senior Five and Senior Six) programs offering diverse Arts and Science combinations to prepare students for university education and professional careers</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Overview -->
+    <div class="content-card">
+        <h2>🎓 Overview of A'Level Program</h2>
+        <p>Lira Secondary School offers a comprehensive Advanced Level (UACE) program for Senior Five and Senior Six students. The A'Level program is designed to provide specialized knowledge in chosen fields, preparing students for higher education and professional careers. Students select <strong>three principal subjects</strong> from either Arts or Science combinations, plus <strong>two subsidiary subjects</strong> (General Paper and either ICT or Sub-Mathematics).</p>
+        <p>The school follows the Uganda National Examinations Board (UNEB) curriculum and registers students under Centre Number <strong>U0094</strong>. Admission to A'Level requires a minimum of <strong>8 aggregates</strong> in relevant subjects at UCE level.</p>
+    </div>
+
+    <!-- Arts Combinations -->
+    <div class="content-card">
+        <h2>📘 Arts Combinations</h2>
+        <p>Arts combinations are ideal for students interested in humanities, social sciences, law, journalism, business, and related fields. Students select three principal subjects from the options below.</p>
+        
+        <table class="combination-table">
+            <thead>
+                <tr><th>Code</th><th>Combination</th><th>Subjects</th><th>Career Pathways</th></tr>
+            </thead>
+            <tbody>
+                <tr><td style="font-weight:600;">ART-01</td><td><strong>HEG</strong></td><td>History, Economics, Geography</td><td>Teaching, Law, Public Administration, Journalism, Diplomacy, International Relations, Tourism</td></tr>
+                <tr><td style="font-weight:600;">ART-02</td><td><strong>HED</strong></td><td>History, Economics, Divinity</td><td>Theology, Law, Social Work, Education, Religious Leadership, Counseling, NGO Management</td></tr>
+                <tr><td style="font-weight:600;">ART-03</td><td><strong>HEL</strong></td><td>History, Economics, Literature</td><td>Journalism, Law, Publishing, Academia, Creative Writing, Media, Editing</td></tr>
+                <tr><td style="font-weight:600;">ART-04</td><td><strong>EGE</strong></td><td>Economics, Geography, Entrepreneurship</td><td>Business, Economics, Finance, Marketing, Banking, Accounting, Real Estate</td></tr>
+                <tr><td style="font-weight:600;">ART-05</td><td><strong>HGD</strong></td><td>History, Geography, Divinity</td><td>Religious Leadership, Education, Social Sciences, Research, Community Development</td></tr>
+                <tr><td style="font-weight:600;">ART-06</td><td><strong>EHD</strong></td><td>Economics, History, Divinity</td><td>Social Work, Law, Administration, Non-profit Management, Public Policy</td></tr>
+                <tr><td style="font-weight:600;">ART-07</td><td><strong>GEL</strong></td><td>Geography, Economics, Literature</td><td>Urban Planning, Environmental Management, Journalism, Publishing</td></tr>
+                <tr><td style="font-weight:600;">ART-08</td><td><strong>HLE</strong></td><td>History, Literature, Entrepreneurship</td><td>Business Management, Creative Arts, Education, Publishing</td></tr>
+            </tbody>
+        </table>
+        
+        <div class="info-grid">
+            <div class="info-item"><h4>📖 Principal Subjects Description</h4><p><strong>History:</strong> Study of past events, historical methods, African and World history.<br><strong>Economics:</strong> Micro and macroeconomics, economic theories, development economics.<br><strong>Geography:</strong> Physical and human geography, map work, environmental studies.<br><strong>Divinity:</strong> Religious studies, ethics, biblical knowledge, philosophy.<br><strong>Literature:</strong> Analysis of prose, poetry, drama from African and World literature.<br><strong>Entrepreneurship:</strong> Business management, marketing, accounting, finance.</p></div>
+        </div>
+    </div>
+
+    <!-- Science Combinations -->
+    <div class="content-card">
+        <h2>🔬 Science Combinations</h2>
+        <p>Science combinations are ideal for students interested in medicine, engineering, technology, agriculture, and related scientific fields. Students select three principal subjects from the options below.</p>
+        
+        <table class="combination-table">
+            <thead>
+                <tr><th>Code</th><th>Combination</th><th>Subjects</th><th>Career Pathways</th></tr>
+            </thead>
+            <tbody>
+                <tr><td style="font-weight:600;">SCI-01</td><td><strong>BCP</strong></td><td>Biology, Chemistry, Physics</td><td>Medicine, Pharmacy, Nursing, Dentistry, Veterinary Medicine, Medical Research, Surgery</td></tr>
+                <tr><td style="font-weight:600;">SCI-02</td><td><strong>BCA</strong></td><td>Biology, Chemistry, Agriculture</td><td>Agriculture, Veterinary Medicine, Food Science, Nutrition, Forestry, Agribusiness, Crop Science</td></tr>
+                <tr><td style="font-weight:600;">SCI-03</td><td><strong>PCM</strong></td><td>Physics, Chemistry, Mathematics</td><td>Engineering (Civil, Mechanical, Electrical, Chemical), Architecture, Aviation, Petroleum, Mining</td></tr>
+                <tr><td style="font-weight:600;">SCI-04</td><td><strong>BCM</strong></td><td>Biology, Chemistry, Mathematics</td><td>Biotechnology, Pharmacy, Laboratory Science, Statistics, Genetics, Bioinformatics, Public Health</td></tr>
+                <tr><td style="font-weight:600;">SCI-05</td><td><strong>CPC</strong></td><td>Chemistry, Physics, Computer Science</td><td>Software Engineering, IT, Cybersecurity, Data Science, Artificial Intelligence, Telecommunications</td></tr>
+                <tr><td style="font-weight:600;">SCI-06</td><td><strong>BAC</strong></td><td>Biology, Agriculture, Chemistry</td><td>Agricultural Science, Food Processing, Environmental Science, Agronomy, Horticulture</td></tr>
+                <tr><td style="font-weight:600;">SCI-07</td><td><strong>MPC</strong></td><td>Mathematics, Physics, Computer Science</td><td>Software Development, Data Analysis, Actuarial Science, IT Consulting, Game Development</td></tr>
+                <tr><td style="font-weight:600;">SCI-08</td><td><strong>BAM</strong></td><td>Biology, Agriculture, Mathematics</td><td>Agricultural Economics, Biostatistics, Environmental Management, Research</td></tr>
+            </tbody>
+        </table>
+        
+        <div class="info-grid">
+            <div class="info-item"><h4>🔬 Principal Subjects Description</h4><p><strong>Biology:</strong> Study of living organisms, human anatomy, genetics, ecology, and health sciences.<br><strong>Chemistry:</strong> Composition, structure, properties of matter, chemical reactions, laboratory techniques.<br><strong>Physics:</strong> Mechanics, electricity, magnetism, thermodynamics, modern physics.<br><strong>Mathematics:</strong> Pure mathematics, calculus, algebra, trigonometry, statistics.<br><strong>Agriculture:</strong> Crop production, animal husbandry, soil science, farm management.<br><strong>Computer Science:</strong> Programming, algorithms, data structures, networking, database management.</p></div>
+        </div>
+    </div>
+
+    <!-- Subsidiary Subjects -->
+    <div class="content-card">
+        <h2>📊 Subsidiary Subjects (Compulsory for All A'Level Students)</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📖 General Paper</h4><p>Compulsory for all A-Level students. Covers current affairs, essay writing, critical thinking, reasoning skills, logic, and cross-disciplinary knowledge. Examined by UNEB.</p></div>
+            <div class="info-item"><h4>💻 ICT / Computer Studies</h4><p>Digital skills, computer applications (word processing, spreadsheets, databases, presentations), internet research, and information management for the modern workplace.</p></div>
+            <div class="info-item"><h4>🧮 Sub-Mathematics (for Arts students)</h4><p>Basic mathematical concepts essential for data analysis, economics, business studies, and research methods. Topics include statistics, algebra, and financial mathematics.</p></div>
+        </div>
+    </div>
+
+    <!-- Subject Changes -->
+    <div class="content-card">
+        <h2>🔄 Subject Change Policy</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📅 Change Period</h4><p>Students may request subject changes within the first <strong>4 weeks</strong> of Senior Five. Changes after this period require special permission from the Director of Studies.</p></div>
+            <div class="info-item"><h4>✅ Requirements for Change</h4><p>Written application to the Director of Studies, consultation with parents/guardians, and availability of space in the desired combination. Must meet minimum UCE aggregate requirements for the new subjects.</p></div>
+            <div class="info-item"><h4>❌ Restrictions</h4><p>No subject changes allowed after Term 2 of Senior Five. Students cannot switch between Arts and Science combinations after the first term without repeating the term.</p></div>
+        </div>
+    </div>
+
+    <!-- Career Guidance -->
+    <div class="content-card">
+        <h2>🎯 Career Guidance & Subject Selection</h2>
+        <p>Choosing the right A'Level combination is crucial for future career success. Lira Secondary School provides comprehensive career guidance services to help students make informed decisions.</p>
+        <div class="info-grid">
+            <div class="info-item"><h4>👨‍🏫 Career Guidance Office</h4><p>Open Monday-Friday, 8:00 AM - 4:00 PM<br>Head of Career Guidance: Mrs. Atino Christine<br>Individual counseling sessions available</p></div>
+            <div class="info-item"><h4>📋 Career Assessment</h4><p>Students undergo career interest assessments and aptitude tests during Senior Four to help guide subject selection for A'Level.</p></div>
+            <div class="info-item"><h4>🏫 University Partnerships</h4><p>Regular university visits, career talks, and mentorship programs with Makerere University, Kyambogo University, Gulu University, and Lira University.</p></div>
+            <div class="info-item"><h4>📞 Career Guidance Contact</h4><p>Email: career@lirasecondary.sc.ug<br>Phone: +256 772 570278</p></div>
+        </div>
+    </div>
+
+    <!-- University Pathways -->
+    <div class="content-card">
+        <h2>🏛️ University Pathways by Combination</h2>
+        <table class="combination-table">
+            <thead>
+                <tr><th>Combination</th><th>Recommended University Courses</th></tr>
+            </thead>
+            <tbody>
+                <tr><td style="font-weight:600;">BCP / BCM</td><td>Bachelor of Medicine (MBChB), Pharmacy, Nursing, Dentistry, Veterinary Medicine, Biomedical Sciences, Medical Laboratory Science</td></tr>
+                <tr><td style="font-weight:600;">PCM / CPC</td><td>Bachelor of Engineering (Civil, Mechanical, Electrical), Computer Science, Software Engineering, Architecture, Telecommunications</td></tr>
+                <tr><td style="font-weight:600;">BCA / BAC</td><td>Bachelor of Agriculture, Food Science, Nutrition, Forestry, Agribusiness Management, Environmental Science</td></tr>
+                <tr><td style="font-weight:600;">HEG / HEL</td><td>Bachelor of Laws (LLB), Journalism, Public Administration, International Relations, Mass Communication, Education</td></tr>
+                <tr><td style="font-weight:600;">EGE / HED</td><td>Bachelor of Business Administration (BBA), Economics, Accounting, Finance, Marketing, Social Work, Social Administration</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Admission Requirements -->
+    <div class="content-card">
+        <h2>📌 Admission Requirements for A'Level</h2>
+        <div class="info-grid">
+            <div class="info-item"><h4>📜 Academic Requirements</h4><p>Minimum of <strong>8 aggregates</strong> in the best eight UCE subjects<br>At least a <strong>Credit (C6) or above</strong> in the subjects selected for principal combination<br>Pass in English Language and Mathematics at UCE</p></div>
+            <div class="info-item"><h4>📋 Application Process</h4><p>1. Obtain application form from the Admissions Office<br>2. Submit UCE results slip (certified copy)<br>3. Pay application fee (UGX 30,000)<br>4. Attend interview with the Director of Studies<br>5. Receive admission letter</p></div>
+            <div class="info-item"><h4>🗓️ Application Period</h4><p>UCE results release - February (for February intake)<br>August - October (for January intake)<br>Late applications subject to space availability</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container footer-top">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Lira Secondary School</h4><p>Government-aided, co-educational, day & boarding school since 1967. "No Pains No Gains"</p><div style="margin-top:15px;">📞 +256 772 570278<br>✉️ info@lirasecondary.sc.ug</div></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="#">School Profile</a></li><li><a href="#">Fee Structure</a></li><li><a href="#">Apply Online</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul class="footer-links"><li><a href="#">Download Forms</a></li><li><a href="#">Student Portal</a></li></ul></div>
+        </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>© 2026 Lira Secondary School | Excellence in Education | Developed by ICT Department</p></div></div>
+</footer>
+
+<script>
+    const toggleBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (toggleBtn) toggleBtn.addEventListener('click', () => navMenu.classList.toggle('show'));
+
+    document.querySelectorAll('.dropdown').forEach(dropdown => {
+        const trigger = dropdown.querySelector('> a');
+        if (trigger) trigger.addEventListener('click', (e) => {
+            if (window.innerWidth <= 992) { e.preventDefault(); dropdown.classList.toggle('active'); }
+        });
+    });
+</script>
+</body>
+</html>

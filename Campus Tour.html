@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Campus Tour - Lira Secondary School</title>
+    <meta name="description" content="Take a virtual campus tour of Lira Secondary School - Explore our classrooms, laboratories, dormitories, library, sports facilities, and more." />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FCFAF5;
+            color: #2C2A27;
+            line-height: 1.6;
+        }
+
+        :root {
+            --royal-teal: #0F4C5C;
+            --sunset-orange: #E06D2C;
+            --amber-glow: #F0A34B;
+            --cream-warm: #FEF8ED;
+            --stone-gray: #5A6268;
+            --deep-charcoal: #1E2A2E;
+            --white: #FFFFFF;
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .btn-primary {
+            background: var(--sunset-orange);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-primary:hover { background: #C45A1F; transform: translateY(-2px); }
+
+        .top-bar { background: var(--royal-teal); color: #E8E2D4; padding: 10px 0; font-size: 0.85rem; }
+        .top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .contact-info { display: flex; gap: 30px; flex-wrap: wrap; }
+        .contact-info span { display: inline-flex; align-items: center; gap: 8px; }
+        .social-links a { color: #E8E2D4; margin-left: 20px; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .social-links a:hover { color: var(--amber-glow); }
+
+        .main-header { background: var(--white); padding: 20px 0; box-shadow: 0 2px 15px rgba(0,0,0,0.03); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-icon { width: 70px; height: 70px; background: var(--sunset-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 32px; color: white; font-family: 'Playfair Display', serif; box-shadow: var(--shadow-sm); }
+        .logo-text h1 { font-size: 1.9rem; color: var(--royal-teal); }
+        .logo-text p { font-size: 0.7rem; letter-spacing: 2.5px; color: var(--sunset-orange); font-weight: 700; text-transform: uppercase; }
+        .action-buttons { display: flex; gap: 12px; }
+
+        .nav-wrapper { background: var(--deep-charcoal); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; list-style: none; gap: 2px; flex-wrap: wrap; }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a { display: block; padding: 16px 20px; color: white; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
+        .nav-links > li > a:hover { background: rgba(255,255,240,0.12); color: var(--amber-glow); }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 280px; opacity: 0; visibility: hidden; transition: 0.25s ease; border-radius: 16px; padding: 12px 0; box-shadow: var(--shadow-md); border-top: 4px solid var(--sunset-orange); z-index: 100; }
+        .dropdown-menu a { display: block; padding: 10px 22px; color: #2C2A27; text-decoration: none; font-size: 0.85rem; cursor: pointer; }
+        .dropdown-menu a:hover { background: var(--cream-warm); color: var(--sunset-orange); padding-left: 28px; }
+        .nav-links li:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 28px; color: white; cursor: pointer; }
+
+        .page-header { background: linear-gradient(135deg, var(--cream-warm) 0%, #F4EDE2 100%); padding: 60px 0; text-align: center; margin-bottom: 45px; }
+        .page-header h1 { font-size: 3rem; color: var(--royal-teal); margin-bottom: 15px; }
+        .page-header p { color: var(--stone-gray); max-width: 700px; margin: 0 auto; }
+
+        .tour-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 35px; margin-bottom: 50px; }
+        .tour-card { background: var(--white); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid #E8DDD0; transition: 0.3s; }
+        .tour-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--amber-glow); }
+        .tour-image { height: 240px; background: linear-gradient(135deg, var(--royal-teal), var(--sunset-orange)); display: flex; align-items: center; justify-content: center; font-size: 64px; color: white; }
+        .tour-content { padding: 25px; }
+        .tour-title { font-size: 1.4rem; color: var(--royal-teal); margin-bottom: 10px; }
+        .tour-location { color: var(--sunset-orange); font-weight: 600; font-size: 0.85rem; margin-bottom: 12px; display: flex; align-items: center; gap: 5px; }
+        .tour-description { color: var(--stone-gray); font-size: 0.9rem; margin-bottom: 15px; line-height: 1.5; }
+        .tour-features { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+        .feature-tag { background: var(--cream-warm); padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; color: var(--royal-teal); }
+
+        .map-section { background: var(--cream-warm); border-radius: 28px; padding: 40px; margin: 40px 0; text-align: center; }
+        .map-placeholder { background: #D9CBB8; border-radius: 20px; padding: 60px; margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        .map-placeholder .icon { font-size: 48px; }
+
+        .footer { background: var(--deep-charcoal); color: #D4CFC2; margin-top: 60px; }
+        .footer-top { padding: 60px 0 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 45px; }
+        .footer-col h4 { color: var(--amber-glow); margin-bottom: 22px; font-size: 1.2rem; }
+        .footer-links { list-style: none; }
+        .footer-links a { color: #D4CFC2; text-decoration: none; transition: 0.2s; }
+        .footer-links a:hover { color: var(--amber-glow); padding-left: 5px; }
+        .footer-bottom { background: #0F2428; text-align: center; padding: 22px 0; font-size: 0.85rem; }
+
+        @media (max-width: 992px) {
+            .mobile-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; background: var(--deep-charcoal); padding: 15px 0; }
+            .nav-links.show { display: flex; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; display: none; background: #2A3A3F; box-shadow: none; margin-top: 5px; }
+            .dropdown-menu a { color: white; }
+            .nav-links li:hover .dropdown-menu { display: none; }
+            .nav-links li.active .dropdown-menu { display: block; }
+            .page-header h1 { font-size: 2rem; }
+            .tour-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container top-flex">
+        <div class="contact-info">
+            <span>📞 +256 772 570278</span>
+            <span>📍 Inomo Road, Lira City, Uganda</span>
+            <span>✉️ info@lirasecondary.sc.ug</span>
+        </div>
+        <div class="social-links">
+            <a href="#">Facebook</a> <a href="#">X</a> <a href="#">Instagram</a> <a href="#">LinkedIn</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<div class="main-header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">LSS</div>
+            <div class="logo-text">
+                <h1>Lira Secondary School</h1>
+                <p>EXCELLENCE • INTEGRITY • SERVICE</p>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <a href="#" class="btn btn-primary">📝 Apply Online</a>
+            <a href="#" class="btn btn-secondary">💰 Fees Structure</a>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-wrapper">
+
+    <div class="container nav-container">
+        <button class="mobile-toggle" id="menuToggle">☰ MENU</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="Home.html">🏠 Home</a></li>
+            <li class="dropdown"><a>📖 School Info ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="School profile & History.html">School Profile & History</a></li>
+                    <li><a href="#">Mission & Vision</a></li>
+                    <li><a href="Administration team.html">Administration Team</a></li>
+                    <li><a href="Strategic Plan.html">Strategic Plan</a></li>
+                </ul>
+            </li>
+            <li class="dropdown"><a>🎓 Academics ▼</a>
+                <ul class="dropdown-menu"><li><a href="O'level Curriculum.html">O'Level Curriculum</a></li><li><a href="Subject Offered.html">Subjects Offered</a></li><li><a href="A'level combination.html">A'Level Combinations</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📌 Admission ▼</a>
+                <ul class="dropdown-menu"><li><a href="requirements.html">Requirements</a></li><li><a href="fees.html">Fees Structure</a></li><li><a href="boarding.html">Boarding Info</a></li></ul>
+            </li>
+            <li class="dropdown"><a>💻 ICT Hub ▼</a>
+               <ul class="dropdown-menu"><li><a href="ICT Department.html">ICT Department</a></li><li><a href="Digital literacy.html">Digital Literacy</a></li></ul>
+            </li>
+            <li class="dropdown"><a>⚽ Student Life ▼</a>
+                <ul class="dropdown-menu"><li><a href="Leadership.html">Leadership</a></li><li><a href="Clubs.html">Clubs & Societies</a></li><li><a href="Sports.html">Sports Excellence</a></li></ul>
+            </li>
+            <li class="dropdown"><a>🌟 Alumni ▼</a>
+                <ul class="dropdown-menu"><li><a href="Alumni Registration.html">Alumni Registration</a></li><li><a href="Notable Alumni.html">Notable Alumni</a></li></ul>
+            </li>
+            <li><a href="Blog.html">📰 Blog</a></li>
+            <li class="dropdown"><a>📸 Gallery ▼</a>
+                <ul class="dropdown-menu"><li><a href="Campus Tour.html">Campus Tour</a></li><li><a href="Events and Sports.html">Events & Sports</a></li></ul>
+            </li>
+            <li class="dropdown"><a>📎 Downloads ▼</a>
+                <ul class="dropdown-menu"><li><a href="Prospectus.html">Prospectus</a></li><li><a href="Application.html">Application Forms</a></li></ul>
+            </li>
+            <li><a href="Contact.html">📞 Contact</a></li>
+        </ul>
+    </div>
+</div>
+<div class="page-header">
+    <div class="container">
+        <h1>Campus Tour</h1>
+        <p>Take a virtual journey through our beautiful campus - Where learning comes to life</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="tour-grid">
+        <!-- Administration Block -->
+        <div class="tour-card">
+            <div class="tour-image">🏛️</div>
+            <div class="tour-content">
+                <h3 class="tour-title">Administration Block</h3>
+                <div class="tour-location">📍 Main Entrance</div>
+                <p class="tour-description">The heart of school administration housing the Headteacher's office, Deputy Headteachers' offices, Bursar's office, and administrative staff. All official school business including admissions, fee payments, and inquiries are handled here.</p>
+                <div class="tour-features"><span class="feature-tag">Headteacher's Office</span><span class="feature-tag">Bursar's Office</span><span class="feature-tag">Admissions Office</span><span class="feature-tag">Staff Room</span></div>
+            </div>
+        </div>
+
+        <!-- Academic Block / Classrooms -->
+        <div class="tour-card">
+            <div class="tour-image">📚</div>
+            <div class="tour-content">
+                <h3 class="tour-title">Academic Block</h3>
+                <div class="tour-location">📍 Central Campus</div>
+                <p class="tour-description">Modern classroom block with 38 spacious, well-ventilated classrooms. Each classroom is equipped with adequate lighting, comfortable seating, and teaching aids including whiteboards and projectors.</p>
+                <div class="tour-features"><span class="feature-tag">38 Classrooms</span><span class="feature-tag">Projector-equipped</span><span class="feature-tag">Ventilated</span><span class="feature-tag">Smart Boards</span></div>
+            </div>
+        </div>
+
+        <!-- Science Laboratories -->
+        <div class="tour-card">
+            <div class="tour-image">🔬</div>
+            <div class="tour-content">
+                <h3 class="tour-title">Science Laboratories</h3>
+                <div class="tour-location">📍 Science Block</div>
+                <p class="tour-description">Fully equipped laboratories for Physics, Chemistry, and Biology. Each lab features modern equipment, safety gear, and dedicated preparation rooms for practical experiments and research.</p>
+                <div class="tour-features"><span class="feature-tag">Physics Lab</span><span class="feature-tag">Chemistry Lab</span><span class="feature-tag">Biology Lab</span><span class="feature-tag">Safety Equipment</span></div>
+            </div>
+        </div>
+
+        <!-- ICT Laboratory -->
+        <div class="tour-card">
+            <div class="tour-image">💻</div>
+            <div class="tour-content">
+                <h3 class="tour-title">ICT Laboratory</h3>
+                <div class="tour-location">📍 Second Floor, Science Block</div>
+                <p class="tour-description">State-of-the-art computer lab with 50+ computers, high-speed internet access, and modern software. Students receive hands-on training in programming, digital literacy, and computer applications.</p>
+                <div class="tour-features"><span class="feature-tag">50+ Computers</span><span class="feature-tag">High-speed Internet</span><span class="feature-tag">eduroam Access</span><span class="feature-tag">Air-conditioned</span></div>
+            </div>
+        </div>
+
+        <!-- Library -->
+        <div class="tour-card">
+            <div class="tour-image">📖</div>
+            <div class="tour-content">
+                <h3 class="tour-title">School Library</h3>
+                <div class="tour-location">📍 Near Administration Block</div>
+                <p class="tour-description">A well-stocked library with over 5,000 books including textbooks, reference materials, fiction, and non-fiction. The library provides a quiet study environment for reading and research.</p>
+                <div class="tour-features"><span class="feature-tag">5,000+ Books</span><span class="feature-tag">Reading Area</span><span class="feature-tag">Reference Section</span><span class="feature-tag">Quiet Study</span></div>
+            </div>
+        </div>
+
+        <!-- Boys' Dormitories -->
+        <div class="tour-card">
+            <div class="tour-image">🏠</div>
+            <div class="tour-content">
+                <h3 class="tour-title">Boys' Dormitories</h3>
+                <div class="tour-location">📍 East Side Campus</div>
+                <p class="tour-description">Seven modern dormitory blocks accommodating O'Level and A'Level boys. Each dormitory features bunk beds with mattresses, personal lockers, study desks, and common areas. Supervised by house masters.</p>
+                <div class="tour-features"><span class="feature-tag">7 Blocks</span><span class="feature-tag">Personal Lockers</span><span class="feature-tag">24/7 Supervision</span><span class="feature-tag">Common Room</span></div>
+            </div>
+        </div>
+
+        <!-- Girls' Dormitories -->
+        <div class="tour-card">
+            <div class="tour-image">🏠</div>
+            <div class="tour-content">
+                <h3 class="tour-title">Girls' Dormitories</h3>
+                <div class="tour-location">📍 West Side Campus</div>
+                <p class="tour-description">Seven secure dormitory blocks for O'Level and A'Level girls. Enhanced security measures with matrons available 24/7. Features include bunk beds, study areas, and recreation spaces.</p>
+                <div class="tour-features"><span class="feature-tag">7 Blocks</span><span class="feature-tag">Matron Supervision</span><span class="feature-tag">Secure Environment</span><span class="feature-tag">Study Areas</span></div>
+            </div>
+        </div>
+
+        <!-- Dining Hall -->
+        <div class="tour-card">
+            <div class="tour-image">🍽️</div>
+            <div class="tour-content">
+                <h3 class="tour-title">Dining Hall</h3>
+                <div class="tour-location">📍 Central Campus</div>
+                <p class="tour-description">Spacious dining facility serving nutritious meals to boarding students three times daily. Modern kitchen facilities with trained catering staff ensuring hygienic food preparation and service.</p>
+                <div class="tour-features"><span class="feature-tag">Seats 500+</span><span class="feature-tag">Nutritious Meals</span><span class="feature-tag">Hygienic Kitchen</span><span class="feature-tag">Weekend Specials</span></div>
+            </div>
+        </div>
+
+        <!-- Sports Field -->
+        <div class="tour-card">
+            <div class="tour-image">⚽</div>
+            <div class="tour-content">
+                <h3 class="tour-title">Sports Field & Facilities</h3>
+                <div class="tour-location">📍 South Campus</div>
+                <p class="tour-description">Standard-sized football pitch for training and competitions. Basketball court, volleyball court, netball court, and athletics track available for various sports activities and inter-house competitions.</p>
+                <div class="tour-features"><span class="feature-tag">Football Pitch</span><span class="feature-tag">Basketball Court</span><span class="feature-tag">Athletics Track</span><span class="feature-tag">Floodlights</span></div>
+            </div>
+        </div>
+
+        <!-- Chapel / Prayer Ground -->
+        <div class="tour-card">
+            <div class="tour-image">⛪</div>
+            <div class="tour-content">
+                <h3 class="tour-title">Chapel / Multi-faith Prayer Ground</h3>
+                <div class="tour-location">📍 Near Library</div>
+                <p class="tour-description">A peaceful space for spiritual nourishment and reflection. Weekly chapel services, prayers, and religious activities accommodate students of different faiths in a respectful environment.</p>
+                <div class="tour-features"><span class="feature-tag">Weekly Services</span><span class="feature-tag">Multi-faith</span><span class="feature-tag">Quiet Space</span><span class="feature-tag">Prayer Meetings</span></div>
+            </div>
+        </div>
+
+        <!-- School Health Center -->
+        <div class="tour-card">
+            <div class="tour-image">🏥</div>
+            <div class="tour-content">
+                <h3 class="tour-title">School Health Center</h3>
+                <div class="tour-location">📍 Near Dormitories</div>
+                <p class="tour-description">On-campus clinic providing basic medical care, first aid, and health education. Staffed by qualified nurses with referral arrangements with Lira Regional Referral Hospital for emergencies.</p>
+                <div class="tour-features"><span class="feature-tag">Qualified Nurses</span><span class="feature-tag">First Aid</span><span class="feature-tag">Emergency Response</span><span class="feature-tag">Health Education</span></div>
+            </div>
+        </div>
+
+        <!-- School Garden / Farm -->
+        <div class="tour-card">
+            <div class="tour-image">🌾</div>
+            <div class="tour-content">
+                <h3 class="tour-title">School Garden & Farm</h3>
+                <div class="tour-location">📍 Outside Main Campus</div>
+                <p class="tour-description">46.4-hectare farm for agriculture practicals, crop production, and animal husbandry. Students gain hands-on experience in modern farming techniques and agribusiness.</p>
+                <div class="tour-features"><span class="feature-tag">Crop Production</span><span class="feature-tag">Animal Husbandry</span><span class="feature-tag">Practical Learning</span><span class="feature-tag">Income Generation</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Campus Map Section -->
+    <div class="map-section">
+        <h2>🗺️ Campus Map</h2>
+        <p>Explore our campus layout - All facilities are easily accessible within walking distance</p>
+        <div class="map-placeholder">
+            <div class="icon">📍🗺️</div>
+            <p><strong>Campus GPS Coordinates:</strong> N 02.23833 | E 32.89571</p>
+            <p><strong>Address:</strong> Plot 3-9 Inomo Road, Opposite Stanbic Bank, Lira City, Uganda</p>
+            <a href="#" class="btn-primary" style="margin-top: 15px;">Get Directions →</a>
+        </div>
+    </div>
+
+    <!-- Campus Statistics -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; margin: 40px 0; text-align: center;">
+        <div style="padding: 20px; background: var(--cream-warm); border-radius: 20px;"><h3 style="color: var(--royal-teal); font-size: 2rem;">10.7</h3><p>Hectares Main Campus</p></div>
+        <div style="padding: 20px; background: var(--cream-warm); border-radius: 20px;"><h3 style="color: var(--royal-teal); font-size: 2rem;">46.4</h3><p>Hectares Farm Land</p></div>
+        <div style="padding: 20px; background: var(--cream-warm); border-radius: 20px;"><h3 style="color: var(--royal-teal); font-size: 2rem;">38</h3><p>Classrooms</p></div>
+        <div style="padding: 20px; background: var(--cream-warm); border-radius: 20px;"><h3 style="color: var(--royal-teal); font-size: 2rem;">14</h3><p>Dormitory Blocks</p></div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container footer-top">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Lira Secondary School</h4><p>Government-aided, co-educational, day & boarding school since 1967. "No Pains No Gains"</p><div style="margin-top:15px;">📞 +256 772 570278<br>✉️ info@lirasecondary.sc.ug</div></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="#">School Profile</a></li><li><a href="#">Fee Structure</a></li><li><a href="#">Apply Online</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul class="footer-links"><li><a href="#">Download Forms</a></li><li><a href="#">Student Portal</a></li></ul></div>
+        </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>© 2026 Lira Secondary School | Excellence in Education | Developed by ICT Department</p></div></div>
+</footer>
+
+<script>
+    const toggleBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (toggleBtn) toggleBtn.addEventListener('click', () => navMenu.classList.toggle('show'));
+    document.querySelectorAll('.dropdown').forEach(d => { d.querySelector('> a')?.addEventListener('click', (e) => { if (window.innerWidth <= 992) { e.preventDefault(); d.classList.toggle('active'); } }); });
+</script>
+</body>
+</html>
